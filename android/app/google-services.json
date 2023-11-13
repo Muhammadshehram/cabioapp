@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "817643472922",
+    "project_id": "riding-app-973ca",
+    "storage_bucket": "riding-app-973ca.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:817643472922:android:208342f330658d636ee9a3",
+        "android_client_info": {
+          "package_name": "com.example.riding_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVfbSHvpm8AhanYuVXpzX6GUDdA7Zppas"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

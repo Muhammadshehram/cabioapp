@@ -1,0 +1,162 @@
+import 'package:flutter/material.dart';
+import 'package:loading_overlay/loading_overlay.dart';
+import 'package:provider/provider.dart';
+import 'package:riding_app/presentation/view/pessenger_view/auth/log_in/log_in_view.dart';
+import '../../../../../../application/app_state.dart';
+import '../../../../../../application/error_string.dart';
+import '../../../../../../application/sign_up_business_logic.dart';
+import '../../../../../../configuration/frontend_configs.dart';
+import '../../../../../../infrastructure/models/user.dart';
+import '../../../../../elements/app_button.dart';
+import '../../../../../elements/auth_field.dart';
+import '../../../../../elements/error_dialog.dart';
+import '../../../../../elements/flush_bar.dart';
+import '../../../../../elements/navigation_dialog.dart';
+import '../../../../../elements/processing_widget.dart';
+import '../../verify_number/verify_number_view.dart';
+
+class SignUpBody extends StatefulWidget {
+  SignUpBody({Key? key}) : super(key: key);
+
+  @override
+  State<SignUpBody> createState() => _SignUpBodyState();
+}
+
+class _SignUpBodyState extends State<SignUpBody> {
+  final TextEditingController _emailController = TextEditingController();
+
+  final TextEditingController _nameController = TextEditingController();
+
+  final TextEditingController _passwordController = TextEditingController();
+
+  bool isLoading = false;
+
+  @override
+  Widget build(BuildContext context) {
+    SignUpBusinessLogic signUp = Provider.of<SignUpBusinessLogic>(context);
+    return LoadingOverlay(
+      isLoading: isLoading,
+      progressIndicator: const ProcessingWidget(),
+      color: Colors.transparent,
+      child: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Create your \nAccount",
+                  style: FrontendConfigs.kHeadingStyle,
+                ),
+                const SizedBox(
+                  height: 30,
+                ),
+                CustomTextField(
+                    isSecure: false,
+                    controller: _nameController,
+                    icon: "assets/svg/person_icon.svg",
+                    text: 'Full Name',
+                    onTap: () {},
+                    keyBoardType: TextInputType.emailAddress),
+                const SizedBox(
+                  height: 18,
+                ),
+                CustomTextField(
+                    isSecure: false,
+                    controller: _emailController,
+                    icon: "assets/svg/email_icon.svg",
+                    text: 'Email',
+                    onTap: () {},
+                    keyBoardType: TextInputType.emailAddress),
+                const SizedBox(
+                  height: 18,
+                ),
+                CustomTextField(
+                  controller: _passwordController,
+                  icon: "assets/svg/lock_icon.svg",
+                  text: 'Password',
+                  onTap: () {},
+                  keyBoardType: TextInputType.text,
+                  isPassword: true,
+                ),
+                const SizedBox(
+                  height: 18,
+                ),
+                CustomTextField(
+                  icon: "assets/svg/lock_icon.svg",
+                  text: 'Password',
+                  onTap: () {},
+                  keyBoardType: TextInputType.text,
+                  isPassword: true,
+                ),
+                const SizedBox(
+                  height: 24,
+                ),
+                AppButton(
+                    onPressed: () {
+                      if (_nameController.text.isEmpty) {
+                        getFlushBar(context, title: 'Name cannot be empty.');
+                        return;
+                      }
+                      if (_emailController.text.isEmpty) {
+                        getFlushBar(context, title: 'Email cannot be empty.');
+                        return;
+                      }
+                      if (_passwordController.text.isEmpty) {
+                        getFlushBar(context,
+                            title: 'Password cannot be empty.');
+                        return;
+                      }
+                      _signUpUser(context: context, signUp: signUp);
+                    },
+                    btnLabel: "Create Account"),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  _signUpUser({
+    required BuildContext context,
+    required SignUpBusinessLogic signUp,
+  }) async {
+    isLoading = true;
+    setState(() {});
+
+    await signUp
+        .registerNewUser(
+      email: _emailController.text,
+      password: _passwordController.text,
+      userModel:
+          UserModel(email: _emailController.text, name: _nameController.text),
+      context: context,
+    )
+        .then((user) async {
+      isLoading = false;
+      setState(() {});
+      Provider.of<AppState>(context, listen: false)
+          .stateStatus(StateStatus.IsFree);
+      if (signUp.status == SignUpStatus.Registered) {
+        showNavigationDialog(context,
+            message: "Thanks for registration on our system.",
+            buttonText: "Go to Login", navigation: () {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => const PassengerLogInView()));
+        }, secondButtonText: "secondButtonText", showSecondButton: false);
+      } else if (signUp.status == SignUpStatus.Failed) {
+        showErrorDialog(context,
+            message: Provider.of<ErrorString>(context, listen: false)
+                .getErrorString());
+      }
+    }).onError((error, stackTrace) {
+      isLoading = false;
+      setState(() {});
+      showErrorDialog(context, message: "An undefined error occurred.");
+    });
+  }
+}
