@@ -8,8 +8,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 RideModel rideModelFromJson(String str) => RideModel.fromJson(json.decode(str));
 
-String rideModelToJson(RideModel data) => json.encode(data.toJson());
-
 class RideModel {
   String? docId;
   Timestamp? createdAt;
@@ -23,14 +21,17 @@ class RideModel {
   num? travelTime;
   num? amount;
   bool? isCompleted;
+  bool? isArrived;
   bool? isCancelled;
   bool? isPending;
+  bool? isProcessed;
   num? lat;
   num? lng;
   String? userId;
   String? userName;
   String? userImage;
   String? userPhoneNumber;
+  String? vehicleType;
 
   RideModel({
     this.docId,
@@ -47,57 +48,66 @@ class RideModel {
     this.isCompleted,
     this.isCancelled,
     this.isPending,
+    this.isArrived,
     this.lat,
     this.lng,
     this.userId,
     this.userName,
+    this.isProcessed,
     this.userImage,
     this.userPhoneNumber,
+    this.vehicleType,
   });
 
   factory RideModel.fromJson(Map<String, dynamic> json) => RideModel(
-    docId: json["docID"],
-    createdAt: json["createdAt"],
-    from: json["from"],
-    to: json["to"],
-    riderId: json["riderID"],
-    riderName: json["riderName"],
-    riderImage: json["riderImage"],
-    riderPhoneNumber: json["riderPhoneNumber"],
-    distance: json["distance"],
-    travelTime: json["travelTime"],
-    amount: json["amount"],
-    isCompleted: json["isCompleted"],
-    isCancelled: json["isCancelled"],
-    lat: json["lat"],
-    lng: json["lng"],
-    userId: json["userID"],
-    userName: json["userName"],
-    userImage: json["userImage"],
-    userPhoneNumber: json["userPhoneNumber"],
-    isPending: json["isPending"],
-  );
+        docId: json["docID"],
+        createdAt: json["createdAt"],
+        from: json["from"],
+        to: json["to"],
+        riderId: json["riderID"],
+        riderName: json["riderName"],
+        riderImage: json["riderImage"],
+        riderPhoneNumber: json["riderPhoneNumber"],
+        distance: json["distance"],
+        travelTime: json["travelTime"],
+        amount: json["amount"],
+        isCompleted: json["isCompleted"],
+        isCancelled: json["isCancelled"],
+        lat: json["lat"],
+        lng: json["lng"],
+        userId: json["userID"],
+        userName: json["userName"],
+        isProcessed: json["isProcessed"],
+        userImage: json["userImage"],
+        userPhoneNumber: json["userPhoneNumber"],
+        isPending: json["isPending"],
+        vehicleType: json["vehicleType"],
+    isArrived: json["isArrived"],
+      );
 
-  Map<String, dynamic> toJson() => {
-    "docID": docId,
-    "createdAt": Timestamp.now(),
-    "from": from,
-    "to": to,
-    "riderID": riderId,
-    "riderName": riderName,
-    "riderImage": riderImage,
-    "riderPhoneNumber": riderPhoneNumber,
-    "distance": distance,
-    "travelTime": travelTime,
-    "amount": amount,
-    "isCompleted": false,
-    "isCancelled": false,
-    "isPending": true,
-    "lat": lat,
-    "lng": lng,
-    "userID": userId,
-    "userName": userName,
-    "userImage": userImage,
-    "userPhoneNumber": userPhoneNumber,
-  };
+  Map<String, dynamic> toJson(String docID) => {
+        "docID": docID,
+        "createdAt": Timestamp.now(),
+        "from": from,
+        "to": to,
+        "riderID": riderId,
+        "riderName": riderName,
+        "riderImage": riderImage,
+        "riderPhoneNumber": riderPhoneNumber,
+        "distance": distance,
+        "travelTime": travelTime,
+        "amount": amount,
+        "isCompleted": false,
+        "isCancelled": false,
+        "isProcessed": false,
+        "isPending": true,
+        "isArrived": false,
+        "lat": lat,
+        "lng": lng,
+        "userID": userId,
+        "userName": userName,
+        "userImage": userImage,
+        "userPhoneNumber": userPhoneNumber,
+        "vehicleType": vehicleType,
+      };
 }

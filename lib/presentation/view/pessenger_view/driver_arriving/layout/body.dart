@@ -3,6 +3,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:provider/provider.dart';
+import 'package:riding_app/infrastructure/models/ride.dart';
+import 'package:riding_app/infrastructure/services/ride.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import '../../../../../configuration/frontend_configs.dart';
@@ -13,6 +16,10 @@ import '../../layout/profile_widget.dart';
 import '../../ride_start/ride_start_view.dart';
 
 class DriverArrivingBody extends StatefulWidget {
+  final String rideID;
+
+  const DriverArrivingBody({Key? key, required this.rideID}) : super(key: key);
+
   @override
   State<DriverArrivingBody> createState() => DriverArrivingBodyState();
 }
@@ -61,119 +68,140 @@ class DriverArrivingBodyState extends State<DriverArrivingBody> {
       ]);
       setState(() {});
     });
-    Timer(
-        const Duration(seconds: 3),
-            () => Navigator.pushReplacement(context,
-            MaterialPageRoute(builder: (context) =>  const RideStartView())));
+    RideServices().streamRideByID(widget.rideID.toString()).listen((event) {
+      if (event.isArrived == true) {
+        Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+                builder: (context) => RideStartView(
+                      rideID: widget.rideID.toString(),
+                    )));
+      }
+    });
+
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     print(markers.length);
-    return Stack(children: [
-      GoogleMap(
-        zoomControlsEnabled: false,
-        mapType: MapType.normal,
-        mapToolbarEnabled: false,
-        markers: markers,
-        initialCameraPosition: _kGooglePlex,
-        onMapCreated: (GoogleMapController controller) {
-          _controller.complete(controller);
-        },
-      ),
-      SlidingUpPanel(
-        minHeight: 250,
-        borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(12), topRight: Radius.circular(12)),
-        panel: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(
-                height: 12,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    height: 3,
-                    width: 36,
-                    decoration: BoxDecoration(
-                      color: const Color(0xffE0E0E0),
-                      borderRadius: BorderRadius.circular(12),
+    return StreamProvider.value(
+        value: RideServices().streamRideByID(widget.rideID.toString()),
+        initialData: RideModel(),
+        builder: (context, child) {
+          RideModel rideModel = context.watch<RideModel>();
+          return Stack(children: [
+            GoogleMap(
+              zoomControlsEnabled: false,
+              mapType: MapType.normal,
+              mapToolbarEnabled: false,
+              markers: markers,
+              initialCameraPosition: _kGooglePlex,
+              onMapCreated: (GoogleMapController controller) {
+                _controller.complete(controller);
+              },
+            ),
+            SlidingUpPanel(
+              minHeight: 250,
+              borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+              panel: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(
+                      height: 12,
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 18,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  CustomText(
-                    text: "Driver is arriving...",
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  CustomText(
-                      text: "3 min",
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          height: 3,
+                          width: 36,
+                          decoration: BoxDecoration(
+                            color: const Color(0xffE0E0E0),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 18,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        CustomText(
+                          text: "Driver is arriving...",
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        CustomText(
+                            text: "3 min",
+                            color: FrontendConfigs.kIconColor,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600)
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 12,
+                    ),
+                    Divider(
                       color: FrontendConfigs.kIconColor,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600)
-                ],
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    ProfileWidget(
+                      model: rideModel,
+                      onTapped: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    const DriverDetailsView()));
+                      },
+                    ),
+                    const SizedBox(
+                      height: 34,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        RoundButton(
+                          icon: 'assets/svg/cancel_icon.svg',
+                          height: 18,
+                          widht: 18,
+                          color: FrontendConfigs.kAuthColor,
+                          svgColor: Colors.white,
+                          onPressed: () {},
+                        ),
+                        const SizedBox(
+                          width: 18,
+                        ),
+                        RoundButton(
+                          icon: 'assets/svg/message.svg',
+                          color: FrontendConfigs.kPrimaryColor,
+                          svgColor: Colors.white,
+                          onPressed: () {},
+                        ),
+                        const SizedBox(
+                          width: 18,
+                        ),
+                        RoundButton(
+                          icon: 'assets/svg/telephone_icon.svg',
+                          color: FrontendConfigs.kPrimaryColor,
+                          svgColor: Colors.white,
+                          onPressed: () {},
+                        )
+                      ],
+                    )
+                  ],
+                ),
               ),
-              const SizedBox(
-                height: 12,
-              ),
-              Divider(
-                color: FrontendConfigs.kIconColor,
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-               ProfileWidget(onTapped: () {
-                 Navigator.push(context, MaterialPageRoute(builder: (context)=>const DriverDetailsView()));
-               },),
-              const SizedBox(
-                height: 34,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  RoundButton(
-                    icon: 'assets/svg/cancel_icon.svg',
-                    height:18,widht:18,
-                    color: FrontendConfigs.kAuthColor,
-                    svgColor: Colors.white,
-                    onPressed: () {},
-                  ),
-                  const SizedBox(
-                    width: 18,
-                  ),
-                  RoundButton(
-                    icon: 'assets/svg/message.svg',
-                    color: FrontendConfigs.kPrimaryColor,
-                    svgColor: Colors.white,
-                    onPressed: () {},
-                  ),
-                  const SizedBox(
-                    width: 18,
-                  ),
-                  RoundButton(
-                    icon: 'assets/svg/telephone_icon.svg',
-                    color: FrontendConfigs.kPrimaryColor,
-                    svgColor: Colors.white,
-                    onPressed: () {},
-                  )
-                ],
-              )
-            ],
-          ),
-        ),
-      )
-    ]);
+            )
+          ]);
+        });
   }
 }

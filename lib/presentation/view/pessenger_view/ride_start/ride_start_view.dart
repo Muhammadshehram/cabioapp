@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
 
-
 import '../../../elements/custom_appbar.dart';
 import 'layout/body.dart';
+
 class RideStartView extends StatelessWidget {
-  const RideStartView({Key? key}) : super(key: key);
+  final String rideID;
+
+  const RideStartView({super.key, required this.rideID});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar:true,
-      appBar:customAppBar(context),
-    body: RideStartBody(),
+      extendBodyBehindAppBar: true,
+      appBar: customAppBar(context),
+      body: RideStartBody(
+        rideID: rideID,
+      ),
     );
   }
 }

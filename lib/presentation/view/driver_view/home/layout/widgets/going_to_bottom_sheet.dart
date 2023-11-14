@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:riding_app/presentation/view/pessenger_view/bottom_nav_bar/bottom_nav_bar_view.dart';
 import '../../../../../../configuration/frontend_configs.dart';
 import '../../../../../elements/app_button.dart';
 import '../../../../../elements/custom_text.dart';
@@ -50,7 +51,7 @@ Future<void> showRatingSheet(context) {
               const SizedBox(
                 height: 8,
               ),
-              DriverProfileWidget(onTapped: (){}),
+              DriverProfileWidget(onTapped: () {}),
               const SizedBox(
                 height: 8,
               ),
@@ -98,8 +99,12 @@ Future<void> showRatingSheet(context) {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   InkWell(
-                    onTap:(){
-                      Navigator.pop(context);
+                    onTap: () {
+                       Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => BottomNavBarView()),
+                          (route) => false);
                     },
                     child: Container(
                       height: 45,
@@ -115,20 +120,25 @@ Future<void> showRatingSheet(context) {
                     ),
                   ),
                   InkWell(
-                    onTap:(){
-                      Navigator.push(context, MaterialPageRoute(builder: (context)=>const PaymentView()));
+                    onTap: () {
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => BottomNavBarView()),
+                              (route) => false);
                     },
                     child: Container(
                       height: 45,
                       width: 150,
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(6),
-                          color:FrontendConfigs.kPrimaryColor,),
+                        borderRadius: BorderRadius.circular(6),
+                        color: FrontendConfigs.kPrimaryColor,
+                      ),
                       child: Center(
                           child: CustomText(
-                            text: 'Submit',
-                            color: Colors.white,
-                          )),
+                        text: 'Submit',
+                        color: Colors.white,
+                      )),
                     ),
                   )
                 ],
@@ -141,6 +151,7 @@ Future<void> showRatingSheet(context) {
         );
       });
 }
+
 Future<void> goingTOPickingUpSheet(context) {
   return showModalBottomSheet(
       shape: const RoundedRectangleBorder(
@@ -155,7 +166,7 @@ Future<void> goingTOPickingUpSheet(context) {
           padding: const EdgeInsets.symmetric(horizontal: 18.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize:MainAxisSize.min,
+            mainAxisSize: MainAxisSize.min,
             children: [
               const SizedBox(
                 height: 12,
@@ -176,15 +187,17 @@ Future<void> goingTOPickingUpSheet(context) {
               const SizedBox(
                 height: 24,
               ),
-              DriverProfileWidget(onTapped: (){}),
+              DriverProfileWidget(onTapped: () {}),
               const SizedBox(
                 height: 24,
               ),
-              AppButton(onPressed: (){
-                showRatingSheet(context);
-              }, btnLabel:'End Trip'),
+              AppButton(
+                  onPressed: () {
+                    showRatingSheet(context);
+                  },
+                  btnLabel: 'End Trip'),
               const SizedBox(
-                height:10,
+                height: 10,
               ),
             ],
           ),

@@ -2,6 +2,23 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
 
 class RideServices {
+  ///Create Ride
+  Future<String> createRide({required RideModel model}) async {
+    DocumentReference docRef =
+        FirebaseFirestore.instance.collection('rideCollection').doc();
+    await docRef.set(model.toJson(docRef.id));
+    return docRef.id.toString();
+  }
+
+  ///Stream Ride By ID
+  Stream<RideModel> streamRideByID(String uid) {
+    return FirebaseFirestore.instance
+        .collection('rideCollection')
+        .doc(uid)
+        .snapshots()
+        .map((event) => RideModel.fromJson(event.data()!));
+  }
+
   ///Stream My Rides
   Stream<List<RideModel>> streamCompletedRides(String userID) {
     return FirebaseFirestore.instance

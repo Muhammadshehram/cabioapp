@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:riding_app/infrastructure/models/ride.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import '../../../../../configuration/frontend_configs.dart';
+import '../../../../../infrastructure/services/ride.dart';
 import '../../../../elements/custom_text.dart';
 import '../../../../elements/round_button.dart';
 import '../../../driver_view/layout/selection_location_widget.dart';
@@ -16,6 +18,10 @@ import '../../layout/profile_widget.dart';
 import 'widgets/ride_alert_dialogue.dart';
 
 class RideStartBody extends StatefulWidget {
+  final String rideID;
+
+  const RideStartBody({super.key, required this.rideID});
+
   @override
   State<RideStartBody> createState() => RideStartBodyState();
 }
@@ -64,15 +70,17 @@ class RideStartBodyState extends State<RideStartBody> {
       ]);
       setState(() {});
     });
+
+    RideServices().streamRideByID(widget.rideID.toString()).listen((event) {
+      if (event.isCompleted == true) {
+        rideArrivedDialog(context);
+      }
+    });
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    Timer(const Duration(seconds: 3), () {
-      rideArrivedDialog(context);
-    });
-    print(markers.length);
     return Stack(children: [
       GoogleMap(
         zoomControlsEnabled: false,
@@ -137,6 +145,7 @@ class RideStartBodyState extends State<RideStartBody> {
                 height: 8,
               ),
               ProfileWidget(
+                model: RideModel(),
                 onTapped: () {
                   Navigator.push(
                       context,
@@ -159,7 +168,7 @@ class RideStartBodyState extends State<RideStartBody> {
                 body: '089 Stark Gateway',
                 onPressed: () {},
               ),
-               Padding(
+              Padding(
                 padding: EdgeInsets.only(left: 20),
                 child: DottedLine(
                   direction: Axis.vertical,

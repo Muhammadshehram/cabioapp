@@ -3,6 +3,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:riding_app/presentation/elements/app_button.dart';
+import 'package:riding_app/presentation/elements/flush_bar.dart';
+import 'package:riding_app/presentation/view/pessenger_view/select_car/select_car_view.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import 'layout/bottom_sheets/pick_up_sheet.dart';
@@ -41,12 +44,13 @@ class HomeViewState extends State<HomeView> {
 
   Future setSourceAndDestinationIcons() async {
     final Uint8List icon1 =
-    await getBytesFromAsset('assets/images/marker.png', 240);
+        await getBytesFromAsset('assets/images/marker.png', 240);
 
     destinationIcon = await BitmapDescriptor.fromBytes(icon1);
     setState(() {});
     return Future.value(true);
   }
+
   @override
   void initState() {
     setSourceAndDestinationIcons().then((value) {
@@ -59,9 +63,7 @@ class HomeViewState extends State<HomeView> {
       ]);
       setState(() {});
     });
-    Timer(
-        const Duration(seconds: 3),
-            () => piUpLocationBottomSheet(context));
+    // Timer(const Duration(seconds: 3), () => piUpLocationBottomSheet(context));
 
     super.initState();
   }
@@ -82,35 +84,70 @@ class HomeViewState extends State<HomeView> {
           },
         ),
         SlidingUpPanel(
-          minHeight:200,
+          minHeight: 250,
+          maxHeight: 250,
           borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(12), topRight: Radius.circular(12)),
           panel: Padding(
-            padding: const EdgeInsets.symmetric(horizontal:18),
+            padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Column(
               children: [
-                const SizedBox(height:12,),
+                const SizedBox(
+                  height: 12,
+                ),
                 Container(
                   alignment: Alignment.center,
                   height: 3,
                   width: 36,
                   decoration: BoxDecoration(
-                    color:const Color(0xffE0E0E0),
+                    color: const Color(0xffE0E0E0),
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                const SizedBox(height:18,),
+                const SizedBox(
+                  height: 18,
+                ),
                 HomeField(
                     svg: 'assets/svg/pickup_icon.svg',
                     hint: 'Enter your pickup location',
                     controller: _pickUpController,
                     inputType: TextInputType.text),
-                const SizedBox(height:18,),
+                const SizedBox(
+                  height: 18,
+                ),
                 HomeField(
                     svg: 'assets/svg/location_icon.svg',
                     hint: 'Where you want to go?',
                     controller: _dropLocationController,
-                    inputType: TextInputType.text)
+                    inputType: TextInputType.text),
+                const SizedBox(
+                  height: 18,
+                ),
+                AppButton(
+                    onPressed: () {
+                      if (_pickUpController.text.isEmpty) {
+                        getFlushBar(context,
+                            title: "Kindly select your pickup location.");
+                        return;
+                      }
+                      if (_dropLocationController.text.isEmpty) {
+                        getFlushBar(context,
+                            title: "Kindly select your drop off location.");
+                        return;
+                      }
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => SelectCarView(
+                                    from: _pickUpController.text,
+                                    to: _dropLocationController.text,
+                                    fromLat: 33.6844,
+                                    fromLng: 73.0479,
+                                    toLat: 33.4365,
+                                    toLng: 72.0172,
+                                  )));
+                    },
+                    btnLabel: "Select Vehicle")
               ],
             ),
           ),
