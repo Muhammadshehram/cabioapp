@@ -10,6 +10,7 @@ import 'package:riding_app/infrastructure/services/ride.dart';
 import 'package:riding_app/infrastructure/services/vehicle.dart';
 import 'package:riding_app/presentation/elements/flush_bar.dart';
 import 'package:riding_app/presentation/elements/processing_widget.dart';
+import '../../../../application/helper.dart';
 import '../../../../configuration/frontend_configs.dart';
 import '../../../elements/app_button.dart';
 import '../../../elements/custom_appbar.dart';
@@ -52,7 +53,11 @@ class _SelectCarViewState extends State<SelectCarView> {
 
   @override
   void initState() {
-    distance = _calculateDistance();
+    distance = calculateDistance(
+        fromLat: widget.fromLat,
+        fromLng: widget.fromLng,
+        toLat: widget.toLat,
+        toLng: widget.toLng);
     setState(() {});
     super.initState();
   }
@@ -189,8 +194,10 @@ class _SelectCarViewState extends State<SelectCarView> {
                               distance: distance,
                               travelTime: time,
                               amount: amount,
-                              lat: widget.toLat,
-                              lng: widget.toLng,
+                              fromLng: widget.fromLng,
+                              fromLat: widget.fromLat,
+                              toLat: widget.toLat,
+                              toLng: widget.toLng,
                               vehicleType: selectedVehicle!.docId.toString(),
                               userId: user.getUserDetails()!.docId.toString(),
                               userName: user.getUserDetails()!.name.toString(),
@@ -225,16 +232,5 @@ class _SelectCarViewState extends State<SelectCarView> {
             ),
           );
         });
-  }
-
-  double _calculateDistance() {
-    return (Geolocator.distanceBetween(
-              widget.fromLat.toDouble(),
-              widget.fromLng.toDouble(),
-              widget.toLat.toDouble(),
-              widget.toLng.toDouble(),
-            ) /
-            1000)
-        .floorToDouble();
   }
 }

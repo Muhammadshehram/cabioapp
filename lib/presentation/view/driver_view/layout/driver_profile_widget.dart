@@ -1,53 +1,73 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../infrastructure/models/ride.dart';
 import '../../../elements/custom_text.dart';
 
 class DriverProfileWidget extends StatelessWidget {
-  DriverProfileWidget({Key? key,required this.onTapped}) : super(key: key);
-  VoidCallback onTapped;
+  final RideModel model;
+
+  DriverProfileWidget({Key? key, required this.model}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap:onTapped,
-      child: Row(
-        mainAxisAlignment:MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              CircleAvatar(
-                  radius: 26,
-                  child: Image.asset(
-                    "assets/images/profile.png",
-                    fit: BoxFit.fill,
-                  )),
-              const SizedBox(width:11,),
-              Column(
-                crossAxisAlignment:CrossAxisAlignment.start,
-                children: [
-                  CustomText(
-                    text: "Daniel Austin",
-                    color: const Color(0xff3F3D56),
-                    fontWeight:FontWeight.w600,
-                  ),
-                ],
-              )
-            ],
-          ),
-          Column(
-            crossAxisAlignment:CrossAxisAlignment.end,
-            children: [
-              CustomText(text: '\$15.00',fontSize:15,fontWeight:FontWeight.w600,),
-              const SizedBox(height:3,),
-              Row(
-                children: [
-                  CustomText(text: '10.3 km',fontSize:12,),
-                  const SizedBox(width:3,),
-                  CustomText(text: '14 min',fontSize:12),
-                ],
-              )
-            ],)
-        ],
-      ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(100),
+              child: CachedNetworkImage(
+                imageUrl: model.riderImage.toString(),
+                height: 62,
+                width: 62,
+                memCacheHeight: 500,
+                memCacheWidth: 500,
+                fit: BoxFit.fill,
+                progressIndicatorBuilder:
+                    (context, url, downloadProgress) =>
+                    Image.asset(
+                      'assets/images/ph.jpg',
+                      height: 62,
+                      width: 62,
+                      fit: BoxFit.cover,
+                    ),
+                errorWidget: (context, url, error) =>
+                    Image.asset(
+                      'assets/images/ph.jpg',
+                      height: 62,
+                      width: 62,
+                      fit: BoxFit.cover,
+                    ),
+              ),
+            ),
+            const SizedBox(
+              width: 11,
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomText(
+                  text: model.riderName.toString(),
+                  color: const Color(0xff3F3D56),
+                  fontWeight: FontWeight.w600,
+                ),
+              ],
+            )
+          ],
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            CustomText(
+              text: 'PKR ${model.amount.toString()}.00',
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+            ),
+          ],
+        )
+      ],
     );
   }
 }

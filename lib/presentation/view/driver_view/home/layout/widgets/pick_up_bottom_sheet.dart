@@ -68,7 +68,7 @@ Future<void> pickUpBottomSheetSheet(context) {
               const SizedBox(
                 height: 8,
               ),
-              DriverProfileWidget(onTapped: (){}),
+              // DriverProfileWidget(onTapped: (){}),
               const SizedBox(
                 height: 8,
               ),

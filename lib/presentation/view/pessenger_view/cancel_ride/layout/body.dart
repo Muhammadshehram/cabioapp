@@ -1,185 +1,176 @@
 import 'package:flutter/material.dart';
+import 'package:loading_overlay/loading_overlay.dart';
+import 'package:provider/provider.dart';
+import 'package:riding_app/infrastructure/services/ride.dart';
+import 'package:riding_app/presentation/view/pessenger_view/bottom_nav_bar/bottom_nav_bar_view.dart';
 
+import '../../../../../application/user_provider.dart';
 import '../../../../../configuration/frontend_configs.dart';
+import '../../../../elements/app_button.dart';
+import '../../../../elements/auth_field.dart';
 import '../../../../elements/custom_text.dart';
+import '../../../../elements/flush_bar.dart';
+import '../../../../elements/navigation_dialog.dart';
+import '../../../../elements/processing_widget.dart';
 
 class CancelRideBody extends StatefulWidget {
-  const CancelRideBody({Key? key}) : super(key: key);
+  final String rideID;
+
+  CancelRideBody({Key? key, required this.rideID}) : super(key: key);
 
   @override
   State<CancelRideBody> createState() => _CancelRideBodyState();
 }
 
 class _CancelRideBodyState extends State<CancelRideBody> {
-  bool waiting = false;
-  bool contact = false;
-  bool destination = false;
-  bool pickup = false;
-  bool wrongAddress = false;
-  bool reasonable = false;
-  final TextEditingController _searchController = TextEditingController();
+  bool isLoading = false;
+
+  List<String> reasons = [
+    "Misleading or Scam",
+    "Sexually Inappropriate",
+    "Offensive",
+    "Violence",
+    "Prohibited Content",
+    "Spam",
+    "False News",
+    "Political candidate or Issue",
+    "Other"
+  ];
+
+  String selectedReason = "";
+  TextEditingController controller = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
+    var user = Provider.of<UserProvider>(context);
+    return LoadingOverlay(
+      isLoading: isLoading,
+      progressIndicator: const ProcessingWidget(),
+      color: Colors.transparent,
       child: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height:12,),
-              CustomText(
-                text: 'Please select the reason of cancellation',
-                fontSize: 16,
-                fontWeight: FontWeight.w300,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 30,
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10.0),
+              child: Text(
+                "Please select the reason of cancellation.",
+                style: TextStyle(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16),
               ),
-              const SizedBox(height:12,),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Checkbox(
-                      checkColor: Colors.white,
-                      activeColor:FrontendConfigs.kPrimaryColor,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(5)),
-                      value: waiting,
-                      onChanged: (bool? value) {
-                        setState(() {
-                          waiting = value!;
-                        });
-                      }),
-                  CustomText(text: 'Waiting for long time'),
-                ],
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10.0),
+              child: Text(
+                "Help us understand what's happening with this ride. How would you describe it?",
+                style: TextStyle(color: Colors.grey, fontSize: 14),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Checkbox(
-                      checkColor: Colors.white,
-                      activeColor:FrontendConfigs.kPrimaryColor,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(5)),
-                      value: contact,
-                      onChanged: (bool? value) {
-                        setState(() {
-                          contact = value!;
-                        });
-                      }),
-                  CustomText(text: 'Unable to contact driver'),
-                ],
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            ...reasons
+                .map((e) => Column(
+                      children: [
+                        ListTile(
+                          selected: selectedReason == e,
+                          selectedTileColor:
+                              FrontendConfigs.kPrimaryColor.withOpacity(0.3),
+                          onTap: () {
+                            selectedReason = e;
+                            setState(() {});
+                          },
+                          trailing: const Icon(
+                            Icons.arrow_forward_ios,
+                            color: Colors.black,
+                            size: 15,
+                          ),
+                          title: Text(
+                            e.toString(),
+                            style: const TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        const Divider(
+                          height: 0,
+                        )
+                      ],
+                    ))
+                .toList(),
+            SizedBox(
+              height: 10,
+            ),
+            if (selectedReason == "Other")
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18.0),
+                child: CustomTextField(
+                  text: 'Kindly provide reason...',
+                  keyBoardType: TextInputType.multiline,
+                  controller: controller,
+                  onTap: () {},
+                  icon: '',
+                ),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Checkbox(
-                      checkColor: Colors.white,
-                      activeColor:FrontendConfigs.kPrimaryColor,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(5)),
-                      value: destination,
-                      onChanged: (bool? value) {
-                        setState(() {
-                          destination = value!;
-                        });
-                      }),
-                  CustomText(text: 'Driver denied to go to destination'),
-                ],
+            SizedBox(
+              height: 24,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18.0),
+              child: AppButton(
+                btnLabel: 'Submit Report',
+                onPressed: () async {
+                  if (selectedReason == "") {
+                    getFlushBar(context, title: "Kindly select reason.");
+                    return;
+                  }
+                  if (selectedReason == "Other") {
+                    if (controller.text.isEmpty) {
+                      getFlushBar(context, title: "Kindly write reason.");
+                      return;
+                    }
+                  }
+                  isLoading = true;
+                  setState(() {});
+                  try {
+                    await RideServices()
+                        .cancelRide(
+                            rideID: widget.rideID.toString(),
+                            userID: user.getUserDetails()!.docId.toString())
+                        .then((value) {
+                      showNavigationDialog(context,
+                          message: "Ride has been cancelled successfully.",
+                          buttonText: "Okay", navigation: () {
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => BottomNavBarView()),
+                            (route) => false);
+                      },
+                          secondButtonText: "secondButtonText",
+                          showSecondButton: false);
+                    });
+                  } catch (e) {
+                    getFlushBar(context, title: e.toString());
+                  } finally {
+                    isLoading = false;
+                    setState(() {});
+                  }
+                },
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Checkbox(
-                      checkColor: Colors.white,
-                      activeColor: FrontendConfigs.kPrimaryColor,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(5)),
-                      value: pickup,
-                      onChanged: (bool? value) {
-                        setState(() {
-                          pickup = value!;
-                        });
-                      }),
-                  CustomText(text: 'Driver denied to come to pickup'),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Checkbox(
-                      checkColor: Colors.white,
-                      activeColor:FrontendConfigs.kPrimaryColor,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(5)),
-                      value: wrongAddress,
-                      onChanged: (bool? value) {
-                        setState(() {
-                          wrongAddress = value!;
-                        });
-                      }),
-                  CustomText(text: 'Wrong address shown'),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Checkbox(
-                      checkColor: Colors.white,
-                      activeColor: FrontendConfigs.kPrimaryColor,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(5)),
-                      value: contact,
-                      onChanged: (bool? value) {
-                        setState(() {
-                          contact = value!;
-                        });
-                      }),
-                  CustomText(text: 'The price is not reasonable'),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Checkbox(
-                      checkColor: Colors.white,
-                      activeColor:FrontendConfigs.kPrimaryColor,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(5)),
-                      value: reasonable,
-                      onChanged: (bool? value) {
-                        setState(() {
-                          reasonable = value!;
-                        });
-                      }),
-                  CustomText(text: 'Other'),
-                ],
-              ),
-              const SizedBox(
-                height: 18,
-              ),
-              SizedBox(
-                height:49,
-                child: TextFormField(
-                  keyboardType:TextInputType.text,
-                  controller:_searchController,
-                  decoration: InputDecoration(
-                    hintText: 'Other reason',
-                    hintStyle: TextStyle(
-                        color:FrontendConfigs.kIconColor,
-                        fontSize: 14,
-                        letterSpacing: 1.5,
-                        fontWeight: FontWeight.w400),
-                    border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(30),
-                        borderSide: BorderSide(color:FrontendConfigs.kIconColor)),
-                    fillColor:FrontendConfigs.kAuthColor,
-                    filled: true,
-                    ),
-                  ),
-              ),
-
-            ],
-          ),
+            ),
+            SizedBox(
+              height: 40,
+            ),
+          ],
         ),
       ),
     );

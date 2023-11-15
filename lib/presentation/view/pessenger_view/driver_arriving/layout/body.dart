@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
+import 'package:riding_app/application/call_helper.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
 import 'package:riding_app/infrastructure/services/ride.dart';
+import 'package:riding_app/presentation/view/pessenger_view/cancel_ride/cancel_ride_view.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import '../../../../../configuration/frontend_configs.dart';
@@ -102,7 +104,8 @@ class DriverArrivingBodyState extends State<DriverArrivingBody> {
               },
             ),
             SlidingUpPanel(
-              minHeight: 250,
+              minHeight: 280,
+              maxHeight: 280,
               borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(12), topRight: Radius.circular(12)),
               panel: Padding(
@@ -175,7 +178,14 @@ class DriverArrivingBodyState extends State<DriverArrivingBody> {
                           widht: 18,
                           color: FrontendConfigs.kAuthColor,
                           svgColor: Colors.white,
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => CancelRideView(
+                                          rideID: rideModel.docId.toString(),
+                                        )));
+                          },
                         ),
                         const SizedBox(
                           width: 18,
@@ -193,7 +203,9 @@ class DriverArrivingBodyState extends State<DriverArrivingBody> {
                           icon: 'assets/svg/telephone_icon.svg',
                           color: FrontendConfigs.kPrimaryColor,
                           svgColor: Colors.white,
-                          onPressed: () {},
+                          onPressed: () {
+                            callHelper(rideModel.riderPhoneNumber.toString());
+                          },
                         )
                       ],
                     )

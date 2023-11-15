@@ -60,7 +60,7 @@ Future<void> requestBottomSheet(BuildContext context) {
               const SizedBox(
                 height: 8,
               ),
-              DriverProfileWidget(onTapped: (){}),
+              // DriverProfileWidget(onTapped: (){}),
               const SizedBox(
                 height: 8,
               ),

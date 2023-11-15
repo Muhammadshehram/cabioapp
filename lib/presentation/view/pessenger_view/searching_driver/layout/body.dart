@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import 'package:riding_app/configuration/frontend_configs.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
 import 'package:riding_app/infrastructure/services/ride.dart';
+import 'package:riding_app/presentation/elements/app_button.dart';
 import 'package:slider_button/slider_button.dart';
 
 import '../../../../elements/custom_text.dart';
@@ -143,32 +144,18 @@ class SearchingDrivingBodyState extends State<SearchingDrivingBody> {
       Align(
         alignment: Alignment.bottomCenter,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 18.0),
-          child: SliderButton(
-            shimmer: true,
-            baseColor: Colors.white,
-            buttonSize: 45,
-            height: 60,
-            width: 200,
-            backgroundColor: FrontendConfigs.kPrimaryColor,
-            action: () {
-              _timer!.cancel();
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const CancelRideView()));
-            },
-            label: const Text(
-              ">>> Slide to cancel",
-              style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 14),
-            ),
-            icon: SvgPicture.asset("assets/svg/cancel_icon.svg"),
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 18.0,vertical: 10),
+          child: AppButton(
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            CancelRideView(rideID: widget.rideID.toString())));
+              },
+              btnLabel: "Cancel Ride"),
         ),
-      )
+      ),
     ]);
   }
 }

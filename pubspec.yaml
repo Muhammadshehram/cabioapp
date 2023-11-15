@@ -45,8 +45,11 @@ dependencies:
   geolocator: ^10.1.0
 
 
+
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1
+
+  flutter_polyline_points: any
   flutter_test:
     sdk: flutter
 flutter_icons:

@@ -12,7 +12,6 @@ class RideStartView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: customAppBar(context),
       body: RideStartBody(
         rideID: rideID,
       ),

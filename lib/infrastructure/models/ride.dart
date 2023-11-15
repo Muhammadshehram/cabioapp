@@ -25,8 +25,10 @@ class RideModel {
   bool? isCancelled;
   bool? isPending;
   bool? isProcessed;
-  num? lat;
-  num? lng;
+  num? fromLat;
+  num? fromLng;
+  num? toLat;
+  num? toLng;
   String? userId;
   String? userName;
   String? userImage;
@@ -49,8 +51,10 @@ class RideModel {
     this.isCancelled,
     this.isPending,
     this.isArrived,
-    this.lat,
-    this.lng,
+    this.fromLat,
+    this.fromLng,
+    this.toLat,
+    this.toLng,
     this.userId,
     this.userName,
     this.isProcessed,
@@ -73,8 +77,10 @@ class RideModel {
         amount: json["amount"],
         isCompleted: json["isCompleted"],
         isCancelled: json["isCancelled"],
-        lat: json["lat"],
-        lng: json["lng"],
+        fromLat: json["fromLat"],
+        fromLng: json["fromLng"],
+        toLat: json["toLat"],
+        toLng: json["toLng"],
         userId: json["userID"],
         userName: json["userName"],
         isProcessed: json["isProcessed"],
@@ -82,7 +88,7 @@ class RideModel {
         userPhoneNumber: json["userPhoneNumber"],
         isPending: json["isPending"],
         vehicleType: json["vehicleType"],
-    isArrived: json["isArrived"],
+        isArrived: json["isArrived"],
       );
 
   Map<String, dynamic> toJson(String docID) => {
@@ -102,8 +108,10 @@ class RideModel {
         "isProcessed": false,
         "isPending": true,
         "isArrived": false,
-        "lat": lat,
-        "lng": lng,
+        "fromLat": fromLat,
+        "fromLng": fromLng,
+        "toLat": toLat,
+        "toLng": toLng,
         "userID": userId,
         "userName": userName,
         "userImage": userImage,

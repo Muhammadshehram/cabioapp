@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../elements/custom_appbar.dart';
+import '../cancel_ride/cancel_ride_view.dart';
 import 'layout/body.dart';
 
 class DriverArrivingView extends StatelessWidget {
@@ -9,11 +10,19 @@ class DriverArrivingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: customAppBar(context),
-      body: DriverArrivingBody(
-        rideID: rideID,
+    return WillPopScope(
+      onWillPop: () async {
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => CancelRideView(rideID: rideID)));
+        return Future.value(true);
+      },
+      child: Scaffold(
+        extendBodyBehindAppBar: true,
+        body: DriverArrivingBody(
+          rideID: rideID,
+        ),
       ),
     );
   }

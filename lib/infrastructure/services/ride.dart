@@ -42,4 +42,13 @@ class RideServices {
         .map((event) =>
             event.docs.map((e) => RideModel.fromJson(e.data())).toList());
   }
+
+  ///Cancel Ride
+  Future<void> cancelRide(
+      {required String userID, required String rideID}) async {
+    return await FirebaseFirestore.instance
+        .collection('rideCollection')
+        .doc(rideID)
+        .update({"isCancelled": true, 'isPending': false});
+  }
 }
