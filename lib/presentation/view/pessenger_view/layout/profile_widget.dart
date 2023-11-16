@@ -118,8 +118,9 @@ class ProfileWidget extends StatelessWidget {
                                                                     .map((e) => e
                                                                         .rating!)
                                                                     .toList())
-                                                        .toString())
+                                                        .toStringAsFixed(1))
                                               else
+
                                                 CustomText(
                                                     text: 'Calculating..')
                                             else

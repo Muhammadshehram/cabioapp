@@ -42,25 +42,25 @@ class ChatBody extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 14,),
-            ListView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: Utils.profileCard.length,
-                itemBuilder: (context, i) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: ProfileCardWidget(
-                      profileImage: Utils.profileCard[i].profileImage,
-                      name: Utils.profileCard[i].name,
-                      details: Utils.profileCard[i].details,
-                      time: Utils.profileCard[i].time,
-                      isShow: true,
-                      onPressed: () {
-                        Navigator.push(context, MaterialPageRoute(
-                            builder: (context) => ChatView()));
-                      },),
-                  );
-                }),
+            // ListView.builder(
+            //     shrinkWrap: true,
+            //     physics: const NeverScrollableScrollPhysics(),
+            //     itemCount: Utils.profileCard.length,
+            //     itemBuilder: (context, i) {
+            //       return Padding(
+            //         padding: const EdgeInsets.symmetric(vertical: 12),
+            //         child: ProfileCardWidget(
+            //           profileImage: Utils.profileCard[i].profileImage,
+            //           name: Utils.profileCard[i].name,
+            //           details: Utils.profileCard[i].details,
+            //           time: Utils.profileCard[i].time,
+            //           isShow: true,
+            //           onPressed: () {
+            //             Navigator.push(context, MaterialPageRoute(
+            //                 builder: (context) => ChatView()));
+            //           },),
+            //       );
+            //     }),
             ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),

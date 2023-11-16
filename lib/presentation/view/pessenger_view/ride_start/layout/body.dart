@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:ui' as ui;
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,10 +9,13 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/call_helper.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
+import 'package:riding_app/presentation/view/pessenger_view/chat_with_driver/chat_view.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import '../../../../../application/helper.dart';
 import '../../../../../configuration/frontend_configs.dart';
+import '../../../../../infrastructure/models/group.dart';
+import '../../../../../infrastructure/services/chat.dart';
 import '../../../../../infrastructure/services/ride.dart';
 import '../../../../elements/custom_text.dart';
 import '../../../../elements/round_button.dart';
@@ -58,12 +62,12 @@ class RideStartBodyState extends State<RideStartBody> {
 
   Future setSourceAndDestinationIcons() async {
     final Uint8List icon1 =
-        await getBytesFromAsset('assets/images/marker.png', 120);
+        await getBytesFromAsset('assets/images/to_marker.png', 80);
 
     sourceIcon = await BitmapDescriptor.fromBytes(icon1);
     setState(() {});
     final Uint8List icon2 =
-        await getBytesFromAsset('assets/images/marker.png', 120);
+        await getBytesFromAsset('assets/images/from_marker.png', 80);
 
     destinationIcon = await BitmapDescriptor.fromBytes(icon2);
     setState(() {});
@@ -112,6 +116,7 @@ class RideStartBodyState extends State<RideStartBody> {
                       icon: destinationIcon!),
                 ]);
               });
+
               isFirstLoad = false;
             }
           }
@@ -134,7 +139,7 @@ class RideStartBodyState extends State<RideStartBody> {
             ),
             SlidingUpPanel(
               minHeight: 240,
-              maxHeight: 430,
+              maxHeight: 500,
               borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(12), topRight: Radius.circular(12)),
               panel: Padding(
@@ -192,8 +197,9 @@ class RideStartBodyState extends State<RideStartBody> {
                         Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) =>
-                                    const DriverDetailsView()));
+                                builder: (context) => DriverDetailsView(
+                                      rideModel: rideModel,
+                                    )));
                       },
                     ),
                     const SizedBox(
@@ -248,7 +254,13 @@ class RideStartBodyState extends State<RideStartBody> {
                           icon: 'assets/svg/message.svg',
                           color: FrontendConfigs.kPrimaryColor,
                           svgColor: Colors.white,
-                          onPressed: () {},
+                          onPressed: () async {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        ChatView(model: rideModel)));
+                          },
                         ),
                         const SizedBox(
                           width: 18,

@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:riding_app/application/call_helper.dart';
+import 'package:riding_app/infrastructure/models/ride.dart';
 
 import '../../../../configuration/frontend_configs.dart';
+import '../../../elements/round_button.dart';
 import 'layout/body.dart';
 
 class ChatView extends StatefulWidget {
+  final RideModel model;
+
+  const ChatView({super.key, required this.model});
+
   @override
   _ChatViewState createState() => _ChatViewState();
 }
@@ -25,7 +32,7 @@ class _ChatViewState extends State<ChatView> {
           },
         ),
         title: Text(
-          "Daniel Austin",
+          widget.model.riderName.toString(),
           style: TextStyle(
               color: FrontendConfigs.kPrimaryColor,
               fontSize: 16,
@@ -34,28 +41,19 @@ class _ChatViewState extends State<ChatView> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
-          Padding(
-            padding: const EdgeInsets.all(18.0),
-            child: InkWell(
-              onTap: () {},
-              borderRadius: BorderRadius.circular(100),
-              child: Container(
-                height: 20,
-                width: 20,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(100),
-                    border: Border.all(color: FrontendConfigs.kPrimaryColor)),
-                child: Icon(
-                  Icons.more_horiz_rounded,
-                  color: FrontendConfigs.kPrimaryColor,
-                  size: 15,
-                ),
-              ),
-            ),
-          )
+          IconButton(
+              onPressed: () {
+                callHelper(widget.model.riderPhoneNumber.toString());
+              },
+              icon: Icon(
+                Icons.call,
+                color: FrontendConfigs.kPrimaryColor,
+              )),
         ],
       ),
-      body: ChatViewBody(),
+      body: ChatViewBody(
+        model: widget.model,
+      ),
     );
   }
 }

@@ -93,23 +93,30 @@ class _SelectCarViewState extends State<SelectCarView> {
                       const SizedBox(
                         height: 14,
                       ),
-                      Expanded(
-                          child: ListView.builder(
-                              itemCount: vehicleList.length,
-                              itemBuilder: (context, i) {
-                                return SelectCarWidget(
-                                  model: vehicleList[i],
-                                  totalDistance: distance,
-                                  onTap: () {
-                                    selectedVehicle = vehicleList[i];
-                                    setState(() {});
-                                  },
-                                  isSelected: selectedVehicle == null
-                                      ? false
-                                      : vehicleList[i].docId ==
-                                          selectedVehicle!.docId.toString(),
-                                );
-                              })),
+                      vehicleList.isNotEmpty
+                          ? vehicleList[0].docId == null
+                              ? Center(
+                                  child: ProcessingWidget(),
+                                )
+                              : Expanded(
+                                  child: ListView.builder(
+                                      itemCount: vehicleList.length,
+                                      itemBuilder: (context, i) {
+                                        return SelectCarWidget(
+                                          model: vehicleList[i],
+                                          totalDistance: distance,
+                                          onTap: () {
+                                            selectedVehicle = vehicleList[i];
+                                            setState(() {});
+                                          },
+                                          isSelected: selectedVehicle == null
+                                              ? false
+                                              : vehicleList[i].docId ==
+                                                  selectedVehicle!.docId
+                                                      .toString(),
+                                        );
+                                      }))
+                          : SizedBox(),
                     ],
                   ),
                 ),
@@ -162,7 +169,7 @@ class _SelectCarViewState extends State<SelectCarView> {
                                   ),
                                   CustomText(
                                       text:
-                                          '${selectedVehicle!.perKmPrice! * distance} km')
+                                          'PKR: ${selectedVehicle!.perKmPrice! * distance}')
                                 ],
                               )
                           ],
@@ -193,7 +200,7 @@ class _SelectCarViewState extends State<SelectCarView> {
                               riderPhoneNumber: "",
                               distance: distance,
                               travelTime: time,
-                              amount: amount,
+                              amount: selectedVehicle!.perKmPrice! * distance,
                               fromLng: widget.fromLng,
                               fromLat: widget.fromLat,
                               toLat: widget.toLat,

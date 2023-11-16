@@ -43,6 +43,17 @@ class RideServices {
             event.docs.map((e) => RideModel.fromJson(e.data())).toList());
   }
 
+  ///Stream Riders Rides
+  Stream<List<RideModel>> streamRiderRides(String userID) {
+    return FirebaseFirestore.instance
+        .collection('rideCollection')
+        .where('riderID', isEqualTo: userID)
+        .where('isCompleted', isEqualTo: true)
+        .snapshots()
+        .map((event) =>
+            event.docs.map((e) => RideModel.fromJson(e.data())).toList());
+  }
+
   ///Cancel Ride
   Future<void> cancelRide(
       {required String userID, required String rideID}) async {

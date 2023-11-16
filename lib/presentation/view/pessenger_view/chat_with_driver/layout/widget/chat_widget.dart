@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:riding_app/infrastructure/models/group_message_model.dart';
 
 import '../../../../../../configuration/frontend_configs.dart';
 import '../../../../../../models/message.dart';
 
 class MessageRowWidget extends StatelessWidget {
-  final Message message;
+  final GroupMessageModel message;
   final bool current;
 
   const MessageRowWidget(
@@ -19,11 +21,10 @@ class MessageRowWidget extends StatelessWidget {
         crossAxisAlignment:
             current ? CrossAxisAlignment.start : CrossAxisAlignment.end,
         children: <Widget>[
-
           Container(
               padding: const EdgeInsets.only(
                 bottom: 5,
-                left:12,
+                left: 12,
                 right: 12,
               ),
               child: Column(
@@ -66,15 +67,25 @@ class MessageRowWidget extends StatelessWidget {
                               Padding(
                                 padding: const EdgeInsets.only(right: 10),
                                 child: Text(
-                                  message.description,
+                                  message.message.toString(),
                                   style: const TextStyle(
                                     color: Colors.white,
                                   ),
                                 ),
                               ),
+                              SizedBox(
+                                height: 5,
+                              ),
+                              Text(
+                                DateFormat()
+                                    .add_yMEd()
+                                    .format(message.time!.toDate()),
+                                style: const TextStyle(
+                                    color: Colors.white, fontSize: 11),
+                              ),
                             ],
                           ),
-                        ))
+                        )),
                   ]))
         ]);
   }

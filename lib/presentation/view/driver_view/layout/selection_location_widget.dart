@@ -63,10 +63,13 @@ class RideSelectionWidget extends StatelessWidget {
                 const SizedBox(
                   height: 3,
                 ),
-                CustomText(
-                  text: body,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
+                Container(
+                  width: MediaQuery.of(context).size.width *0.6,
+                  child: CustomText(
+                    text: body,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                  ),
                 )
               ],
             )

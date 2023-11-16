@@ -10,8 +10,9 @@ String riderModelToJson(RiderModel data) => json.encode(data.toJson());
 
 class RiderModel {
   String? docId;
-  int? name;
+  String? name;
   String? phoneNumber;
+  String? image;
   int? createdAt;
 
   RiderModel({
@@ -19,6 +20,7 @@ class RiderModel {
     this.name,
     this.phoneNumber,
     this.createdAt,
+    this.image,
   });
 
   factory RiderModel.fromJson(Map<String, dynamic> json) => RiderModel(
@@ -26,12 +28,14 @@ class RiderModel {
     name: json["name"],
     phoneNumber: json["phoneNumber"],
     createdAt: json["createdAt"],
+    image: json["image"],
   );
 
   Map<String, dynamic> toJson() => {
     "docID": docId,
     "name": name,
     "phoneNumber": phoneNumber,
+    "image": image,
     "createdAt": createdAt,
   };
 }
