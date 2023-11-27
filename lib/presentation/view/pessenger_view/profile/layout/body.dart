@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
+import 'package:riding_app/presentation/elements/navigation_dialog.dart';
+import 'package:riding_app/presentation/view/pessenger_view/auth/log_in/log_in_view.dart';
 import 'package:riding_app/presentation/view/pessenger_view/auth/update_profile/update_profile.dart';
 import 'package:riding_app/presentation/view/privacy_policy_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../configuration/frontend_configs.dart';
@@ -98,12 +101,6 @@ class _ProfileBodyState extends State<ProfileBody> {
                   MaterialPageRoute(builder: (context) => UpdateProfileView()));
             },
           ),
-          SettingWidget(
-            icon: "assets/svg/notification_icon.svg",
-            title: "+966 1114141",
-            name: 'Notification',
-            onTap: () {},
-          ),
           InkWell(
             onTap: () {},
             child: Row(
@@ -154,7 +151,20 @@ class _ProfileBodyState extends State<ProfileBody> {
             },
           ),
           InkWell(
-            onTap: () {},
+            onTap: () {
+              showNavigationDialog(context,
+                  message: "Do you really want to logout from app?",
+                  buttonText: "Yes", navigation: () {
+                SharedPreferences.getInstance().then((value) {
+                  value.clear();
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => PassengerLogInView()),
+                      (route) => false);
+                });
+              }, secondButtonText: "No", showSecondButton: true);
+            },
             child: Padding(
               padding:
                   const EdgeInsets.symmetric(vertical: 8.0, horizontal: 18),

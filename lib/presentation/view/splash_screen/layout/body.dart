@@ -1,9 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:riding_app/presentation/view/pessenger_view/bottom_nav_bar/bottom_nav_bar_view.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../application/user_provider.dart';
+import '../../../../infrastructure/models/user.dart';
+import '../../../../infrastructure/services/user.dart';
 import '../../onboarding/onboarding_view.dart';
-
 
 class SplashBody extends StatefulWidget {
   const SplashBody({Key? key}) : super(key: key);
@@ -15,10 +20,45 @@ class SplashBody extends StatefulWidget {
 class _SplashBodyState extends State<SplashBody> {
   @override
   void initState() {
-    Timer(
-        const Duration(seconds: 3),
-        () => Navigator.pushReplacement(context,
-            MaterialPageRoute(builder: (context) =>  const OnBoardingView())));
+    Timer(const Duration(seconds: 3), () async {
+      await SharedPreferences.getInstance().then((prefs) async {
+        if (prefs.getString('TYPE') != null) {
+          if (prefs.getString('TYPE') == "USER") {
+            var userProvider =
+                Provider.of<UserProvider>(context, listen: false);
+            UserModel model = userModelFromJson(prefs.getString('USER_DATA')!);
+            await UserServices()
+                .fetchUpdatedData(model.docId.toString())
+                .then((value) {
+              userProvider.saveUserDetails(model);
+              prefs.setString("USER_DATA", userModelToJson(value));
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const BottomNavBarView()));
+            });
+          } else if (prefs.getString('TYPE') == 'TRAINER') {
+            //   var userProvider =
+            //   Provider.of<UserProvider>(context, listen: false);
+            //   UserModel model = userModelFromJson(prefs.getString('USER_DATA')!);
+            //   await TrainerServices()
+            //       .fetchUpdatedUserData(model.docId.toString())
+            //       .then((value) {
+            //     userProvider.saveTrainerDetails(value);
+            //     prefs.setString("USER_DATA", trainerModelToJson(value));
+            //     Navigator.push(
+            //         context,
+            //         MaterialPageRoute(
+            //             builder: (context) => const TrainerBottomBarView()));
+            //   });
+          }
+        } else {
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => const OnBoardingView()));
+        }
+      });
+    });
+    // TODO: implement initState
     super.initState();
   }
 
@@ -26,12 +66,12 @@ class _SplashBodyState extends State<SplashBody> {
   Widget build(BuildContext context) {
     return Center(
       child: Column(
-        mainAxisAlignment:MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(
             "assets/images/logo.png",
-            height:150,
-            width:150,
+            height: 150,
+            width: 150,
           ),
         ],
       ),

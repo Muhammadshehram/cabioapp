@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:riding_app/infrastructure/services/city.dart';
 import 'package:riding_app/presentation/view/pessenger_view/auth/log_in/log_in_view.dart';
 import '../../../../../../application/app_state.dart';
 import '../../../../../../application/error_string.dart';
 import '../../../../../../application/sign_up_business_logic.dart';
 import '../../../../../../configuration/frontend_configs.dart';
+import '../../../../../../infrastructure/models/city.dart';
 import '../../../../../../infrastructure/models/user.dart';
 import '../../../../../elements/app_button.dart';
 import '../../../../../elements/auth_field.dart';
@@ -26,10 +28,31 @@ class _SignUpBodyState extends State<SignUpBody> {
   final TextEditingController _emailController = TextEditingController();
 
   final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _phoneNumberController = TextEditingController();
 
   final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
 
   bool isLoading = false;
+  List<CityModel> cityList = [];
+  CityModel? _selectedCity;
+
+  getCities() async {
+    _selectedCity = null;
+    cityList.clear();
+    setState(() {});
+    await CityServices().fetchCities().then((value) {
+      cityList.addAll(value);
+      setState(() {});
+    });
+  }
+
+  @override
+  void initState() {
+    getCities();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +96,20 @@ class _SignUpBodyState extends State<SignUpBody> {
                   height: 18,
                 ),
                 CustomTextField(
+                    isSecure: false,
+                    controller: _phoneNumberController,
+                    icon: "assets/svg/phone.svg",
+                    text: 'Phone Number',
+                    onTap: () {},
+                    keyBoardType: TextInputType.number),
+                const SizedBox(
+                  height: 18,
+                ),
+                _getCityDropDown(),
+                const SizedBox(
+                  height: 18,
+                ),
+                CustomTextField(
                   controller: _passwordController,
                   icon: "assets/svg/lock_icon.svg",
                   text: 'Password',
@@ -85,8 +122,9 @@ class _SignUpBodyState extends State<SignUpBody> {
                 ),
                 CustomTextField(
                   icon: "assets/svg/lock_icon.svg",
-                  text: 'Password',
+                  text: 'Confirm Password',
                   onTap: () {},
+                  controller: _confirmPasswordController,
                   keyBoardType: TextInputType.text,
                   isPassword: true,
                 ),
@@ -103,9 +141,34 @@ class _SignUpBodyState extends State<SignUpBody> {
                         getFlushBar(context, title: 'Email cannot be empty.');
                         return;
                       }
+                      if (_phoneNumberController.text.isEmpty) {
+                        getFlushBar(context,
+                            title: 'Phone Number cannot be empty.');
+                        return;
+                      }
+                      if (_phoneNumberController.text.length != 11) {
+                        getFlushBar(context,
+                            title: 'Kindly enter valid phone number.');
+                        return;
+                      }
+
+                      if (_selectedCity == null) {
+                        getFlushBar(context, title: "Kindly select your city.");
+                        return;
+                      }
                       if (_passwordController.text.isEmpty) {
                         getFlushBar(context,
                             title: 'Password cannot be empty.');
+                        return;
+                      }
+                      if (_confirmPasswordController.text.isEmpty) {
+                        getFlushBar(context,
+                            title: 'Confirm Password cannot be empty.');
+                        return;
+                      }
+                      if (_confirmPasswordController.text !=
+                          _passwordController.text) {
+                        getFlushBar(context, title: 'Password does not match.');
                         return;
                       }
                       _signUpUser(context: context, signUp: signUp);
@@ -130,8 +193,10 @@ class _SignUpBodyState extends State<SignUpBody> {
         .registerNewUser(
       email: _emailController.text,
       password: _passwordController.text,
-      userModel:
-          UserModel(email: _emailController.text, name: _nameController.text),
+      userModel: UserModel(
+          email: _emailController.text,
+          name: _nameController.text,
+          phoneNumber: _phoneNumberController.text),
       context: context,
     )
         .then((user) async {
@@ -158,5 +223,67 @@ class _SignUpBodyState extends State<SignUpBody> {
       setState(() {});
       showErrorDialog(context, message: "An undefined error occurred.");
     });
+  }
+
+  _getCityDropDown() {
+    return Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(30),
+            border: Border.all(color: FrontendConfigs.kIconColor, width: 1)),
+        child: DropdownButton(
+          padding: EdgeInsets.zero,
+          isExpanded: true,
+          underline: const SizedBox(),
+          icon: Padding(
+            padding: const EdgeInsets.only(top: 10.0, right: 10),
+            child: Icon(
+              Icons.arrow_drop_down,
+              color: FrontendConfigs.kPrimaryColor,
+            ),
+          ),
+          hint: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                child: Center(
+                  child: Text(
+                    "Select City",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: FrontendConfigs.kIconColor,
+                        fontWeight: FontWeight.w400),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          value: _selectedCity,
+          iconEnabledColor: FrontendConfigs.kPrimaryColor,
+          iconDisabledColor: FrontendConfigs.kPrimaryColor,
+          style: TextStyle(
+              fontSize: 12, color: Colors.black, fontWeight: FontWeight.w500),
+          onChanged: (newValue) async {
+            setState(() {
+              _selectedCity = newValue;
+            });
+          },
+          items: cityList.map((valueItem) {
+            return DropdownMenuItem(
+                value: valueItem,
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    valueItem.name.toString(),
+                    style: TextStyle(
+                      color: FrontendConfigs.kIconColor,
+                      fontSize: 14,
+                    ),
+                  ),
+                ));
+          }).toList(),
+        ));
   }
 }

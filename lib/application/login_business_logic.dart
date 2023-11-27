@@ -32,7 +32,7 @@ class LoginBusinessLogic {
           userProvider.saveUserDetails(event);
 
           prefs.setString("USER_DATA", userModelToJson(event));
-          prefs.setBool("LOGIN_STATUS", true);
+          prefs.setString("TYPE", "USER");
           auth.setState(Status.Authenticated);
           return event;
         });

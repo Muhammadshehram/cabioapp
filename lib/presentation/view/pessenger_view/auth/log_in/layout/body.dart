@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:riding_app/presentation/view/pessenger_view/auth/forgot_password/layout/body.dart';
 import '../../../../../../application/error_string.dart';
 import '../../../../../../application/login_business_logic.dart';
 import '../../../../../../configuration/enums.dart';
@@ -13,6 +14,7 @@ import '../../../../../elements/error_dialog.dart';
 import '../../../../../elements/flush_bar.dart';
 import '../../../../../elements/processing_widget.dart';
 import '../../../bottom_nav_bar/bottom_nav_bar_view.dart';
+import '../../forgot_password/forgot_password_view.dart';
 import 'log_in_widget.dart';
 
 class LogInBody extends StatelessWidget {
@@ -67,10 +69,15 @@ class LogInBody extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    CustomText(
-                      text: 'Forgot Password?',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
+                    InkWell(
+                      onTap: (){
+                        Navigator.push(context, MaterialPageRoute(builder: (context)=>PassengerForgotPasswordView()));
+                      },
+                      child: CustomText(
+                        text: 'Forgot Password?',
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
                     )
                   ],
                 ),

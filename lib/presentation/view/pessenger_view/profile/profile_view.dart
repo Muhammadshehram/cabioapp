@@ -14,20 +14,7 @@ class ProfileView extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: Padding(
-          padding:
-              const EdgeInsets.only(left: 18.0, top: 11, bottom: 11, right: 4),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(100),
-              color: FrontendConfigs.kPrimaryColor,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(10.0),
-              child: SvgPicture.asset('assets/svg/car_icon.svg'),
-            ),
-          ),
-        ),
+        leading: SizedBox(),
         title: CustomText(
           text: 'My Profile',
           fontSize: 16,

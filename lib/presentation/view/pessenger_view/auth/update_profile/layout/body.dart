@@ -166,6 +166,11 @@ class _UpdateProfileViewBodyState extends State<UpdateProfileViewBody> {
                             title: 'Phone Number cannot be empty.');
                         return;
                       }
+                      if (_phoneNumberController.text.length != 11) {
+                        getFlushBar(context,
+                            title: 'Kindly enter valid phone number.');
+                        return;
+                      }
 
                       try {
                         isLoading = true;
