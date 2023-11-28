@@ -1,67 +1,303 @@
 import 'package:flutter/material.dart';
+import 'package:loading_overlay/loading_overlay.dart';
+import 'package:provider/provider.dart';
+import 'package:riding_app/infrastructure/models/rider.dart';
+import 'package:riding_app/presentation/view/driver_view/auth/log_in/log_in_view.dart';
+import '../../../../../../application/app_state.dart';
+import '../../../../../../application/error_string.dart';
+import '../../../../../../application/sign_up_business_logic.dart';
 import '../../../../../../configuration/frontend_configs.dart';
+import '../../../../../../infrastructure/models/city.dart';
+import '../../../../../../infrastructure/services/city.dart';
 import '../../../../../elements/app_button.dart';
 import '../../../../../elements/auth_field.dart';
+import '../../../../../elements/error_dialog.dart';
+import '../../../../../elements/flush_bar.dart';
+import '../../../../../elements/navigation_dialog.dart';
+import '../../../../../elements/processing_widget.dart';
 import '../../car_registration/car_registration_view.dart';
-class SignUpBody extends StatelessWidget {
+
+class SignUpBody extends StatefulWidget {
   SignUpBody({Key? key}) : super(key: key);
-  final TextEditingController _emailController=TextEditingController();
-  final TextEditingController _nameController=TextEditingController();
-  final TextEditingController _passwordController=TextEditingController();
+
+  @override
+  State<SignUpBody> createState() => _SignUpBodyState();
+}
+
+class _SignUpBodyState extends State<SignUpBody> {
+  final TextEditingController _emailController = TextEditingController();
+
+  final TextEditingController _nameController = TextEditingController();
+
+  final TextEditingController _passwordController = TextEditingController();
+
+  final TextEditingController _phoneNumberController = TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
+
+  List<CityModel> cityList = [];
+
+  CityModel? _selectedCity;
+
+  getCities() async {
+    _selectedCity = null;
+    cityList.clear();
+    setState(() {});
+    await CityServices().fetchCities().then((value) {
+      cityList.addAll(value);
+      setState(() {});
+    });
+  }
+
+  bool isLoading = false;
+
+
+
+  @override
+  void initState() {
+    getCities();
+    // TODO: implement initState
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal:18.0),
-          child: Column(
-            crossAxisAlignment:CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Create your \nAccount",
-                style: FrontendConfigs.kHeadingStyle,
-              ),
-              const SizedBox(height:30,),
-              CustomTextField(
-                isSecure: false,
-                  controller: _nameController,
-                  icon: "assets/svg/person_icon.svg",
-                  text: 'Full Name',
+
+    SignUpBusinessLogic signUp = Provider.of<SignUpBusinessLogic>(context);
+    return LoadingOverlay(
+      isLoading: isLoading,
+      progressIndicator: const ProcessingWidget(),
+      color: Colors.transparent,
+      child: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Create your \nAccount",
+                  style: FrontendConfigs.kHeadingStyle,
+                ),
+                const SizedBox(
+                  height: 30,
+                ),
+                CustomTextField(
+                    isSecure: false,
+                    controller: _nameController,
+                    icon: "assets/svg/person_icon.svg",
+                    text: 'Full Name',
+                    onTap: () {},
+                    keyBoardType: TextInputType.emailAddress),
+                const SizedBox(
+                  height: 18,
+                ),
+                CustomTextField(
+                    isSecure: false,
+                    controller: _emailController,
+                    icon: "assets/svg/email_icon.svg",
+                    text: 'Email',
+                    onTap: () {},
+                    keyBoardType: TextInputType.emailAddress),
+                const SizedBox(
+                  height: 18,
+                ),
+                CustomTextField(
+                    isSecure: false,
+                    controller: _phoneNumberController,
+                    icon: "assets/svg/phone.svg",
+                    text: 'Phone Number',
+                    onTap: () {},
+                    keyBoardType: TextInputType.number),
+                const SizedBox(
+                  height: 18,
+                ),
+                _getCityDropDown(),
+
+                const SizedBox(
+                  height: 18,
+                ),
+                CustomTextField(
+                  controller: _passwordController,
+                  icon: "assets/svg/lock_icon.svg",
+                  text: 'Password',
                   onTap: () {},
-                  keyBoardType: TextInputType.emailAddress),
-              const SizedBox(height:18,),
-              CustomTextField(
-                  isSecure:false,
-                  controller: _emailController,
-                  icon: "assets/svg/email_icon.svg",
-                  text: 'Email',
+                  keyBoardType: TextInputType.text,
+                  isPassword: true,
+                ),
+                const SizedBox(
+                  height: 18,
+                ),
+                CustomTextField(
+                  icon: "assets/svg/lock_icon.svg",
+                  text: 'Confirm Password',
                   onTap: () {},
-                  keyBoardType: TextInputType.emailAddress),
-              const SizedBox(height:18,),
-              CustomTextField(
-                controller: _passwordController,
-                icon: "assets/svg/lock_icon.svg",
-                text: 'Password',
-                onTap: () {},
-                keyBoardType: TextInputType.text,
-                isPassword: true,
-              ),
-              const SizedBox(height:18,),
-              CustomTextField(
-                icon: "assets/svg/lock_icon.svg",
-                text: 'Confirm Password',
-                onTap: () {},
-                keyBoardType: TextInputType.text,
-                isPassword: true,
-              ),
-              const SizedBox(height:24,),
-              AppButton(onPressed: (){
-                Navigator.push(context, MaterialPageRoute(builder: (context)=>const CarRegistrationView()));
-              }, btnLabel:"Create Account"),
-            ],
+                  controller: _confirmPasswordController,
+                  keyBoardType: TextInputType.text,
+                  isPassword: true,
+                ),
+                const SizedBox(
+                  height: 24,
+                ),
+                AppButton(
+                    onPressed: () {
+                      if (_nameController.text.isEmpty) {
+                        getFlushBar(context, title: 'Name cannot be empty.');
+                        return;
+                      }
+                      if (_emailController.text.isEmpty) {
+                        getFlushBar(context, title: 'Email cannot be empty.');
+                        return;
+                      }
+                      if (_phoneNumberController.text.isEmpty) {
+                        getFlushBar(context,
+                            title: 'Phone Number cannot be empty.');
+                        return;
+                      }
+                      if (_phoneNumberController.text.length != 11) {
+                        getFlushBar(context,
+                            title: 'Kindly enter valid phone number.');
+                        return;
+                      }
+
+                      if (_selectedCity == null) {
+                        getFlushBar(context, title: "Kindly select your city.");
+                        return;
+                      }
+                      if (_passwordController.text.isEmpty) {
+                        getFlushBar(context,
+                            title: 'Password cannot be empty.');
+                        return;
+                      }
+                      if (_confirmPasswordController.text.isEmpty) {
+                        getFlushBar(context,
+                            title: 'Confirm Password cannot be empty.');
+                        return;
+                      }
+                      if (_confirmPasswordController.text !=
+                          _passwordController.text) {
+                        getFlushBar(context, title: 'Password does not match.');
+                        return;
+                      }
+                      _signUpUser(context: context, signUp: signUp);
+                      // Navigator.push(
+                      //     context,
+                      //     MaterialPageRoute(
+                      //         builder: (context) => const CarRegistrationView()));
+                    },
+                    btnLabel: "Create Account"),
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+
+
+
+
+  _signUpUser({
+    required BuildContext context,
+    required SignUpBusinessLogic signUp,
+  }) async {
+    isLoading = true;
+    setState(() {});
+
+    await signUp
+        .registerNewRider(
+      email: _emailController.text,
+      password: _passwordController.text,
+      userModel: RiderModel(
+          email: _emailController.text,
+          name: _nameController.text,
+          phoneNumber: _phoneNumberController.text),
+      context: context,
+    )
+        .then((user) async {
+      isLoading = false;
+      setState(() {});
+      Provider.of<AppState>(context, listen: false)
+          .stateStatus(StateStatus.IsFree);
+      if (signUp.status == SignUpStatus.Registered) {
+        showNavigationDialog(context,
+            message: "Thanks for registration on our system.",
+            buttonText: "Go to Login", navigation: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const CarRegistrationView()));
+            }, secondButtonText: "secondButtonText", showSecondButton: false);
+      } else if (signUp.status == SignUpStatus.Failed) {
+        showErrorDialog(context,
+            message: Provider.of<ErrorString>(context, listen: false)
+                .getErrorString());
+      }
+    }).onError((error, stackTrace) {
+      isLoading = false;
+      setState(() {});
+      showErrorDialog(context, message: "An undefined error occurred.");
+    });
+  }
+
+  _getCityDropDown() {
+    return Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(30),
+            border: Border.all(color: FrontendConfigs.kIconColor, width: 1)),
+        child: DropdownButton(
+          padding: EdgeInsets.zero,
+          isExpanded: true,
+          underline: const SizedBox(),
+          icon: Padding(
+            padding: const EdgeInsets.only(top: 10.0, right: 10),
+            child: Icon(
+              Icons.arrow_drop_down,
+              color: FrontendConfigs.kPrimaryColor,
+            ),
+          ),
+          hint: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                child: Center(
+                  child: Text(
+                    "Select City",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: FrontendConfigs.kIconColor,
+                        fontWeight: FontWeight.w400),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          value: _selectedCity,
+          iconEnabledColor: FrontendConfigs.kPrimaryColor,
+          iconDisabledColor: FrontendConfigs.kPrimaryColor,
+          style: TextStyle(
+              fontSize: 12, color: Colors.black, fontWeight: FontWeight.w500),
+          onChanged: (newValue) async {
+            setState(() {
+              _selectedCity = newValue;
+            });
+          },
+          items: cityList.map((valueItem) {
+            return DropdownMenuItem(
+                value: valueItem,
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    valueItem.name.toString(),
+                    style: TextStyle(
+                      color: FrontendConfigs.kIconColor,
+                      fontSize: 14,
+                    ),
+                  ),
+                ));
+          }).toList(),
+        ));
   }
 }

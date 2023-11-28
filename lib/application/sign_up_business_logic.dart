@@ -4,6 +4,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
+import 'package:riding_app/infrastructure/models/rider.dart';
+import 'package:riding_app/infrastructure/services/rider.dart';
 
 import '../infrastructure/models/user.dart';
 import '../infrastructure/services/auth.dart';
@@ -67,6 +69,42 @@ class SignUpBusinessLogic with ChangeNotifier {
               .fetchUpdatedData(user.uid.toString())
               .then((value) {
             userProvider.saveUserDetails(value);
+            _initFcm();
+            setState(SignUpStatus.Registered);
+          });
+        });
+      } else {
+        setState(SignUpStatus.Failed);
+      }
+    });
+  }
+  ///Register new user and Add its details in Firestore
+  Future registerNewRider(
+      {required String email,
+      required String password,
+      required RiderModel userModel,
+      required BuildContext context}) async {
+    _status = SignUpStatus.Registering;
+    notifyListeners();
+    var userProvider = Provider.of<UserProvider>(context, listen: false);
+
+    return _authServices
+        .signUp(
+      context,
+      email: email,
+      password: password,
+    )
+        .then((User? user) async {
+      if (user != null) {
+        setState(SignUpStatus.Registered);
+
+        return await RiderServices()
+            .createRider(context, model: userModel, userID: user.uid)
+            .then((value) async {
+          await RiderServices()
+              .fetchUpdateRiderData(user.uid.toString())
+              .then((value) {
+            userProvider.saveRiderData(value);
             _initFcm();
             setState(SignUpStatus.Registered);
           });

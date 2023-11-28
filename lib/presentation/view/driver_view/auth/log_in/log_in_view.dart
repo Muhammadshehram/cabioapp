@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../configuration/frontend_configs.dart';
 import '../../../../elements/custom_appbar.dart';
-import '../../../pessenger_view/auth/sign_up/sign_up_view.dart';
+import '../../../driver_view/auth/sign_up/sign_up_view.dart';
 import 'layout/body.dart';
 
 class DriverLogInView extends StatelessWidget {

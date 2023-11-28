@@ -4,15 +4,19 @@
 
 import 'dart:convert';
 
-RiderModel riderModelFromJson(String str) => RiderModel.fromJson(json.decode(str));
+import 'package:cloud_firestore/cloud_firestore.dart';
 
-String riderModelToJson(RiderModel data) => json.encode(data.toJson());
+RiderModel riderModelFromJson(String str) =>
+    RiderModel.fromJson(json.decode(str));
+
+String riderModelToJson(RiderModel data) => json.encode(data.toJson(data.docId.toString()));
 
 class RiderModel {
   String? docId;
   String? name;
   String? phoneNumber;
   String? image;
+  String? email;
   int? createdAt;
 
   RiderModel({
@@ -20,22 +24,25 @@ class RiderModel {
     this.name,
     this.phoneNumber,
     this.createdAt,
+    this.email,
     this.image,
   });
 
   factory RiderModel.fromJson(Map<String, dynamic> json) => RiderModel(
-    docId: json["docID"],
-    name: json["name"],
-    phoneNumber: json["phoneNumber"],
-    createdAt: json["createdAt"],
-    image: json["image"],
-  );
+        docId: json["docID"],
+        name: json["name"],
+        phoneNumber: json["phoneNumber"],
+        createdAt: json["createdAt"],
+        image: json["image"],
+        email: json["email"],
+      );
 
-  Map<String, dynamic> toJson() => {
-    "docID": docId,
-    "name": name,
-    "phoneNumber": phoneNumber,
-    "image": image,
-    "createdAt": createdAt,
-  };
+  Map<String, dynamic> toJson(String docID) => {
+        "docID": docID,
+        "name": name,
+        "phoneNumber": phoneNumber,
+        "image": image,
+        "createdAt": Timestamp.now().millisecondsSinceEpoch,
+        "email": email,
+      };
 }

@@ -4,6 +4,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
+import 'package:riding_app/infrastructure/models/rider.dart';
+import 'package:riding_app/infrastructure/services/rider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../configuration/enums.dart';
@@ -38,6 +40,33 @@ class LoginBusinessLogic {
         });
       } else {
         return UserModel();
+      }
+    });
+  }
+
+  Future<RiderModel> loginDriverLogic(BuildContext context,
+      {required String email, required String password}) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var login = Provider.of<AuthServices>(context, listen: false);
+    var userProvider = Provider.of<UserProvider>(context, listen: false);
+    var auth = Provider.of<AuthServices>(context, listen: false);
+    UserModel? model;
+    return login
+        .signIn(context, email: email, password: password)
+        .then((User? user) async {
+      if (user != null) {
+        return await RiderServices()
+            .fetchUpdateRiderData(user.uid)
+            .then((event) async {
+          userProvider.saveRiderData(event);
+
+          prefs.setString("USER_DATA", riderModelToJson(event));
+          prefs.setString("TYPE", "RIDER");
+          auth.setState(Status.Authenticated);
+          return event;
+        });
+      } else {
+        return RiderModel();
       }
     });
   }
