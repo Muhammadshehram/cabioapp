@@ -8,7 +8,18 @@ class RiderServices {
   Future<void> createRider(BuildContext context,
       {required RiderModel model, required String userID}) async {
     DocumentReference docRef =
-    FirebaseFirestore.instance.collection('riderCollection').doc(userID);
+        FirebaseFirestore.instance.collection('riderCollection').doc(userID);
+    await docRef.set(model.toJson(docRef.id));
+  }
+
+  ///Add Rider Vehicle Details
+  Future<void> addRiderVehicleDetails(BuildContext context,
+      {required RiderVehicleModel model, required String userID}) async {
+    DocumentReference docRef = FirebaseFirestore.instance
+        .collection('riderCollection')
+        .doc(userID)
+        .collection('vehicleCollection')
+        .doc();
     await docRef.set(model.toJson(docRef.id));
   }
 
@@ -21,7 +32,6 @@ class RiderServices {
         .snapshots()
         .map((event) => RiderModel.fromJson(event.data()!));
   }
-
 
   ///Fetch User Data
   Future<RiderModel> fetchUpdateRiderData(String uid) {
@@ -42,5 +52,26 @@ class RiderServices {
         .map((event) => event.docs
             .map((e) => RiderVehicleModel.fromJson(e.data()))
             .toList());
+  }
+
+  ///Update User Data
+  Future<void> updateUserData({required RiderModel model}) async {
+    return await FirebaseFirestore.instance
+        .collection('riderCollection')
+        .doc(model.docId.toString())
+        .update({
+      "name": model.name.toString(),
+      "image": model.image.toString(),
+    });
+  }
+
+  ///Update Online Status
+  Future<void> updateOnlineStatus({required RiderModel model}) async {
+    return await FirebaseFirestore.instance
+        .collection('riderCollection')
+        .doc(model.docId.toString())
+        .update({
+      "isOnline": model.isOnline,
+    });
   }
 }

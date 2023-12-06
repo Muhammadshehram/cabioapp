@@ -4,6 +4,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:provider/provider.dart';
+import 'package:riding_app/application/user_provider.dart';
+import 'package:riding_app/infrastructure/models/rider.dart';
+import 'package:riding_app/infrastructure/services/rider.dart';
+import 'package:riding_app/presentation/elements/processing_widget.dart';
+import '../../../../../application/lat_lng.dart';
+import '../../../../../application/location_helper.dart';
 import '../../layout/driver_home_switch.dart';
 import '../home_view.dart';
 import 'widgets/request_bottom_sheet.dart';
@@ -14,8 +21,32 @@ class DriverHomeBody extends StatefulWidget {
 }
 
 class DriverHomeBodyState extends State<DriverHomeBody> {
-  final Completer<GoogleMapController> _controller = Completer();
+  double lat = 0.0;
+  double lng = 0.0;
   BitmapDescriptor? destinationIcon;
+  final Completer<GoogleMapController> _controller = Completer();
+
+  @override
+  void initState() {
+    var location = Provider.of<LocationProvider>(context, listen: false);
+    LocationHelper().determinePosition().then((value) async {
+      lat = value.latitude;
+      lng = value.longitude;
+      location.saveCurrentLocation(value);
+
+      setState(() {});
+      markers.addAll([
+        Marker(
+          markerId: const MarkerId('2'),
+          position: LatLng(value.latitude, value.longitude),
+        ),
+      ]);
+      setState(() {});
+    });
+
+    super.initState();
+  }
+
   static const CameraPosition _kGooglePlex = CameraPosition(
     target: LatLng(37.42796133580664, -122.085749655962),
     zoom: 14.4746,
@@ -47,40 +78,47 @@ class DriverHomeBodyState extends State<DriverHomeBody> {
   }
 
   @override
-  void initState() {
-    Timer(const Duration(seconds: 5),(){
-      requestBottomSheet(context);
-    });
-    setSourceAndDestinationIcons().then((value) {
-      markers.addAll([
-        Marker(
-            markerId: const MarkerId('2'),
-            position: const LatLng(37.42796133580664, -122.085749655962),
-            icon: destinationIcon!),
-      ]);
-      setState(() {});
-    });
-
-    super.initState();
-  }
-
-
-  @override
   Widget build(BuildContext context) {
+    var user = Provider.of<UserProvider>(context);
     print(markers.length);
-    return Stack(children: [
-      GoogleMap(
-        zoomControlsEnabled: false,
-        mapType: MapType.normal,
-        mapToolbarEnabled: false,
-        markers: markers,
-        initialCameraPosition: _kGooglePlex,
-        onMapCreated: (GoogleMapController controller) {
-          _controller.complete(controller);
-        },
-      ),
-       SwitchWidget(onPressed: () { scaffoldKey.currentState?.openDrawer(); },),
-
-    ]);
+    return StreamProvider.value(
+        value: RiderServices()
+            .fetchUserData(user.getRiderDetails()!.docId.toString()),
+        initialData: RiderModel(),
+        builder: (context, child) {
+          RiderModel riderModel = context.watch<RiderModel>();
+          return riderModel.docId == null
+              ? Center(
+                  child: ProcessingWidget(),
+                )
+              : lat == 0
+                  ? Center(
+                      child: ProcessingWidget(),
+                    )
+                  : Stack(children: [
+                      GoogleMap(
+                        zoomControlsEnabled: false,
+                        mapType: MapType.normal,
+                        mapToolbarEnabled: false,
+                        myLocationEnabled: false,
+                        compassEnabled: false,
+                        markers: markers,
+                        initialCameraPosition: CameraPosition(
+                          target: LatLng(lat, lng),
+                          tilt: 30.440717697143555,
+                          zoom: 16.4746,
+                        ),
+                        onMapCreated: (GoogleMapController controller) {
+                          _controller.complete(controller);
+                        },
+                      ),
+                      SwitchWidget(
+                        model: riderModel,
+                        onPressed: () {
+                          scaffoldKey.currentState?.openDrawer();
+                        },
+                      ),
+                    ]);
+        });
   }
 }

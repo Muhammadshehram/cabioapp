@@ -1,51 +1,207 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:loading_overlay/loading_overlay.dart';
+import 'package:provider/provider.dart';
+import 'package:riding_app/application/upload_file_services.dart';
+import 'package:riding_app/application/user_provider.dart';
+import 'package:riding_app/infrastructure/models/rider_vehicle.dart';
+import 'package:riding_app/infrastructure/services/rider.dart';
+import 'package:riding_app/presentation/elements/flush_bar.dart';
+import 'package:riding_app/presentation/elements/navigation_dialog.dart';
+import 'package:riding_app/presentation/elements/processing_widget.dart';
+import 'package:riding_app/presentation/view/driver_view/auth/log_in/log_in_view.dart';
 
 import '../../../../../../configuration/frontend_configs.dart';
+import '../../../../../elements/app_button.dart';
 import 'widgets/field_widget.dart';
 import 'widgets/upload_file_widget.dart';
 
-class CarRegistrationBody extends StatelessWidget {
+class CarRegistrationBody extends StatefulWidget {
   CarRegistrationBody({Key? key}) : super(key: key);
+
+  @override
+  State<CarRegistrationBody> createState() => _CarRegistrationBodyState();
+}
+
+class _CarRegistrationBodyState extends State<CarRegistrationBody> {
   final TextEditingController _carModelController = TextEditingController();
+
   final TextEditingController _carNumberController = TextEditingController();
+
   final TextEditingController _carYearController = TextEditingController();
+
+  File? _vehicleDocs;
+
+  File? _licenseImage;
+
+  bool isLoading = false;
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal:18.0),
-          child: Column(
-            crossAxisAlignment:CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Add Vehicle \nDetails",
-                style: FrontendConfigs.kHeadingStyle,
-              ),
-              const SizedBox(height:18,),
-              RegistrationFieldWidget(
-                  controller: _carModelController,
-                  keyBoardType: TextInputType.number,
-                  text: 'Enter Car model'),
-              const SizedBox(height:18,),
-              RegistrationFieldWidget(
-                  controller: _carNumberController,
-                  keyBoardType: TextInputType.number,
-                  text: 'Enter Car Number Plate'),
-              const SizedBox(height:18,),
-              RegistrationFieldWidget(
-                  controller: _carYearController,
-                  keyBoardType: TextInputType.number,
-                  text: 'Make Year'),
-              const SizedBox(height:12,),
-              const UploadFileWidget(btnLebal:'Upload File', fileName:'Upload vehicle Documents'),
-              const SizedBox(height:18,),
-              const UploadFileWidget(btnLebal:'Upload File', fileName:'Upload Photo of License'),
-            ],
+    var user = Provider.of<UserProvider>(context);
+    return LoadingOverlay(
+      isLoading: isLoading,
+      progressIndicator: ProcessingWidget(),
+      color: Colors.transparent,
+      child: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Add Vehicle \nDetails",
+                  style: FrontendConfigs.kHeadingStyle,
+                ),
+                const SizedBox(
+                  height: 18,
+                ),
+                RegistrationFieldWidget(
+                    controller: _carModelController,
+                    keyBoardType: TextInputType.text,
+                    text: 'Enter Vehicle Name'),
+                const SizedBox(
+                  height: 18,
+                ),
+                RegistrationFieldWidget(
+                    controller: _carNumberController,
+                    keyBoardType: TextInputType.text,
+                    text: 'Enter Vehicle Number Plate'),
+                const SizedBox(
+                  height: 18,
+                ),
+                RegistrationFieldWidget(
+                    controller: _carYearController,
+                    keyBoardType: TextInputType.number,
+                    text: 'Make Year'),
+                const SizedBox(
+                  height: 12,
+                ),
+                InkWell(
+                  onTap: () {
+                    getVehicleDocImage();
+                  },
+                  child:  UploadFileWidget(
+                      btnLebal:_vehicleDocs == null? 'Upload File':_vehicleDocs!.path.split('/').last.toString().replaceAll('scaled_', ''),
+
+                      fileName: 'Upload vehicle Documents'),
+                ),
+                const SizedBox(
+                  height: 18,
+                ),
+                InkWell(
+                  onTap: () {
+                    getLicenseImage();
+                  },
+                  child:  UploadFileWidget(
+                      btnLebal:_licenseImage == null? 'Upload File':_licenseImage!.path.split('/').last.toString().replaceAll('scaled_', ''),
+                      fileName: 'Upload Photo of License'),
+                ),
+                SizedBox(
+                  height: 50,
+                ),
+                AppButton(
+                    onPressed: () async {
+                      if (_carModelController.text.isEmpty) {
+                        getFlushBar(context,
+                            title: "Vehicle name cannot be empty.");
+                        return;
+                      }
+                      if (_carNumberController.text.isEmpty) {
+                        getFlushBar(context,
+                            title: "Vehicle plate number cannot be empty.");
+                        return;
+                      }
+                      if (_carYearController.text.isEmpty) {
+                        getFlushBar(context,
+                            title: "Vehicle make year cannot be empty.");
+                        return;
+                      }
+                      if (_vehicleDocs == null) {
+                        getFlushBar(context,
+                            title: "Kindly attach vehicle docs.");
+                        return;
+                      }
+                      if (_licenseImage == null) {
+                        getFlushBar(context,
+                            title: "Kindly attach your driving license image.");
+                        return;
+                      }
+                      isLoading = true;
+                      setState(() {});
+                      try {
+                        await UploadFileServices()
+                            .getUrl(context, _vehicleDocs)
+                            .then((vehicleDoc) async {
+                          await UploadFileServices()
+                              .getUrl(context, _licenseImage)
+                              .then((licenseImage) async {
+                            await RiderServices().addRiderVehicleDetails(
+                                context,
+                                model: RiderVehicleModel(
+                                  vehicleName: _carModelController.text,
+                                  vehiclePlateNumber: _carNumberController.text,
+                                  vehicleDocuments: vehicleDoc,
+                                  licenseCardImage: licenseImage,
+                                  model: _carModelController.text,
+                                ),
+                                userID:
+                                    user.getRiderDetails()!.docId.toString());
+                          }).then((value) {
+                            showNavigationDialog(context,
+                                message:
+                                    "Thanks for providing your details. It might take 24 hours to verify your details.",
+                                buttonText: "Okay", navigation: () {
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => DriverLogInView()));
+                            },
+                                secondButtonText: "secondButtonText",
+                                showSecondButton: false);
+                          });
+                        });
+                      } catch (e) {
+                        getFlushBar(context, title: e.toString());
+                        rethrow;
+                      } finally {
+                        isLoading = false;
+                        setState(() {});
+                      }
+                    },
+                    btnLabel: 'Continue'),
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+
+  Future getVehicleDocImage() async {
+    XFile? res = await ImagePicker()
+        .pickImage(source: ImageSource.gallery, imageQuality: 50);
+    setState(() {
+      if (res != null) {
+        _vehicleDocs = File(res.path);
+      } else {
+        print('No image selected.');
+      }
+    });
+  }
+
+  Future getLicenseImage() async {
+    XFile? res = await ImagePicker()
+        .pickImage(source: ImageSource.gallery, imageQuality: 50);
+    setState(() {
+      if (res != null) {
+        _licenseImage = File(res.path);
+      } else {
+        print('No image selected.');
+      }
+    });
   }
 }

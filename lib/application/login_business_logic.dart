@@ -3,9 +3,11 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
+import 'package:riding_app/application/error_string.dart';
 import 'package:riding_app/application/user_provider.dart';
 import 'package:riding_app/infrastructure/models/rider.dart';
 import 'package:riding_app/infrastructure/services/rider.dart';
+import 'package:riding_app/presentation/elements/navigation_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../configuration/enums.dart';
@@ -50,6 +52,7 @@ class LoginBusinessLogic {
     var login = Provider.of<AuthServices>(context, listen: false);
     var userProvider = Provider.of<UserProvider>(context, listen: false);
     var auth = Provider.of<AuthServices>(context, listen: false);
+    var error = Provider.of<ErrorString>(context, listen: false);
     UserModel? model;
     return login
         .signIn(context, email: email, password: password)
@@ -58,11 +61,17 @@ class LoginBusinessLogic {
         return await RiderServices()
             .fetchUpdateRiderData(user.uid)
             .then((event) async {
-          userProvider.saveRiderData(event);
+          if (event.isApproved != true) {
+            auth.setState(Status.Unauthenticated);
+            error.saveErrorString(
+                'Sorry! Your account is still under approval.');
+          } else {
+            userProvider.saveRiderData(event);
 
-          prefs.setString("USER_DATA", riderModelToJson(event));
-          prefs.setString("TYPE", "RIDER");
-          auth.setState(Status.Authenticated);
+            prefs.setString("USER_DATA", riderModelToJson(event));
+            prefs.setString("TYPE", "RIDER");
+            auth.setState(Status.Authenticated);
+          }
           return event;
         });
       } else {

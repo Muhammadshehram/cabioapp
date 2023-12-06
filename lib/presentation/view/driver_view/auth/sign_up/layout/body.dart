@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/infrastructure/models/rider.dart';
+import 'package:riding_app/infrastructure/services/rider.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/log_in/log_in_view.dart';
 import '../../../../../../application/app_state.dart';
 import '../../../../../../application/error_string.dart';
@@ -104,6 +105,7 @@ class _SignUpBodyState extends State<SignUpBody> {
                 CustomTextField(
                     isSecure: false,
                     controller: _phoneNumberController,
+                    isNumberField: true,
                     icon: "assets/svg/phone.svg",
                     text: 'Phone Number',
                     onTap: () {},
@@ -210,6 +212,8 @@ class _SignUpBodyState extends State<SignUpBody> {
       userModel: RiderModel(
           email: _emailController.text,
           name: _nameController.text,
+          isOnline: false,
+          isApproved: false,
           phoneNumber: _phoneNumberController.text),
       context: context,
     )
@@ -221,7 +225,7 @@ class _SignUpBodyState extends State<SignUpBody> {
       if (signUp.status == SignUpStatus.Registered) {
         showNavigationDialog(context,
             message: "Thanks for registration on our system.",
-            buttonText: "Go to Login", navigation: () {
+            buttonText: "Go to Next", navigation: () {
               Navigator.push(
                   context,
                   MaterialPageRoute(

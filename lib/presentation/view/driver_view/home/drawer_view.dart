@@ -1,5 +1,13 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
+import 'package:riding_app/application/user_provider.dart';
+import 'package:riding_app/presentation/view/driver_view/auth/update_profile/update_profile.dart';
+import 'package:riding_app/presentation/view/driver_view/auth/vehicle_details/layout/body.dart';
+import 'package:riding_app/presentation/view/driver_view/auth/vehicle_details/vehicle_details_view.dart';
+import 'package:riding_app/presentation/view/privacy_policy_screen.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../configuration/frontend_configs.dart';
 import '../../../elements/custom_text.dart';
@@ -10,10 +18,11 @@ class DrawerView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var user = Provider.of<UserProvider>(context);
     return SizedBox(
       width: 240,
       child: Drawer(
-        backgroundColor:Colors.white,
+        backgroundColor: Colors.white,
         child: ListView(
           // Important: Remove any padding from the ListView.
           padding: EdgeInsets.zero,
@@ -24,15 +33,35 @@ class DrawerView extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    CircleAvatar(
-                      radius: 40,
-                      child: Image.asset("assets/images/profile.png"),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(100),
+                      child: CachedNetworkImage(
+                        imageUrl: user.getRiderDetails()!.image.toString(),
+                        height: 62,
+                        width: 62,
+                        memCacheHeight: 500,
+                        memCacheWidth: 500,
+                        fit: BoxFit.cover,
+                        progressIndicatorBuilder:
+                            (context, url, downloadProgress) => Image.asset(
+                          'assets/images/ph.jpg',
+                          height: 62,
+                          width: 62,
+                          fit: BoxFit.cover,
+                        ),
+                        errorWidget: (context, url, error) => Image.asset(
+                          'assets/images/ph.jpg',
+                          height: 62,
+                          width: 62,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
                     ),
                     const SizedBox(
                       height: 5,
                     ),
                     CustomText(
-                      text: 'Daniel Austin',
+                      text: user.getRiderDetails()!.name.toString(),
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
@@ -40,17 +69,21 @@ class DrawerView extends StatelessWidget {
                       height: 5,
                     ),
                     CustomText(
-                      text: '+1 343-234-4544',
+                      text: user.getRiderDetails()!.phoneNumber.toString(),
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                     ),
                   ],
                 )),
             SizedBox(
-              height:40,
+              height: 40,
               child: ListTile(
                 minLeadingWidth: 2,
-                leading: SvgPicture.asset("assets/svg/home_icon.svg",height:20,width:20,),
+                leading: SvgPicture.asset(
+                  "assets/svg/home_icon.svg",
+                  height: 20,
+                  width: 20,
+                ),
                 title: CustomText(
                   text: 'Home',
                   color: FrontendConfigs.kIconColor,
@@ -61,59 +94,52 @@ class DrawerView extends StatelessWidget {
               ),
             ),
             SizedBox(
-              height:40,
-              child: ListTile(
-                minLeadingWidth: 2,
-                leading: SvgPicture.asset("assets/svg/person_icon.svg",height:18,width:18,),
-                title: CustomText(
-                  text: 'Profile',
-                  color: FrontendConfigs.kIconColor,
-                ),
-                onTap: () {
-                  Navigator.pop(context);
-                },
-              ),
-            ),
-            SizedBox(
-              height:40,
+              height: 40,
               child: ListTile(
                 minLeadingWidth: 2,
                 leading: SvgPicture.asset(
-                  "assets/svg/message.svg",
-                  color: FrontendConfigs.kIconColor,
-                  height: 20,
-                  width: 20,
+                  "assets/svg/person_icon.svg",
+                  height: 18,
+                  width: 18,
                 ),
                 title: CustomText(
-                  text: 'Chat',
+                  text: 'Update Profile',
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
-                  Navigator.pop(context);
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) =>
+                              const UpdateDriverProfileView()));
                 },
               ),
             ),
             SizedBox(
-              height:40,
+              height: 40,
               child: ListTile(
                 minLeadingWidth: 2,
                 leading: SvgPicture.asset(
-                  "assets/svg/wallet_icon.svg",
-                  color: FrontendConfigs.kIconColor,
-                  height: 16,
-                  width: 16,
+                  "assets/svg/car_icon.svg",
+                  height: 18,
+                  color: Color(0xff9B9B9B),
+                  width: 18,
                 ),
                 title: CustomText(
-                  text: 'Wallet',
+                  text: 'Vehicle Details',
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
-                  Navigator.pop(context);
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) =>
+                              const VehicleDetailsView()));
                 },
               ),
             ),
             SizedBox(
-              height:40,
+              height: 40,
               child: ListTile(
                 minLeadingWidth: 2,
                 leading: SvgPicture.asset(
@@ -127,31 +153,15 @@ class DrawerView extends StatelessWidget {
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context)=>const HistoryView()));
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const HistoryView()));
                 },
               ),
             ),
             SizedBox(
-              height:40,
-              child: ListTile(
-                minLeadingWidth: 2,
-                leading: SvgPicture.asset(
-                  "assets/svg/notification_icon.svg",
-                  color: FrontendConfigs.kIconColor,
-                  height: 20,
-                  width: 20,
-                ),
-                title: CustomText(
-                  text: 'Notification',
-                  color: FrontendConfigs.kIconColor,
-                ),
-                onTap: () {
-                  Navigator.pop(context);
-                },
-              ),
-            ),
-            SizedBox(
-              height:40,
+              height: 40,
               child: ListTile(
                 minLeadingWidth: 2,
                 leading: SvgPicture.asset(
@@ -170,7 +180,7 @@ class DrawerView extends StatelessWidget {
               ),
             ),
             SizedBox(
-              height:40,
+              height: 40,
               child: ListTile(
                 minLeadingWidth: 2,
                 leading: SvgPicture.asset(
@@ -184,12 +194,15 @@ class DrawerView extends StatelessWidget {
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
-                  Navigator.pop(context);
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => PrivacyPolicyView()));
                 },
               ),
             ),
             SizedBox(
-              height:40,
+              height: 40,
               child: ListTile(
                 minLeadingWidth: 2,
                 leading: SvgPicture.asset(
@@ -203,18 +216,17 @@ class DrawerView extends StatelessWidget {
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
-                  Navigator.pop(context);
+                  _launchUrl('mailto:support@iibmart.com');
                 },
               ),
             ),
-
             SizedBox(
-              height:40,
+              height: 40,
               child: ListTile(
                 minLeadingWidth: 2,
                 leading: SvgPicture.asset(
                   "assets/svg/exit.svg",
-                  color:Colors.red,
+                  color: Colors.red,
                   height: 20,
                   width: 20,
                 ),
@@ -227,10 +239,13 @@ class DrawerView extends StatelessWidget {
                 },
               ),
             )
-
           ],
         ),
       ),
     );
+  }
+
+  void _launchUrl(String mail) async {
+    if (!await launchUrl(Uri.parse(mail))) throw 'Could not launch $mail';
   }
 }

@@ -196,6 +196,7 @@ class _SignUpBodyState extends State<SignUpBody> {
       userModel: UserModel(
           email: _emailController.text,
           name: _nameController.text,
+
           phoneNumber: _phoneNumberController.text),
       context: context,
     )

@@ -2,6 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:riding_app/infrastructure/models/rider.dart';
+import 'package:riding_app/infrastructure/services/rider.dart';
+import 'package:riding_app/presentation/view/driver_view/auth/log_in/log_in_view.dart';
+import 'package:riding_app/presentation/view/driver_view/home/home_view.dart';
 import 'package:riding_app/presentation/view/pessenger_view/bottom_nav_bar/bottom_nav_bar_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -37,7 +41,21 @@ class _SplashBodyState extends State<SplashBody> {
                   MaterialPageRoute(
                       builder: (context) => const BottomNavBarView()));
             });
-          } else if (prefs.getString('TYPE') == 'TRAINER') {
+          } else  if (prefs.getString('TYPE') == "RIDER"){
+            var userProvider =
+            Provider.of<UserProvider>(context, listen: false);
+            RiderModel model = riderModelFromJson(prefs.getString('USER_DATA')!);
+            await RiderServices()
+                .fetchUpdateRiderData(model.docId.toString())
+                .then((value) {
+              userProvider.saveRiderData(model);
+              prefs.setString("USER_DATA", riderModelToJson(value));
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>  DriverHomeView()));
+            });
+
             //   var userProvider =
             //   Provider.of<UserProvider>(context, listen: false);
             //   UserModel model = userModelFromJson(prefs.getString('USER_DATA')!);

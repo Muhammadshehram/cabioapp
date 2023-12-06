@@ -1,29 +1,45 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../layout/history_card.dart';
+import '../../../../../application/user_provider.dart';
+import '../../../../../infrastructure/models/ride.dart';
+import '../../../../../infrastructure/services/ride.dart';
+import '../../../../elements/processing_widget.dart';
+import '../../../pessenger_view/passengar_history/layout/history_card.dart';
 
 class CompletedView extends StatelessWidget {
   const CompletedView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-          child: ListView.builder(
-            itemCount:8,
-              shrinkWrap:true,
-              // physics:const NeverScrollableScrollPhysics(),
-              itemBuilder: (context, i) {
-            return HistoryCard(
-              name: 'Daniel Austin',
-              image: 'assets/images/profile.png',
-              time: 'Jul 12, 2022',
-              btnLabel: 'Completed',
-            );
-          }),
-        ),
-      ],
-    );
+    var user = Provider.of<UserProvider>(context);
+    return StreamProvider.value(
+        value: RideServices()
+            .streamRiderCompletedRides(user.getRiderDetails()!.docId.toString()),
+        initialData: [RideModel()],
+        builder: (context, child) {
+          List<RideModel> rideList = context.watch<List<RideModel>>();
+          return rideList.isNotEmpty
+              ? rideList[0].docId == null
+                  ? Center(
+                      child: ProcessingWidget(),
+                    )
+                  : Column(
+                      children: [
+                        Expanded(
+                          child: ListView.builder(
+                              itemCount: rideList.length,
+                              shrinkWrap: true,
+                              // physics:const NeverScrollableScrollPhysics(),
+                              itemBuilder: (context, i) {
+                                return HistoryCard(
+                                  model: rideList[i],
+                                );
+                              }),
+                        ),
+                      ],
+                    )
+              : SizedBox();
+        });
   }
 }

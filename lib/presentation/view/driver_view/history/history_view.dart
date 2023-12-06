@@ -33,18 +33,7 @@ class HistoryView extends StatelessWidget {
           ),
           backgroundColor: Colors.transparent,
           elevation: 0,
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(right: 8.0),
-              child: IconButton(
-                  onPressed: () {},
-                  icon: SvgPicture.asset(
-                    "assets/svg/search_icon.svg",
-                    height: 30,
-                    width: 30,
-                  )),
-            )
-          ],
+
         ),
         body: const HistoryBody(),
       ),

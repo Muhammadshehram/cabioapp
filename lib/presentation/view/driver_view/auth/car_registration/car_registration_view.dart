@@ -11,13 +11,8 @@ class CarRegistrationView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:customAppBar(context),
-      body:CarRegistrationBody(),
-    bottomNavigationBar:Padding(
-      padding: const EdgeInsets.only(right:18,left:18,bottom:10),
-      child: AppButton(onPressed:(){
-        Navigator.push(context, MaterialPageRoute(builder: (context)=>const NumberVerificationView()));
-      }, btnLabel:'Continue'),
-    ),);
+      appBar: customAppBar(context),
+      body: CarRegistrationBody(),
+    );
   }
 }
