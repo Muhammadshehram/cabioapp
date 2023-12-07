@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:riding_app/presentation/view/driver_view/auth/car_registration/car_registration_view.dart';
 import 'package:riding_app/presentation/view/pessenger_view/auth/forgot_password/forgot_password_view.dart';
 
 import '../../../../../../application/error_string.dart';
@@ -111,42 +112,7 @@ class DriverLogInBody extends StatelessWidget {
                 const SizedBox(
                   height: 30,
                 ),
-                Row(
-                  children: [
-                    Expanded(
-                        child: Divider(
-                      color: FrontendConfigs.kIconColor,
-                    )),
-                    const SizedBox(
-                      width: 12,
-                    ),
-                    CustomText(
-                      text: "Or continue with",
-                      fontSize: 16,
-                    ),
-                    const SizedBox(
-                      width: 12,
-                    ),
-                    Expanded(
-                        child: Divider(
-                      color: FrontendConfigs.kIconColor,
-                    )),
-                  ],
-                ),
-                const SizedBox(
-                  height: 24,
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(4.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: const [
-                      LogInWidget(logo: "assets/images/facebook.png"),
-                      LogInWidget(logo: "assets/images/google.png"),
-                      LogInWidget(logo: "assets/images/iphone.png"),
-                    ],
-                  ),
-                )
+
               ],
             ),
           ),
@@ -166,8 +132,13 @@ class DriverLogInBody extends StatelessWidget {
         .loginDriverLogic(context, email: email, password: password)
         .then((val) async {
       if (auth.status == Status.Authenticated) {
-        Navigator.push(
-            context, MaterialPageRoute(builder: (context) => DriverHomeView()));
+        if (val.vehicleTypeID == null) {
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => CarRegistrationView()));
+        } else {
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => DriverHomeView()));
+        }
       } else {
         showErrorDialog(context,
             message: Provider.of<ErrorString>(context, listen: false)

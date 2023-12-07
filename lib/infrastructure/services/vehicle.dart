@@ -10,4 +10,13 @@ class VehicleServices {
         .map((event) =>
             event.docs.map((e) => VehicleModel.fromJson(e.data())).toList());
   }
+
+  ///Fetch Vehicles
+  Future<List<VehicleModel>> fetchVehicles() {
+    return FirebaseFirestore.instance
+        .collection('vehicleCollection')
+        .get()
+        .then((event) =>
+            event.docs.map((e) => VehicleModel.fromJson(e.data())).toList());
+  }
 }

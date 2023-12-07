@@ -8,8 +8,9 @@ import 'layout/body.dart';
 
 class ChatView extends StatefulWidget {
   final RideModel model;
+  final bool isRider;
 
-  const ChatView({super.key, required this.model});
+  const ChatView({super.key, required this.model, this.isRider = false});
 
   @override
   _ChatViewState createState() => _ChatViewState();
@@ -32,7 +33,7 @@ class _ChatViewState extends State<ChatView> {
           },
         ),
         title: Text(
-          widget.model.riderName.toString(),
+       widget.isRider?widget.model.userName.toString():   widget.model.riderName.toString(),
           style: TextStyle(
               color: FrontendConfigs.kPrimaryColor,
               fontSize: 16,
@@ -53,6 +54,7 @@ class _ChatViewState extends State<ChatView> {
       ),
       body: ChatViewBody(
         model: widget.model,
+        isRider: widget.isRider,
       ),
     );
   }

@@ -15,8 +15,10 @@ import 'widget/chat_widget.dart';
 
 class ChatViewBody extends StatefulWidget {
   final RideModel model;
+  final bool isRider;
 
-  const ChatViewBody({Key? key, required this.model}) : super(key: key);
+  const ChatViewBody({Key? key, required this.model, this.isRider = false})
+      : super(key: key);
 
   @override
   State<ChatViewBody> createState() => _ChatViewBodyState();
@@ -57,8 +59,11 @@ class _ChatViewBodyState extends State<ChatViewBody> {
                   itemCount: groupMessageList.length,
                   itemBuilder: (BuildContext context, int index) {
                     return MessageRowWidget(
-                      current: groupMessageList[index].senderId ==
-                          user.getUserDetails()!.docId.toString(),
+                      current: widget.isRider
+                          ? groupMessageList[index].senderId ==
+                              user.getRiderDetails()!.docId.toString()
+                          : groupMessageList[index].senderId ==
+                              user.getUserDetails()!.docId.toString(),
                       message: groupMessageList[index],
                     );
                   },
@@ -127,11 +132,17 @@ class _ChatViewBodyState extends State<ChatViewBody> {
                   await ChatServices().sendMessage(context,
                       model: GroupMessageModel(
                         message: _controller.text,
-                        senderId: user.getUserDetails()!.docId.toString(),
-                        senderName: user.getUserDetails()!.name.toString(),
+                        senderId: widget.isRider
+                            ? user.getRiderDetails()!.docId.toString()
+                            : user.getUserDetails()!.docId.toString(),
+                        senderName: widget.isRider
+                            ? user.getRiderDetails()!.name.toString()
+                            : user.getUserDetails()!.name.toString(),
                         fileUrl: "",
                         fileName: "",
-                        userImage: user.getUserDetails()!.image.toString(),
+                        userImage: widget.isRider
+                            ? user.getRiderDetails()!.image.toString()
+                            : user.getUserDetails()!.image.toString(),
                       ),
                       groupID: widget.model.docId.toString());
                   _controller.clear();

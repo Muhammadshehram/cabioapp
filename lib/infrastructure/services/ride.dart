@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
+import 'package:riding_app/infrastructure/models/rider.dart';
 
 class RideServices {
   ///Create Ride
@@ -54,6 +55,7 @@ class RideServices {
         .map((event) =>
             event.docs.map((e) => RideModel.fromJson(e.data())).toList());
   }
+
   ///Stream Rider Rides
   Stream<List<RideModel>> streamRiderCompletedRides(String userID) {
     return FirebaseFirestore.instance
@@ -77,6 +79,16 @@ class RideServices {
             event.docs.map((e) => RideModel.fromJson(e.data())).toList());
   }
 
+  ///Stream Active Rides
+  Stream<List<RideModel>> streamActiveRides() {
+    return FirebaseFirestore.instance
+        .collection('rideCollection')
+        .where('isPending', isEqualTo: true)
+        .snapshots()
+        .map((event) =>
+            event.docs.map((e) => RideModel.fromJson(e.data())).toList());
+  }
+
   ///Cancel Ride
   Future<void> cancelRide(
       {required String userID, required String rideID}) async {
@@ -84,5 +96,50 @@ class RideServices {
         .collection('rideCollection')
         .doc(rideID)
         .update({"isCancelled": true, 'isPending': false});
+  }
+
+  ///Accept Ride
+  Future acceptRide({required String rideID, required RiderModel model}) async {
+    return await FirebaseFirestore.instance
+        .collection('rideCollection')
+        .doc(rideID)
+        .update({
+      'isPending': false,
+      'riderID': model.docId.toString(),
+      'riderName': model.name.toString(),
+      'riderImage': model.image.toString(),
+      'riderPhoneNumber': model.phoneNumber.toString(),
+      'isProcessed': true,
+    });
+  }
+
+  ///Reject Ride
+  Future rejectRide({required String rideID, required RiderModel model}) async {
+    return await FirebaseFirestore.instance
+        .collection('rideCollection')
+        .doc(rideID)
+        .update({
+      'rejectedUsers': FieldValue.arrayUnion([model.docId.toString()]),
+    });
+  }
+
+  ///Finish Ride
+  Future finishRide({required String rideID, required RideModel model}) async {
+    return await FirebaseFirestore.instance
+        .collection('rideCollection')
+        .doc(rideID)
+        .update({
+      'isCompleted': true,
+    });
+  }
+
+  ///Start Ride
+  Future startRide({required String rideID, required RideModel model}) async {
+    return await FirebaseFirestore.instance
+        .collection('rideCollection')
+        .doc(rideID)
+        .update({
+      'isArrived': true,
+    });
   }
 }

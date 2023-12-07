@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
+import 'package:riding_app/infrastructure/models/ride.dart';
 import 'package:riding_app/infrastructure/services/rider.dart';
+import 'package:riding_app/presentation/view/driver_view/home/pickup_view.dart';
 
 import '../../../../configuration/frontend_configs.dart';
 import '../../../../infrastructure/models/rider.dart';
@@ -42,32 +44,49 @@ class _SwitchWidgetState extends State<SwitchWidget> {
                       onPressed: widget.onPressed,
                       icon: SvgPicture.asset('assets/svg/drawer_icon.svg')),
                   CustomText(
-                    text: "Online",
+                    text: widget.model.isOnline == true ? "Online" : "Offline",
                     fontWeight: FontWeight.w600,
                   ),
-                  Transform.scale(
-                    scale: 0.6,
-                    transformHitTests: false,
-                    child: CupertinoSwitch(
-                        activeColor: FrontendConfigs.kPrimaryColor,
-                        trackColor: FrontendConfigs.kIconColor,
-                        value: widget.model.isOnline == true,
-                        onChanged: (value) {
-                          RiderServices()
-                              .updateOnlineStatus(
-                                  model: RiderModel(
-                                      docId: widget.model.docId.toString(),
-                                      isOnline: value))
-                              .then((value) {
-                            RiderServices()
-                                .fetchUpdateRiderData(
-                                    widget.model.docId.toString())
-                                .then((value) {
-                              user.saveRiderData(value);
-                            });
-                          });
-                        }),
-                  ),
+                  Row(
+                    children: [
+                      if (widget.model.isBusy == true)
+                        IconButton(
+                            onPressed: () {
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) =>
+                                          PickupView(model: RideModel(docId: widget.model.rideID.toString()))));
+                            },
+                            icon: Icon(
+                              Icons.car_crash_sharp,
+                              color: FrontendConfigs.kPrimaryColor,
+                            )),
+                      Transform.scale(
+                        scale: 0.6,
+                        transformHitTests: false,
+                        child: CupertinoSwitch(
+                            activeColor: FrontendConfigs.kPrimaryColor,
+                            trackColor: FrontendConfigs.kIconColor,
+                            value: widget.model.isOnline == true,
+                            onChanged: (value) {
+                              RiderServices()
+                                  .updateOnlineStatus(
+                                      model: RiderModel(
+                                          docId: widget.model.docId.toString(),
+                                          isOnline: value))
+                                  .then((value) {
+                                RiderServices()
+                                    .fetchUpdateRiderData(
+                                        widget.model.docId.toString())
+                                    .then((value) {
+                                  user.saveRiderData(value);
+                                });
+                              });
+                            }),
+                      ),
+                    ],
+                  )
                 ]),
           )),
     );

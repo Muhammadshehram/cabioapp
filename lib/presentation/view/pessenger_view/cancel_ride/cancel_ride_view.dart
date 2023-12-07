@@ -6,8 +6,9 @@ import 'layout/body.dart';
 
 class CancelRideView extends StatelessWidget {
   final String rideID;
+  final bool isRider;
 
-  const CancelRideView({Key? key, required this.rideID}) : super(key: key);
+  const CancelRideView({Key? key, required this.rideID, this.isRider = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +16,7 @@ class CancelRideView extends StatelessWidget {
       appBar: customAppBar(context, showText: true, text: 'Cancel Ride'),
       body: CancelRideBody(
         rideID: rideID,
+        isRider: isRider
       ),
     );
   }

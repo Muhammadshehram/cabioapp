@@ -61,17 +61,30 @@ class LoginBusinessLogic {
         return await RiderServices()
             .fetchUpdateRiderData(user.uid)
             .then((event) async {
-          if (event.isApproved != true) {
-            auth.setState(Status.Unauthenticated);
-            error.saveErrorString(
-                'Sorry! Your account is still under approval.');
-          } else {
-            userProvider.saveRiderData(event);
+              if(event.vehicleTypeID != null){
+                if (event.isApproved != true) {
+                  auth.setState(Status.Unauthenticated);
+                  error.saveErrorString(
+                      'Sorry! Your account is still under approval.');
+                } else if (event.isBlocked != false) {
+                  auth.setState(Status.Unauthenticated);
+                  error.saveErrorString(
+                      'Sorry! Your account has been blocked by admin.');
+                } else {
+                  userProvider.saveRiderData(event);
 
-            prefs.setString("USER_DATA", riderModelToJson(event));
-            prefs.setString("TYPE", "RIDER");
-            auth.setState(Status.Authenticated);
-          }
+                  prefs.setString("USER_DATA", riderModelToJson(event));
+                  prefs.setString("TYPE", "RIDER");
+                  auth.setState(Status.Authenticated);
+                }
+              }else{
+                userProvider.saveRiderData(event);
+
+                prefs.setString("USER_DATA", riderModelToJson(event));
+                prefs.setString("TYPE", "RIDER");
+                auth.setState(Status.Authenticated);
+              }
+
           return event;
         });
       } else {

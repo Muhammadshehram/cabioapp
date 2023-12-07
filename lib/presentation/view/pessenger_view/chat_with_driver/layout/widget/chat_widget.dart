@@ -77,7 +77,7 @@ class MessageRowWidget extends StatelessWidget {
                                 height: 5,
                               ),
                               Text(
-                                DateFormat()
+                               message.time == null ? "": DateFormat()
                                     .add_yMEd()
                                     .format(message.time!.toDate()),
                                 style: const TextStyle(

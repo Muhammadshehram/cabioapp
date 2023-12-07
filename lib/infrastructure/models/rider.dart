@@ -18,8 +18,17 @@ class RiderModel {
   String? phoneNumber;
   String? image;
   String? email;
+  String? cnic;
+  String? cnicFront;
+  String? cnicBack;
+  String? rideID;
+  String? cityID;
+  String? cityName;
+  String? vehicleTypeID;
   bool? isOnline;
+  bool? isBusy;
   bool? isApproved;
+  bool? isBlocked;
   int? createdAt;
 
   RiderModel({
@@ -28,9 +37,18 @@ class RiderModel {
     this.phoneNumber,
     this.createdAt,
     this.isOnline,
+    this.cnicFront,
+    this.cnicBack,
     this.isApproved,
+    this.isBlocked,
     this.email,
+    this.cnic,
     this.image,
+    this.isBusy,
+    this.rideID,
+    this.cityID,
+    this.cityName,
+    this.vehicleTypeID,
   });
 
   factory RiderModel.fromJson(Map<String, dynamic> json) => RiderModel(
@@ -41,7 +59,16 @@ class RiderModel {
         image: json["image"],
         email: json["email"],
         isOnline: json["isOnline"],
-    isApproved: json["isApproved"],
+        cnic: json["cnic"],
+        cnicFront: json["cnicFront"],
+        cnicBack: json["cnicBack"],
+        isApproved: json["isApproved"],
+        isBlocked: json["isBlocked"],
+        isBusy: json["isBusy"],
+        rideID: json["rideID"],
+        cityID: json["cityID"],
+        cityName: json["cityName"],
+    vehicleTypeID: json["vehicleTypeID"],
       );
 
   Map<String, dynamic> toJson(String docID) => {
@@ -52,6 +79,15 @@ class RiderModel {
         "createdAt": Timestamp.now().millisecondsSinceEpoch,
         "email": email,
         "isOnline": isOnline,
+        "cnicFront": cnicFront,
+        "cnicBack": cnicBack,
+        "cnic": cnic,
+        "isBlocked": isBlocked,
         "isApproved": isApproved,
+        "isBusy": isBusy,
+        "rideID": rideID,
+        "cityName": cityName,
+        "cityID": cityID,
+        "vehicleTypeID": vehicleTypeID,
       };
 }

@@ -35,6 +35,8 @@ class RideModel {
   String? userPhoneNumber;
   String? vehicleType;
 
+  List<String>? rejectedUsers;
+
   RideModel({
     this.docId,
     this.createdAt,
@@ -61,6 +63,7 @@ class RideModel {
     this.userImage,
     this.userPhoneNumber,
     this.vehicleType,
+    this.rejectedUsers,
   });
 
   factory RideModel.fromJson(Map<String, dynamic> json) => RideModel(
@@ -89,6 +92,9 @@ class RideModel {
         isPending: json["isPending"],
         vehicleType: json["vehicleType"],
         isArrived: json["isArrived"],
+        rejectedUsers: json["rejectedUsers"] == null
+            ? []
+            : List<String>.from(json["rejectedUsers"]!.map((x) => x)),
       );
 
   Map<String, dynamic> toJson(String docID) => {
@@ -116,6 +122,9 @@ class RideModel {
         "userName": userName,
         "userImage": userImage,
         "userPhoneNumber": userPhoneNumber,
+        "rejectedUsers": rejectedUsers == null
+            ? []
+            : List<dynamic>.from(rejectedUsers!.map((x) => x)),
         "vehicleType": vehicleType,
       };
 }

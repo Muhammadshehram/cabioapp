@@ -2,15 +2,17 @@ import 'package:flutter/material.dart';
 import 'drawer_view.dart';
 import 'layout/body.dart';
 
-final scaffoldKey = GlobalKey<ScaffoldState>();
 class DriverHomeView extends StatelessWidget {
-   DriverHomeView({Key? key}) : super(key: key);
+  DriverHomeView({Key? key}) : super(key: key);
+
+
+  final scaffoldKey = GlobalKey<ScaffoldState>();
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
+    return Scaffold(
       key: scaffoldKey,
-      body:DriverHomeBody(),
-      drawer:const DrawerView(),
+      body: DriverHomeBody(scaffoldKey: scaffoldKey,),
+      drawer: const DrawerView(),
     );
   }
 }

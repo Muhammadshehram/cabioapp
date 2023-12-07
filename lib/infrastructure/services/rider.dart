@@ -74,4 +74,25 @@ class RiderServices {
       "isOnline": model.isOnline,
     });
   }
+
+  ///Update IsBusy Status
+  Future<void> updateBusyStatus({required RiderModel model}) async {
+    return await FirebaseFirestore.instance
+        .collection('riderCollection')
+        .doc(model.docId.toString())
+        .update({
+      "isBusy": model.isBusy,
+      "rideID": model.rideID.toString(),
+    });
+  }
+
+  ///Update Vehicle Type
+  Future<void> updateVehicleType({required RiderModel model}) async {
+    return await FirebaseFirestore.instance
+        .collection('riderCollection')
+        .doc(model.docId.toString())
+        .update({
+      "vehicleTypeID": model.vehicleTypeID.toString(),
+    });
+  }
 }

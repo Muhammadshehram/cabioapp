@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
+import 'package:riding_app/presentation/view/driver_view/auth/log_in/log_in_view.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/update_profile/update_profile.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/vehicle_details/layout/body.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/vehicle_details/vehicle_details_view.dart';
@@ -27,54 +28,75 @@ class DrawerView extends StatelessWidget {
           // Important: Remove any padding from the ListView.
           padding: EdgeInsets.zero,
           children: [
-            DrawerHeader(
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                ),
-                child: Column(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(100),
-                      child: CachedNetworkImage(
-                        imageUrl: user.getRiderDetails()!.image.toString(),
-                        height: 62,
-                        width: 62,
-                        memCacheHeight: 500,
-                        memCacheWidth: 500,
-                        fit: BoxFit.cover,
-                        progressIndicatorBuilder:
-                            (context, url, downloadProgress) => Image.asset(
-                          'assets/images/ph.jpg',
+            SizedBox(
+              height: 250,
+              child: DrawerHeader(
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                  ),
+                  child: Column(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(100),
+                        child: CachedNetworkImage(
+                          imageUrl: user.getRiderDetails()!.image.toString(),
                           height: 62,
                           width: 62,
+                          memCacheHeight: 500,
+                          memCacheWidth: 500,
                           fit: BoxFit.cover,
-                        ),
-                        errorWidget: (context, url, error) => Image.asset(
-                          'assets/images/ph.jpg',
-                          height: 62,
-                          width: 62,
-                          fit: BoxFit.cover,
+                          progressIndicatorBuilder:
+                              (context, url, downloadProgress) => Image.asset(
+                            'assets/images/ph.jpg',
+                            height: 62,
+                            width: 62,
+                            fit: BoxFit.cover,
+                          ),
+                          errorWidget: (context, url, error) => Image.asset(
+                            'assets/images/ph.jpg',
+                            height: 62,
+                            width: 62,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    CustomText(
-                      text: user.getRiderDetails()!.name.toString(),
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    CustomText(
-                      text: user.getRiderDetails()!.phoneNumber.toString(),
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ],
-                )),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      CustomText(
+                        text: user.getRiderDetails()!.name.toString(),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      CustomText(
+                        text: user.getRiderDetails()!.phoneNumber.toString(),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      CustomText(
+                        text:
+                            "CNIC: " + user.getRiderDetails()!.cnic.toString(),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      CustomText(
+                        text: "City: " +
+                            user.getRiderDetails()!.cityName.toString(),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ],
+                  )),
+            ),
             SizedBox(
               height: 40,
               child: ListTile(
@@ -133,8 +155,7 @@ class DrawerView extends StatelessWidget {
                   Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) =>
-                              const VehicleDetailsView()));
+                          builder: (context) => const VehicleDetailsView()));
                 },
               ),
             ),
@@ -235,7 +256,11 @@ class DrawerView extends StatelessWidget {
                   color: Colors.red,
                 ),
                 onTap: () {
-                  Navigator.pop(context);
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => DriverLogInView()),
+                      (route) => false);
                 },
               ),
             )

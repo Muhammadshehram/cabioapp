@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/infrastructure/models/rider.dart';
@@ -17,6 +20,7 @@ import '../../../../../elements/flush_bar.dart';
 import '../../../../../elements/navigation_dialog.dart';
 import '../../../../../elements/processing_widget.dart';
 import '../../car_registration/car_registration_view.dart';
+import '../../car_registration/layout/widgets/upload_file_widget.dart';
 
 class SignUpBody extends StatefulWidget {
   SignUpBody({Key? key}) : super(key: key);
@@ -33,8 +37,12 @@ class _SignUpBodyState extends State<SignUpBody> {
   final TextEditingController _passwordController = TextEditingController();
 
   final TextEditingController _phoneNumberController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
+  final TextEditingController _cnicController = TextEditingController();
 
+  File? _cnicFrontImage;
+  File? _cnicBackImage;
   List<CityModel> cityList = [];
 
   CityModel? _selectedCity;
@@ -51,8 +59,6 @@ class _SignUpBodyState extends State<SignUpBody> {
 
   bool isLoading = false;
 
-
-
   @override
   void initState() {
     getCities();
@@ -62,7 +68,6 @@ class _SignUpBodyState extends State<SignUpBody> {
 
   @override
   Widget build(BuildContext context) {
-
     SignUpBusinessLogic signUp = Provider.of<SignUpBusinessLogic>(context);
     return LoadingOverlay(
       isLoading: isLoading,
@@ -113,8 +118,52 @@ class _SignUpBodyState extends State<SignUpBody> {
                 const SizedBox(
                   height: 18,
                 ),
+                CustomTextField(
+                    isSecure: false,
+                    controller: _cnicController,
+                    isNumberField: true,
+                    icon: "assets/svg/phone.svg",
+                    text: 'CNIC',
+                    onTap: () {},
+                    keyBoardType: TextInputType.number),
+                const SizedBox(
+                  height: 18,
+                ),
                 _getCityDropDown(),
-
+                const SizedBox(
+                  height: 18,
+                ),
+                InkWell(
+                  onTap: () {
+                    getCNICFrontImage();
+                  },
+                  child: UploadFileWidget(
+                      btnLebal: _cnicFrontImage == null
+                          ? 'Upload File'
+                          : _cnicFrontImage!.path
+                              .split('/')
+                              .last
+                              .toString()
+                              .replaceAll('scaled_', ''),
+                      fileName: 'Upload CNIC Front Image'),
+                ),
+                const SizedBox(
+                  height: 18,
+                ),
+                InkWell(
+                  onTap: () {
+                    getCNICBackImage();
+                  },
+                  child: UploadFileWidget(
+                      btnLebal: _cnicBackImage == null
+                          ? 'Upload File'
+                          : _cnicBackImage!.path
+                              .split('/')
+                              .last
+                              .toString()
+                              .replaceAll('scaled_', ''),
+                      fileName: 'Upload CNIC Back Image'),
+                ),
                 const SizedBox(
                   height: 18,
                 ),
@@ -160,9 +209,26 @@ class _SignUpBodyState extends State<SignUpBody> {
                             title: 'Kindly enter valid phone number.');
                         return;
                       }
-
+                      if (_cnicController.text.isEmpty) {
+                        getFlushBar(context, title: 'CNIC cannot be empty.');
+                        return;
+                      }
+                      if (_cnicController.text.length != 13) {
+                        getFlushBar(context, title: 'Kindly enter valid CNIC.');
+                        return;
+                      }
                       if (_selectedCity == null) {
                         getFlushBar(context, title: "Kindly select your city.");
+                        return;
+                      }
+                      if (_cnicFrontImage == null) {
+                        getFlushBar(context,
+                            title: "Kindly attach your CNIC Front image.");
+                        return;
+                      }
+                      if (_cnicBackImage == null) {
+                        getFlushBar(context,
+                            title: "Kindly attach your CNIC Back image.");
                         return;
                       }
                       if (_passwordController.text.isEmpty) {
@@ -195,9 +261,6 @@ class _SignUpBodyState extends State<SignUpBody> {
     );
   }
 
-
-
-
   _signUpUser({
     required BuildContext context,
     required SignUpBusinessLogic signUp,
@@ -209,11 +272,16 @@ class _SignUpBodyState extends State<SignUpBody> {
         .registerNewRider(
       email: _emailController.text,
       password: _passwordController.text,
+      cnciFront: _cnicFrontImage,
+      cnicBack: _cnicBackImage,
       userModel: RiderModel(
           email: _emailController.text,
           name: _nameController.text,
           isOnline: false,
+          cityID: _selectedCity!.docId.toString(),
+          cityName: _selectedCity!.name.toString(),
           isApproved: false,
+          cnic: _cnicController.text,
           phoneNumber: _phoneNumberController.text),
       context: context,
     )
@@ -226,11 +294,11 @@ class _SignUpBodyState extends State<SignUpBody> {
         showNavigationDialog(context,
             message: "Thanks for registration on our system.",
             buttonText: "Go to Next", navigation: () {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const CarRegistrationView()));
-            }, secondButtonText: "secondButtonText", showSecondButton: false);
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => const CarRegistrationView()));
+        }, secondButtonText: "secondButtonText", showSecondButton: false);
       } else if (signUp.status == SignUpStatus.Failed) {
         showErrorDialog(context,
             message: Provider.of<ErrorString>(context, listen: false)
@@ -303,5 +371,29 @@ class _SignUpBodyState extends State<SignUpBody> {
                 ));
           }).toList(),
         ));
+  }
+
+  Future getCNICFrontImage() async {
+    XFile? res = await ImagePicker()
+        .pickImage(source: ImageSource.gallery, imageQuality: 50);
+    setState(() {
+      if (res != null) {
+        _cnicFrontImage = File(res.path);
+      } else {
+        print('No image selected.');
+      }
+    });
+  }
+
+  Future getCNICBackImage() async {
+    XFile? res = await ImagePicker()
+        .pickImage(source: ImageSource.gallery, imageQuality: 50);
+    setState(() {
+      if (res != null) {
+        _cnicBackImage = File(res.path);
+      } else {
+        print('No image selected.');
+      }
+    });
   }
 }
