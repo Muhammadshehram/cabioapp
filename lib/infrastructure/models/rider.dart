@@ -30,6 +30,8 @@ class RiderModel {
   bool? isApproved;
   bool? isBlocked;
   int? createdAt;
+  double? lat;
+  double? lng;
 
   RiderModel({
     this.docId,
@@ -49,6 +51,8 @@ class RiderModel {
     this.cityID,
     this.cityName,
     this.vehicleTypeID,
+    this.lat,
+    this.lng,
   });
 
   factory RiderModel.fromJson(Map<String, dynamic> json) => RiderModel(
@@ -68,7 +72,9 @@ class RiderModel {
         rideID: json["rideID"],
         cityID: json["cityID"],
         cityName: json["cityName"],
-    vehicleTypeID: json["vehicleTypeID"],
+        vehicleTypeID: json["vehicleTypeID"],
+        lat: json["lat"],
+        lng: json["lng"],
       );
 
   Map<String, dynamic> toJson(String docID) => {
@@ -89,5 +95,7 @@ class RiderModel {
         "cityName": cityName,
         "cityID": cityID,
         "vehicleTypeID": vehicleTypeID,
+        "lat": lat,
+        "lng": lng,
       };
 }

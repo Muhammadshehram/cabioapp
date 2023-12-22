@@ -8,6 +8,7 @@ import 'package:riding_app/presentation/view/driver_view/auth/update_profile/upd
 import 'package:riding_app/presentation/view/driver_view/auth/vehicle_details/layout/body.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/vehicle_details/vehicle_details_view.dart';
 import 'package:riding_app/presentation/view/privacy_policy_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../configuration/frontend_configs.dart';
@@ -256,11 +257,15 @@ class DrawerView extends StatelessWidget {
                   color: Colors.red,
                 ),
                 onTap: () {
-                  Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => DriverLogInView()),
-                      (route) => false);
+                  SharedPreferences.getInstance().then((value){
+                    value.clear();
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => DriverLogInView()),
+                            (route) => false);
+                  });
+
                 },
               ),
             )

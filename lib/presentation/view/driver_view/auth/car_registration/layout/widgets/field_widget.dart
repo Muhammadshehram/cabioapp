@@ -29,10 +29,10 @@ class RegistrationFieldWidget extends StatelessWidget {
               letterSpacing: 1.5,
               fontWeight: FontWeight.w400),
           border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(30),
-
-              borderSide: BorderSide(color:FrontendConfigs.kIconColor)),
-          fillColor:Colors.white,
+              borderRadius: BorderRadius.circular(5),
+borderSide: BorderSide.none
+              ),
+          fillColor:FrontendConfigs.kAuthColor,
           filled: true,
         ),
       ),

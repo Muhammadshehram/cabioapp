@@ -108,42 +108,8 @@ class LogInBody extends StatelessWidget {
                 const SizedBox(
                   height: 30,
                 ),
-                Row(
-                  children: [
-                    Expanded(
-                        child: Divider(
-                      color: FrontendConfigs.kIconColor,
-                    )),
-                    const SizedBox(
-                      width: 12,
-                    ),
-                    CustomText(
-                      text: "Or continue with",
-                      fontSize: 16,
-                    ),
-                    const SizedBox(
-                      width: 12,
-                    ),
-                    Expanded(
-                        child: Divider(
-                      color: FrontendConfigs.kIconColor,
-                    )),
-                  ],
-                ),
-                const SizedBox(
-                  height: 24,
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(4.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: const [
-                      LogInWidget(logo: "assets/images/facebook.png"),
-                      LogInWidget(logo: "assets/images/google.png"),
-                      LogInWidget(logo: "assets/images/iphone.png"),
-                    ],
-                  ),
-                )
+
+
               ],
             ),
           ),

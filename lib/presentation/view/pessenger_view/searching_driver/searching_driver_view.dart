@@ -5,8 +5,9 @@ import 'layout/body.dart';
 
 class SearchingDriverView extends StatelessWidget {
   final String rideID;
+  final String vehicleID;
 
-  const SearchingDriverView({super.key, required this.rideID});
+  const SearchingDriverView({super.key, required this.rideID, required this.vehicleID});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +16,7 @@ class SearchingDriverView extends StatelessWidget {
         Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (context) => CancelRideView(rideID: rideID)));
+                builder: (context) => CancelRideView(rideID: rideID,riderID: "",)));
         return Future.value(true);
       },
       child: Scaffold(
@@ -23,6 +24,7 @@ class SearchingDriverView extends StatelessWidget {
 
         body: SearchingDrivingBody(
           rideID: rideID,
+          vehicleID: vehicleID,
         ),
       ),
     );

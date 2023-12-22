@@ -45,10 +45,16 @@ class AuthServices with ChangeNotifier {
           email: email, password: password);
 
       return user.user;
-    } on FirebaseAuthException catch (e) {
+    }on FirebaseAuthException catch (e) {
       setState(Status.Unauthenticated);
-      Provider.of<ErrorString>(context, listen: false)
-          .saveErrorString(e.message!);
+      if (e.code == "INVALID_LOGIN_CREDENTIALS") {
+        Provider.of<ErrorString>(context, listen: false)
+            .saveErrorString("Email or Password is not valid.");
+      } else {
+        Provider.of<ErrorString>(context, listen: false)
+            .saveErrorString(e.message!);
+      }
+
       return null;
     }
   }

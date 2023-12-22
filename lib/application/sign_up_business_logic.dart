@@ -118,6 +118,8 @@ class SignUpBusinessLogic with ChangeNotifier {
                       name: userModel.name.toString(),
                       isOnline: false,
                       isApproved: false,
+                      isBlocked: false,
+                      isBusy: false,
                       cityID: userModel.cityID.toString(),
                       cityName: userModel.cityName.toString(),
                       cnic: userModel.cnic.toString(),

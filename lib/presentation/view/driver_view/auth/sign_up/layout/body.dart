@@ -315,9 +315,9 @@ class _SignUpBodyState extends State<SignUpBody> {
     return Container(
         width: double.infinity,
         decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(color: FrontendConfigs.kIconColor, width: 1)),
+          color: FrontendConfigs.kAuthColor,
+          borderRadius: BorderRadius.circular(5),
+        ),
         child: DropdownButton(
           padding: EdgeInsets.zero,
           isExpanded: true,

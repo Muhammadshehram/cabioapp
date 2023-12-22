@@ -63,7 +63,8 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
         title: 'Okab Rider',
-        theme: ThemeData(fontFamily: "Poppins"),
+        theme: ThemeData(fontFamily: "Poppins",
+        scaffoldBackgroundColor: Colors.white),
         home: const SplashView());
   }
 }

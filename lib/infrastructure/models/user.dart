@@ -18,7 +18,10 @@ class UserModel {
   String? email;
   String? userId;
   String? phoneNumber;
+  String? cityID;
   String? image;
+  double? lat;
+  double? lng;
 
   UserModel({
     this.docId,
@@ -27,7 +30,10 @@ class UserModel {
     this.email,
     this.userId,
     this.phoneNumber,
+    this.cityID,
     this.image,
+    this.lat,
+    this.lng,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
@@ -38,6 +44,9 @@ class UserModel {
         userId: json["userID"],
         image: json["image"],
     phoneNumber: json["phoneNumber"],
+    cityID: json["cityID"],
+    lng: json["lng"],
+    lat: json["lat"],
       );
 
   Map<String, dynamic> toJson(String docID) => {
@@ -48,5 +57,8 @@ class UserModel {
         "userID": userId,
         "image": image,
         "phoneNumber": phoneNumber,
+        "cityID": cityID,
+        "lng": lng,
+        "lat": lat,
       };
 }

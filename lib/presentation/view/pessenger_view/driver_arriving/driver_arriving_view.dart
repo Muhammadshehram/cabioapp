@@ -10,20 +10,6 @@ class DriverArrivingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
-        Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => CancelRideView(rideID: rideID)));
-        return Future.value(true);
-      },
-      child: Scaffold(
-        extendBodyBehindAppBar: true,
-        body: DriverArrivingBody(
-          rideID: rideID,
-        ),
-      ),
-    );
+    return DriverArrivingBody(rideID: rideID);
   }
 }

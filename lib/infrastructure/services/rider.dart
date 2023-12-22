@@ -39,7 +39,9 @@ class RiderServices {
         .collection('riderCollection')
         .doc(uid)
         .get()
-        .then((event) => RiderModel.fromJson(event.data()!));
+        .then((event) => event.data() == null
+            ? RiderModel()
+            : RiderModel.fromJson(event.data()!));
   }
 
   ///Stream Rider Vehicle Details
@@ -52,6 +54,20 @@ class RiderServices {
         .map((event) => event.docs
             .map((e) => RiderVehicleModel.fromJson(e.data()))
             .toList());
+  }
+
+  ///Fetch Rider Vehicle Details
+  Future<List<RiderModel>> fetchRiders(
+      {required String vehicleType, required String cityID}) {
+    return FirebaseFirestore.instance
+        .collection('riderCollection')
+        .where('isBusy', isEqualTo: false)
+        .where('isOnline', isEqualTo: true)
+        .where('vehicleTypeID', isEqualTo: vehicleType)
+        .where('cityID', isEqualTo: cityID)
+        .get()
+        .then((event) =>
+            event.docs.map((e) => RiderModel.fromJson(e.data())).toList());
   }
 
   ///Update User Data
@@ -77,13 +93,14 @@ class RiderServices {
 
   ///Update IsBusy Status
   Future<void> updateBusyStatus({required RiderModel model}) async {
-    return await FirebaseFirestore.instance
-        .collection('riderCollection')
-        .doc(model.docId.toString())
-        .update({
-      "isBusy": model.isBusy,
-      "rideID": model.rideID.toString(),
-    });
+    if (model.docId != "")
+      return await FirebaseFirestore.instance
+          .collection('riderCollection')
+          .doc(model.docId.toString())
+          .update({
+        "isBusy": model.isBusy,
+        "rideID": model.rideID.toString(),
+      });
   }
 
   ///Update Vehicle Type
@@ -93,6 +110,17 @@ class RiderServices {
         .doc(model.docId.toString())
         .update({
       "vehicleTypeID": model.vehicleTypeID.toString(),
+    });
+  }
+
+  ///Update Location
+  Future<void> updateLocation({required RiderModel model}) async {
+    return await FirebaseFirestore.instance
+        .collection('riderCollection')
+        .doc(model.docId.toString())
+        .update({
+      "lat": model.lat,
+      "lng": model.lng,
     });
   }
 }

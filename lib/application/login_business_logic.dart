@@ -26,6 +26,7 @@ class LoginBusinessLogic {
     var userProvider = Provider.of<UserProvider>(context, listen: false);
     var auth = Provider.of<AuthServices>(context, listen: false);
     UserModel? model;
+    var error = Provider.of<ErrorString>(context, listen: false);
     return login
         .signIn(context, email: email, password: password)
         .then((User? user) async {
@@ -33,12 +34,20 @@ class LoginBusinessLogic {
         return await _userServices
             .fetchUpdatedData(user.uid)
             .then((event) async {
-          userProvider.saveUserDetails(event);
+              if(event.docId != null){
+                userProvider.saveUserDetails(event);
 
-          prefs.setString("USER_DATA", userModelToJson(event));
-          prefs.setString("TYPE", "USER");
-          auth.setState(Status.Authenticated);
-          return event;
+                prefs.setString("USER_DATA", userModelToJson(event));
+                prefs.setString("TYPE", "USER");
+                auth.setState(Status.Authenticated);
+                return event;
+              }else{
+                auth.setState(Status.Unauthenticated);
+                error.saveErrorString(
+                    'It seems provided email or password is invalid.');
+                return event;
+              }
+
         });
       } else {
         return UserModel();
@@ -61,31 +70,40 @@ class LoginBusinessLogic {
         return await RiderServices()
             .fetchUpdateRiderData(user.uid)
             .then((event) async {
-              if(event.vehicleTypeID != null){
-                if (event.isApproved != true) {
-                  auth.setState(Status.Unauthenticated);
-                  error.saveErrorString(
-                      'Sorry! Your account is still under approval.');
-                } else if (event.isBlocked != false) {
-                  auth.setState(Status.Unauthenticated);
-                  error.saveErrorString(
-                      'Sorry! Your account has been blocked by admin.');
-                } else {
+              if(event.docId != null){
+                if(event.vehicleTypeID != null){
+                  if (event.isApproved != true) {
+                    auth.setState(Status.Unauthenticated);
+                    error.saveErrorString(
+                        'Sorry! Your account is still under approval.');
+                  } else if (event.isBlocked != false) {
+                    auth.setState(Status.Unauthenticated);
+                    error.saveErrorString(
+                        'Sorry! Your account has been blocked by admin.');
+                  } else {
+                    userProvider.saveRiderData(event);
+
+                    prefs.setString("USER_DATA", riderModelToJson(event));
+                    prefs.setString("TYPE", "RIDER");
+                    auth.setState(Status.Authenticated);
+                  }
+                }else{
                   userProvider.saveRiderData(event);
 
                   prefs.setString("USER_DATA", riderModelToJson(event));
                   prefs.setString("TYPE", "RIDER");
                   auth.setState(Status.Authenticated);
                 }
+                return event;
               }else{
-                userProvider.saveRiderData(event);
-
-                prefs.setString("USER_DATA", riderModelToJson(event));
-                prefs.setString("TYPE", "RIDER");
-                auth.setState(Status.Authenticated);
+                auth.setState(Status.Unauthenticated);
+                error.saveErrorString(
+                    'It seems provided email or password is invalid.');
+                return event;
               }
 
-          return event;
+
+
         });
       } else {
         return RiderModel();

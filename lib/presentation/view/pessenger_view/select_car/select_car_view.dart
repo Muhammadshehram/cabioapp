@@ -220,6 +220,8 @@ class _SelectCarViewState extends State<SelectCarView> {
                                   MaterialPageRoute(
                                       builder: (context) => SearchingDriverView(
                                             rideID: value,
+                                            vehicleID: selectedVehicle!.docId
+                                                .toString(),
                                           )));
                             });
                           } catch (e) {

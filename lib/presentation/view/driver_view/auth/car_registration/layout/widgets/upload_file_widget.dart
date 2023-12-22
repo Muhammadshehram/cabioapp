@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../../../configuration/frontend_configs.dart';
 import '../../../../../../elements/custom_text.dart';
 
 
@@ -22,9 +23,9 @@ class UploadFileWidget extends StatelessWidget {
         Container(
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            color:Colors.white,
-              borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: Colors.black, width: 0.3)),
+            color: FrontendConfigs.kAuthColor,
+            borderRadius: BorderRadius.circular(5),
+          ),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 12.0,horizontal: 8),
             child: Center(

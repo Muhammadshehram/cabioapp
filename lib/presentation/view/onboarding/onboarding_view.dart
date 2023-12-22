@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../configuration/frontend_configs.dart';
 import '../../elements/app_button.dart';
 import '../../elements/custom_text.dart';
-import '../select_city/select_city_view.dart';
+import '../select_mode/select_mode_view.dart';
 import 'layout/on_boarding_widget.dart';
 
 class OnBoardingView extends StatefulWidget {
@@ -64,11 +64,11 @@ class _OnBoardingViewState extends State<OnBoardingView> {
           if (pageIndex == 0)
             TextButton(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const SelectCityView()),
-                  );
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const SelectModeView()),
+                          (route) => false);
                 },
                 child: CustomText(
                   text: "Skip",
@@ -106,7 +106,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                     dotsCount: 3,
                     position: int.parse(pageIndex.toString()),
                     decorator: DotsDecorator(
-                      activeColor:FrontendConfigs.kPrimaryColor,
+                      activeColor: FrontendConfigs.kPrimaryColor,
                       color: FrontendConfigs.kIconColor,
                       size: const Size.square(9.0),
                       activeSize: const Size(27.0, 8.0),
@@ -125,14 +125,15 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                     } else if (pageIndex == 1) {
                       controller.jumpToPage(2);
                     } else if (pageIndex == 2) {
-                      Navigator.push(
+                      Navigator.pushAndRemoveUntil(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => const SelectCityView()));
+                              builder: (context) => const SelectModeView()),
+                          (route) => false);
                     }
                     setState(() {});
                   },
-                  btnLabel: pageIndex <= 1 ? 'Next' : 'Skip',
+                  btnLabel: pageIndex <= 1 ? 'Next' : 'Get Started',
                 ),
                 const SizedBox(
                   height: 18,

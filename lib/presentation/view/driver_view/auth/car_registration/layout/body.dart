@@ -168,11 +168,11 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
                             title: "Kindly attach vehicle docs.");
                         return;
                       }
-                      if (_licenseImage == null) {
-                        getFlushBar(context,
-                            title: "Kindly attach your driving license image.");
-                        return;
-                      }
+                      // if (_licenseImage == null) {
+                      //   getFlushBar(context,
+                      //       title: "Kindly attach your driving license image.");
+                      //   return;
+                      // }
 
                       isLoading = true;
                       setState(() {});
@@ -224,6 +224,9 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
                       }
                     },
                     btnLabel: 'Continue'),
+                SizedBox(
+                  height: 50,
+                ),
               ],
             ),
           ),
@@ -260,9 +263,9 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
     return Container(
         width: double.infinity,
         decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(color: FrontendConfigs.kIconColor, width: 1)),
+          color: FrontendConfigs.kAuthColor,
+          borderRadius: BorderRadius.circular(5),
+        ),
         child: DropdownButton(
           padding: EdgeInsets.zero,
           isExpanded: true,

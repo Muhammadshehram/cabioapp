@@ -34,7 +34,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 52,
       child: TextFormField(
         keyboardType: widget.keyBoardType,
         controller: widget.controller,
@@ -45,15 +44,15 @@ class _CustomTextFieldState extends State<CustomTextField> {
         decoration: InputDecoration(
           hintText: widget.text,
           hintStyle: TextStyle(
-              color: FrontendConfigs.kIconColor,
+              color:FrontendConfigs.kIconColor,
               fontSize: 14,
               letterSpacing: 1.5,
               fontWeight: FontWeight.w400),
           border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(30),
-              borderSide:
-                  BorderSide(color: FrontendConfigs.kIconColor, width: 0.5)),
-          fillColor: Colors.white,
+              borderRadius: BorderRadius.circular(5),
+              borderSide: BorderSide.none),
+          fillColor:FrontendConfigs.kAuthColor,
+
           suffixIcon: widget.isPassword
               ? InkWell(
                   onTap: () {

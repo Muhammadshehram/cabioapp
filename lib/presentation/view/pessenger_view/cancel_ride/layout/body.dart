@@ -18,9 +18,14 @@ import '../../../../elements/processing_widget.dart';
 
 class CancelRideBody extends StatefulWidget {
   final String rideID;
+  final String riderID;
   final bool isRider;
 
-  CancelRideBody({Key? key, required this.rideID, required this.isRider})
+  CancelRideBody(
+      {Key? key,
+      required this.rideID,
+      required this.riderID,
+      required this.isRider})
       : super(key: key);
 
   @override
@@ -119,7 +124,9 @@ class _CancelRideBodyState extends State<CancelRideBody> {
                 padding: const EdgeInsets.symmetric(horizontal: 18.0),
                 child: CustomTextField(
                   text: 'Kindly provide reason...',
-                  keyBoardType: TextInputType.multiline,
+                  keyBoardType: TextInputType.text,
+                  isPassword: false,
+                  isSecure: false,
                   controller: controller,
                   onTap: () {},
                   icon: '',
@@ -149,33 +156,45 @@ class _CancelRideBodyState extends State<CancelRideBody> {
                     await RideServices()
                         .cancelRide(
                             rideID: widget.rideID.toString(),
-                            userID:widget.isRider?user.getRiderDetails()!.docId.toString(): user.getUserDetails()!.docId.toString())
+                            userID: widget.isRider
+                                ? user.getRiderDetails()!.docId.toString()
+                                : user.getUserDetails()!.docId.toString())
                         .then((value) {
-                      showNavigationDialog(context,
-                          message: "Ride has been cancelled successfully.",
-                          buttonText: "Okay", navigation: () {
-                        if (widget.isRider) {
-                          RiderServices().updateBusyStatus(
+                      RiderServices()
+                          .updateBusyStatus(
                               model: RiderModel(
-                                  docId:
-                                      user.getRiderDetails()!.docId.toString(),
-                                  rideID: "",
-                                  isBusy: false));
-                          Navigator.pushAndRemoveUntil(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => DriverHomeView()),
-                              (route) => false);
-                        } else {
-                          Navigator.pushAndRemoveUntil(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => BottomNavBarView()),
-                              (route) => false);
-                        }
-                      },
-                          secondButtonText: "secondButtonText",
-                          showSecondButton: false);
+                                  docId: widget.riderID.toString(),
+                                  isBusy: false,
+                                  rideID: ""))
+                          .then((value) {
+                        showNavigationDialog(context,
+                            message: "Ride has been cancelled successfully.",
+                            buttonText: "Okay", navigation: () {
+                          if (widget.isRider) {
+                            RiderServices().updateBusyStatus(
+                                model: RiderModel(
+                                    docId: user
+                                        .getRiderDetails()!
+                                        .docId
+                                        .toString(),
+                                    rideID: "",
+                                    isBusy: false));
+                            Navigator.pushAndRemoveUntil(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => DriverHomeView()),
+                                (route) => false);
+                          } else {
+                            Navigator.pushAndRemoveUntil(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => BottomNavBarView()),
+                                (route) => false);
+                          }
+                        },
+                            secondButtonText: "secondButtonText",
+                            showSecondButton: false);
+                      });
                     });
                   } catch (e) {
                     getFlushBar(context, title: e.toString());

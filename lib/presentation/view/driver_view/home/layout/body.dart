@@ -43,10 +43,16 @@ class DriverHomeBodyState extends State<DriverHomeBody> {
   @override
   void initState() {
     var location = Provider.of<LocationProvider>(context, listen: false);
+    var user = Provider.of<UserProvider>(context, listen: false);
     LocationHelper().determinePosition().then((value) async {
       lat = value.latitude;
       lng = value.longitude;
       location.saveCurrentLocation(value);
+      RiderServices().updateLocation(
+          model: RiderModel(
+              lat: lat,
+              lng: lng,
+              docId: user.getRiderDetails()!.docId.toString()));
 
       setState(() {});
       markers.addAll([
@@ -108,7 +114,8 @@ class DriverHomeBodyState extends State<DriverHomeBody> {
                         child: ProcessingWidget(),
                       )
                     : StreamProvider.value(
-                        value: RideServices().streamActiveRides(),
+                        value: RideServices().streamActiveRides(
+                            user.getRiderDetails()!.docId.toString()),
                         initialData: [RideModel()],
                         builder: (context, child) {
                           List<RideModel> networkList =

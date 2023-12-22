@@ -10,11 +10,8 @@ class RideStartView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      body: RideStartBody(
-        rideID: rideID,
-      ),
+    return RideStartBody(
+      rideID: rideID,
     );
   }
 }

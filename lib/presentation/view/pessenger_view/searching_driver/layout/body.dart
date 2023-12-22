@@ -4,23 +4,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:lottie/lottie.dart' as LT;
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/lat_lng.dart';
+import 'package:riding_app/application/user_provider.dart';
 import 'package:riding_app/configuration/frontend_configs.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
 import 'package:riding_app/infrastructure/services/ride.dart';
+import 'package:riding_app/infrastructure/services/rider.dart';
 import 'package:riding_app/presentation/elements/app_button.dart';
 import 'package:riding_app/presentation/elements/processing_widget.dart';
 import 'package:slider_button/slider_button.dart';
 
+import '../../../../../infrastructure/models/rider.dart';
 import '../../../../elements/custom_text.dart';
 import '../../cancel_ride/cancel_ride_view.dart';
 import '../../driver_arriving/driver_arriving_view.dart';
 
 class SearchingDrivingBody extends StatefulWidget {
   final String rideID;
+  final String vehicleID;
 
-  const SearchingDrivingBody({super.key, required this.rideID});
+  const SearchingDrivingBody(
+      {super.key, required this.rideID, required this.vehicleID});
 
   @override
   State<SearchingDrivingBody> createState() => SearchingDrivingBodyState();
@@ -37,13 +43,69 @@ class SearchingDrivingBodyState extends State<SearchingDrivingBody> {
 
   double lat = 0.0;
   double lng = 0.0;
+  BitmapDescriptor? sourceIcon;
+
+  Future<Uint8List> getBytesFromAsset(String path, int width) async {
+    ByteData data = await rootBundle.load(path);
+    ui.Codec codec = await ui.instantiateImageCodec(data.buffer.asUint8List(),
+        targetWidth: width);
+    ui.FrameInfo fi = await codec.getNextFrame();
+    return (await fi.image.toByteData(format: ui.ImageByteFormat.png))!
+        .buffer
+        .asUint8List();
+  }
+
+  Future setSourceAndDestinationIcons() async {
+    final Uint8List icon1 =
+        await getBytesFromAsset('assets/images/car.png', 80);
+
+    sourceIcon = await BitmapDescriptor.fromBytes(icon1);
+    setState(() {});
+
+    setState(() {});
+    return Future.value(true);
+  }
+
+  List<RiderModel> ridersList = [];
+
+  getRiders() {
+    var user = Provider.of<UserProvider>(context, listen: false);
+    RiderServices()
+        .fetchRiders(
+            vehicleType: widget.vehicleID.toString(),
+            cityID: user.getUserDetails()!.cityID.toString())
+        .then((value) {
+      markers.clear();
+      value.map((e) {
+        RideServices().sendRide(
+            rideID: widget.rideID.toString(), driverID: e.docId.toString());
+      }).toList();
+
+      ridersList = value;
+      setState(() {});
+      if (ridersList.isNotEmpty) {
+        ridersList.map((e) {
+          markers.add(Marker(
+              markerId: MarkerId(e.docId.toString()),
+              icon: sourceIcon!,
+              position: LatLng(
+                e.lat == null ? 0.0 : e.lat!,
+                e.lng == null ? 0.0 : e.lng!,
+              )));
+        }).toList();
+      }
+    });
+  }
 
   @override
   void initState() {
     var location = Provider.of<LocationProvider>(context, listen: false);
     lat = location.getCurrentLocation()!.latitude;
     lng = location.getCurrentLocation()!.longitude;
+    setSourceAndDestinationIcons();
     setState(() {});
+
+    getRiders();
     markers.addAll([
       Marker(
         markerId: const MarkerId('2'),
@@ -67,7 +129,6 @@ class SearchingDrivingBodyState extends State<SearchingDrivingBody> {
 
   @override
   Widget build(BuildContext context) {
-    print(markers.length);
     return lat == 0.0
         ? Center(
             child: ProcessingWidget(),
@@ -81,12 +142,13 @@ class SearchingDrivingBodyState extends State<SearchingDrivingBody> {
               initialCameraPosition: CameraPosition(
                 target: LatLng(lat, lng),
                 tilt: 30.440717697143555,
-                zoom: 16.4746,
+                zoom: 12.4746,
               ),
               onMapCreated: (GoogleMapController controller) {
                 _controller.complete(controller);
               },
             ),
+            Positioned.fill(child: LT.Lottie.asset('assets/images/radar.json')),
             Positioned.fill(
               top: 100,
               child: Column(
@@ -140,6 +202,7 @@ class SearchingDrivingBodyState extends State<SearchingDrivingBody> {
                           context,
                           MaterialPageRoute(
                               builder: (context) => CancelRideView(
+                                  riderID: "",
                                   rideID: widget.rideID.toString())));
                     },
                     btnLabel: "Cancel Ride"),

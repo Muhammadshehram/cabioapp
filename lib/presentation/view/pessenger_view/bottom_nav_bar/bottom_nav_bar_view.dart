@@ -80,7 +80,7 @@ class _BottomNavBarViewState extends State<BottomNavBarView> {
                   height: 16,
                   width: 16,
                   'assets/svg/wallet_icon.svg',
-                  color: _currentIndex == 2
+                  color: _currentIndex == 1
                       ? FrontendConfigs.kPrimaryColor
                       : FrontendConfigs.kIconColor,
                 ),
@@ -91,7 +91,7 @@ class _BottomNavBarViewState extends State<BottomNavBarView> {
                 padding: const EdgeInsets.only(bottom: 3),
                 child: SvgPicture.asset(
                   'assets/svg/person_icon.svg',
-                  color: _currentIndex == 3
+                  color: _currentIndex == 2
                       ? FrontendConfigs.kPrimaryColor
                       : FrontendConfigs.kIconColor,
                   height: 18,

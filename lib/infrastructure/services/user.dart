@@ -29,7 +29,9 @@ class UserServices {
         .collection('userCollection')
         .doc(uid)
         .get()
-        .then((event) => UserModel.fromJson(event.data()!));
+        .then((event) => event.data() == null
+            ? UserModel()
+            : UserModel.fromJson(event.data()!));
   }
 
   ///Fetch User By ID
@@ -81,6 +83,16 @@ class UserServices {
       "name": model.name.toString(),
       "phoneNumber": model.phoneNumber.toString(),
       "image": model.image.toString(),
+    });
+  }
+  ///Update Location
+  Future updateLocation({required UserModel model}) async {
+    return await FirebaseFirestore.instance
+        .collection('userCollection')
+        .doc(model.docId.toString())
+        .update({
+      "lat": model.lat,
+      "lng": model.lng,
     });
   }
 }

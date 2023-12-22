@@ -80,10 +80,11 @@ class RideServices {
   }
 
   ///Stream Active Rides
-  Stream<List<RideModel>> streamActiveRides() {
+  Stream<List<RideModel>> streamActiveRides(String userID) {
     return FirebaseFirestore.instance
         .collection('rideCollection')
         .where('isPending', isEqualTo: true)
+        .where('riders', arrayContains: userID)
         .snapshots()
         .map((event) =>
             event.docs.map((e) => RideModel.fromJson(e.data())).toList());
@@ -96,6 +97,16 @@ class RideServices {
         .collection('rideCollection')
         .doc(rideID)
         .update({"isCancelled": true, 'isPending': false});
+  }
+
+  ///Send Ride
+  Future sendRide({required String rideID, required String driverID}) async {
+    return await FirebaseFirestore.instance
+        .collection('rideCollection')
+        .doc(rideID)
+        .update({
+      'riders': FieldValue.arrayUnion([driverID]),
+    });
   }
 
   ///Accept Ride
