@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDVfbSHvpm8AhanYuVXpzX6GUDdA7Zppas',
-    appId: '1:817643472922:android:208342f330658d636ee9a3',
+    appId: '1:817643472922:android:f7293631741dd2b26ee9a3',
     messagingSenderId: '817643472922',
     projectId: 'riding-app-973ca',
     storageBucket: 'riding-app-973ca.appspot.com',

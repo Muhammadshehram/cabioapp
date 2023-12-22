@@ -87,9 +87,9 @@ class _SplashBodyState extends State<SplashBody> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(
-            "assets/images/logo.png",
-            height: 150,
-            width: 150,
+            "assets/images/okab_logo.png",
+            height: 250,
+            width: 250,
           ),
         ],
       ),
