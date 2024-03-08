@@ -1,6 +1,11 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
 import 'package:riding_app/infrastructure/models/rider.dart';
+import 'package:http/http.dart' as http;
+
+import '../../configuration/backend_configs.dart';
 
 class RideServices {
   ///Create Ride
@@ -20,6 +25,15 @@ class RideServices {
         .map((event) => RideModel.fromJson(event.data()!));
   }
 
+  ///Stream Ride By ID
+  Future<RideModel> getRideByID(String uid) {
+    return FirebaseFirestore.instance
+        .collection('rideCollection')
+        .doc(uid)
+        .get()
+        .then((event) => RideModel.fromJson(event.data()!));
+  }
+
   ///Stream My Rides
   Stream<List<RideModel>> streamCompletedRides(String userID) {
     return FirebaseFirestore.instance
@@ -29,6 +43,17 @@ class RideServices {
         .where('isPending', isEqualTo: false)
         .snapshots()
         .map((event) =>
+            event.docs.map((e) => RideModel.fromJson(e.data())).toList());
+  }
+
+  ///Get My Rides
+  Future<List<RideModel>> getMyRides(String userID) {
+    return FirebaseFirestore.instance
+        .collection('rideCollection')
+        .where('userID', isEqualTo: userID)
+        .where('isActive', isEqualTo: true)
+        .get()
+        .then((event) =>
             event.docs.map((e) => RideModel.fromJson(e.data())).toList());
   }
 
@@ -96,7 +121,7 @@ class RideServices {
     return await FirebaseFirestore.instance
         .collection('rideCollection')
         .doc(rideID)
-        .update({"isCancelled": true, 'isPending': false});
+        .update({"isCancelled": true, 'isPending': false, 'isActive': false});
   }
 
   ///Send Ride
@@ -141,6 +166,7 @@ class RideServices {
         .doc(rideID)
         .update({
       'isCompleted': true,
+      'isActive': false,
     });
   }
 
@@ -152,5 +178,34 @@ class RideServices {
         .update({
       'isArrived': true,
     });
+  }
+
+  Future<String> calculateTime(
+      {required double startLat,
+      required double startLng,
+      required double endLat,
+      required double endLng}) async {
+    String time = "N/A";
+    final response = await http.get(
+      Uri.parse(
+        'https://maps.googleapis.com/maps/api/directions/json?origin=$startLat,$startLng&destination=$endLat,$endLng&key=${BackendConfigs.kMapKey}',
+      ),
+    );
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+
+      final routes = data['routes'];
+      if (routes.isNotEmpty) {
+        final legs = routes[0]['legs'];
+        if (legs.isNotEmpty) {
+          final durationText = legs[0]['duration']['text'];
+          time = durationText;
+        }
+      }
+    } else {
+      time = "N/A";
+    }
+
+    return time;
   }
 }

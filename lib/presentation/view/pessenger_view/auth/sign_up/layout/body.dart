@@ -3,6 +3,7 @@ import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/infrastructure/services/city.dart';
 import 'package:riding_app/presentation/view/pessenger_view/auth/log_in/log_in_view.dart';
+import 'package:riding_app/presentation/view/terms_condition_view.dart';
 import '../../../../../../application/app_state.dart';
 import '../../../../../../application/error_string.dart';
 import '../../../../../../application/sign_up_business_logic.dart';
@@ -53,6 +54,8 @@ class _SignUpBodyState extends State<SignUpBody> {
     getCities();
     super.initState();
   }
+
+  bool isChecked = false;
 
   @override
   Widget build(BuildContext context) {
@@ -129,6 +132,33 @@ class _SignUpBodyState extends State<SignUpBody> {
                   isPassword: true,
                 ),
                 const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  children: [
+                    IconButton(
+                        onPressed: () {
+                          isChecked = !isChecked;
+                          setState(() {});
+                        },
+                        icon: Icon(isChecked
+                            ? Icons.check_box
+                            : Icons.check_box_outline_blank)),
+                    Expanded(
+                      child: InkWell(
+                        onTap: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => TermsAndCondition()));
+                        },
+                        child: Text(
+                            "By creating account you need to accept or terms and conditions."),
+                      ),
+                    )
+                  ],
+                ),
+                const SizedBox(
                   height: 24,
                 ),
                 AppButton(
@@ -169,6 +199,11 @@ class _SignUpBodyState extends State<SignUpBody> {
                       if (_confirmPasswordController.text !=
                           _passwordController.text) {
                         getFlushBar(context, title: 'Password does not match.');
+                        return;
+                      }
+                      if (isChecked == false) {
+                        getFlushBar(context,
+                            title: "Kindly accept our terms and conditions.");
                         return;
                       }
                       _signUpUser(context: context, signUp: signUp);

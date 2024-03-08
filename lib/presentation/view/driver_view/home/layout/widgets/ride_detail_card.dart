@@ -171,7 +171,7 @@ class _RideDetailsCardState extends State<RideDetailsCard> {
                 children: [
                   Expanded(
                     child: InkWell(
-                      onTap: widget.onAccept,
+                      onTap: widget.onReject,
                       child: Container(
                         height: 45,
                         decoration: BoxDecoration(

@@ -1,6 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:riding_app/infrastructure/models/ride.dart';
+import 'package:riding_app/presentation/view/pessenger_view/driver_arriving/driver_arriving_view.dart';
 import 'package:riding_app/presentation/view/pessenger_view/passengar_history/history_view.dart';
+import 'package:riding_app/presentation/view/pessenger_view/ride_start/ride_start_view.dart';
+import 'package:riding_app/presentation/view/pessenger_view/searching_driver/searching_driver_view.dart';
 import '../../../../configuration/frontend_configs.dart';
 import '../chat_details/chat_view.dart';
 import '../home/home_view.dart';
@@ -8,7 +14,10 @@ import '../profile/profile_view.dart';
 import '../wallet/wallet_view.dart';
 
 class BottomNavBarView extends StatefulWidget {
-  const BottomNavBarView({Key? key}) : super(key: key);
+  final String? status;
+  final RideModel? model;
+
+  const BottomNavBarView({Key? key, this.status, this.model}) : super(key: key);
 
   @override
   _BottomNavBarViewState createState() => _BottomNavBarViewState();
@@ -16,11 +25,6 @@ class BottomNavBarView extends StatefulWidget {
 
 class _BottomNavBarViewState extends State<BottomNavBarView> {
   int _currentIndex = 0;
-  final List<Widget> _children = [
-    HomeView(),
-    const PassengerHistoryView(),
-    const ProfileView()
-  ];
 
   // void onTabTapped(int index, BuildContext context) {
   //   // var bottomIndex = Provider.of<BottomIndexProvider>(context, listen: false);
@@ -32,8 +36,31 @@ class _BottomNavBarViewState extends State<BottomNavBarView> {
     });
   }
 
+  Widget getHomeWidget() {
+    if (widget.status == "EMPTY") {
+      return HomeView();
+    } else if (widget.status == "SEARCHING") {
+      return SearchingDriverView(
+          rideID: widget.model!.docId.toString(),
+          vehicleID: widget.model!.vehicleType.toString(),
+          vehicleImage: widget.model!.vehicleIcon.toString());
+    } else if (widget.status == "ARRIVING") {
+      return DriverArrivingView(rideID: widget.model!.docId.toString());
+    } else if (widget.status == "START") {
+      return RideStartView(rideID: widget.model!.docId.toString());
+    } else {
+      return HomeView();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    log(widget.status.toString());
+    final List<Widget> _children = [
+      getHomeWidget(),
+      const PassengerHistoryView(),
+      const ProfileView()
+    ];
     // var bottomIndex = Provider.of<BottomIndexProvider>(context);
     return Scaffold(
       body: _children[_currentIndex], // new

@@ -129,6 +129,7 @@ class LogInBody extends StatelessWidget {
         .loginUserLogic(context, email: email, password: password)
         .then((val) async {
       if (auth.status == Status.Authenticated) {
+
         Navigator.push(context,
             MaterialPageRoute(builder: (context) => const BottomNavBarView()));
       } else {

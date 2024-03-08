@@ -194,32 +194,46 @@ class DriverHomeBodyState extends State<DriverHomeBody> {
                                           isLoading = true;
                                           setState(() {});
                                           try {
-                                            await RideServices()
-                                                .acceptRide(
-                                                    rideID: rideList[i]
-                                                        .docId
-                                                        .toString(),
-                                                    model:
-                                                        user.getRiderDetails()!)
+                                            RideServices()
+                                                .getRideByID(rideList[i]
+                                                    .docId
+                                                    .toString())
                                                 .then((value) async {
-                                              await RiderServices()
-                                                  .updateBusyStatus(
-                                                      model: RiderModel(
-                                                          docId: user
-                                                              .getRiderDetails()!
-                                                              .docId
-                                                              .toString(),
-                                                          rideID: rideList[i]
-                                                              .docId
-                                                              .toString(),
-                                                          isBusy: true));
-                                              Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          PickupView(
-                                                            model: rideList[i],
-                                                          )));
+                                              if (value.isPending == true) {
+                                                await RideServices()
+                                                    .acceptRide(
+                                                        rideID: rideList[i]
+                                                            .docId
+                                                            .toString(),
+                                                        model: user
+                                                            .getRiderDetails()!)
+                                                    .then((value) async {
+                                                  await RiderServices()
+                                                      .updateBusyStatus(
+                                                          model: RiderModel(
+                                                              docId: user
+                                                                  .getRiderDetails()!
+                                                                  .docId
+                                                                  .toString(),
+                                                              rideID: rideList[
+                                                                      i]
+                                                                  .docId
+                                                                  .toString(),
+                                                              isBusy: true));
+                                                  Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              PickupView(
+                                                                model:
+                                                                    rideList[i],
+                                                              )));
+                                                });
+                                              } else {
+                                                getFlushBar(context,
+                                                    title:
+                                                        "Sorry! Ride has been booked by someone else.");
+                                              }
                                             });
                                           } catch (e) {
                                             getFlushBar(context,

@@ -1,12 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:launch_review/launch_review.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
 import 'package:riding_app/presentation/elements/navigation_dialog.dart';
+import 'package:riding_app/presentation/view/delete_account.dart';
 import 'package:riding_app/presentation/view/pessenger_view/auth/log_in/log_in_view.dart';
 import 'package:riding_app/presentation/view/pessenger_view/auth/update_profile/update_profile.dart';
 import 'package:riding_app/presentation/view/privacy_policy_screen.dart';
+import 'package:riding_app/presentation/view/terms_condition_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -143,11 +146,37 @@ class _ProfileBodyState extends State<ProfileBody> {
             },
           ),
           SettingWidget(
+            icon: "assets/svg/privacy.svg",
+            title: "John_wick",
+            name: 'Terms & Conditions',
+            onTap: () {
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => TermsAndCondition()));
+            },
+          ),
+          SettingWidget(
             icon: "assets/svg/help_center.svg",
             title: "",
             name: 'Help Center',
             onTap: () {
-              _launchUrl('mailto:support@iibmart.com');
+              _launchUrl('mailto:okabriders@gmail.com');
+            },
+          ),
+          SettingWidget(
+            icon: "assets/svg/rating_star.svg",
+            title: "",
+            name: 'Rate Our App',
+            onTap: () {
+              LaunchReview.launch();
+            },
+          ),
+          SettingWidget(
+            icon: "assets/svg/help_center.svg",
+            title: "",
+            name: 'Delete Account',
+            onTap: () {
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => DeleteAccountView()));
             },
           ),
           InkWell(

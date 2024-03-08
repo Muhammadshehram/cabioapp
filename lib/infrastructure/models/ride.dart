@@ -18,12 +18,13 @@ class RideModel {
   String? riderImage;
   String? riderPhoneNumber;
   num? distance;
-  num? travelTime;
+  String? travelTime;
   num? amount;
   bool? isCompleted;
   bool? isArrived;
   bool? isCancelled;
   bool? isPending;
+  bool? isActive;
   bool? isProcessed;
   num? fromLat;
   num? fromLng;
@@ -34,6 +35,7 @@ class RideModel {
   String? userImage;
   String? userPhoneNumber;
   String? vehicleType;
+  String? vehicleIcon;
 
   List<String>? rejectedUsers;
 
@@ -64,6 +66,8 @@ class RideModel {
     this.userPhoneNumber,
     this.vehicleType,
     this.rejectedUsers,
+    this.vehicleIcon,
+    this.isActive,
   });
 
   factory RideModel.fromJson(Map<String, dynamic> json) => RideModel(
@@ -92,6 +96,8 @@ class RideModel {
         isPending: json["isPending"],
         vehicleType: json["vehicleType"],
         isArrived: json["isArrived"],
+    vehicleIcon: json["vehicleIcon"],
+    isActive: json["isActive"],
         rejectedUsers: json["rejectedUsers"] == null
             ? []
             : List<String>.from(json["rejectedUsers"]!.map((x) => x)),
@@ -114,6 +120,7 @@ class RideModel {
         "isProcessed": false,
         "isPending": true,
         "isArrived": false,
+        "isActive": true,
         "fromLat": fromLat,
         "fromLng": fromLng,
         "toLat": toLat,
@@ -122,6 +129,7 @@ class RideModel {
         "userName": userName,
         "userImage": userImage,
         "userPhoneNumber": userPhoneNumber,
+        "vehicleIcon": vehicleIcon,
         "rejectedUsers": rejectedUsers == null
             ? []
             : List<dynamic>.from(rejectedUsers!.map((x) => x)),

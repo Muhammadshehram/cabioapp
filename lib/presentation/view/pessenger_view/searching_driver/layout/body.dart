@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -24,9 +25,13 @@ import '../../driver_arriving/driver_arriving_view.dart';
 class SearchingDrivingBody extends StatefulWidget {
   final String rideID;
   final String vehicleID;
+  final String vehicleImage;
 
   const SearchingDrivingBody(
-      {super.key, required this.rideID, required this.vehicleID});
+      {super.key,
+      required this.rideID,
+      required this.vehicleID,
+      required this.vehicleImage});
 
   @override
   State<SearchingDrivingBody> createState() => SearchingDrivingBodyState();
@@ -56,11 +61,15 @@ class SearchingDrivingBodyState extends State<SearchingDrivingBody> {
   }
 
   Future setSourceAndDestinationIcons() async {
-    final Uint8List icon1 =
-        await getBytesFromAsset('assets/images/car.png', 80);
+    Uint8List? icon1;
+    await NetworkAssetBundle(Uri.parse(widget.vehicleImage))
+        .load(widget.vehicleImage)
+        .then((value) {
+      icon1 = value.buffer.asUint8List();
+      setState(() {});
+    });
 
-    sourceIcon = await BitmapDescriptor.fromBytes(icon1);
-    setState(() {});
+    sourceIcon = await BitmapDescriptor.fromBytes(icon1!);
 
     setState(() {});
     return Future.value(true);
@@ -99,20 +108,22 @@ class SearchingDrivingBodyState extends State<SearchingDrivingBody> {
 
   @override
   void initState() {
-    var location = Provider.of<LocationProvider>(context, listen: false);
-    lat = location.getCurrentLocation()!.latitude;
-    lng = location.getCurrentLocation()!.longitude;
-    setSourceAndDestinationIcons();
-    setState(() {});
+    var user = Provider.of<UserProvider>(context, listen: false);
+    lat = user.getUserDetails()!.lat!;
+    lng = user.getUserDetails()!.lng!;
+    setSourceAndDestinationIcons().then((value){
+      setState(() {});
 
-    getRiders();
-    markers.addAll([
-      Marker(
-        markerId: const MarkerId('2'),
-        position: LatLng(lat, lng),
-      ),
-    ]);
-    setState(() {});
+      getRiders();
+      markers.addAll([
+        Marker(
+          markerId: const MarkerId('2'),
+          position: LatLng(lat, lng),
+        ),
+      ]);
+      setState(() {});
+    });
+
 
     RideServices().streamRideByID(widget.rideID.toString()).listen((event) {
       if (event.isProcessed == true) {
@@ -129,7 +140,10 @@ class SearchingDrivingBodyState extends State<SearchingDrivingBody> {
 
   @override
   Widget build(BuildContext context) {
-    return lat == 0.0
+    var user = Provider.of<UserProvider>(context, listen: false);
+    log(lat.toString());
+    log(lng.toString());
+    return lat == 0.0 || lng == 0.0
         ? Center(
             child: ProcessingWidget(),
           )

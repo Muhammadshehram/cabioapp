@@ -14,6 +14,7 @@ import 'package:riding_app/presentation/view/pessenger_view/cancel_ride/cancel_r
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import '../../../../../application/lat_lng.dart';
+import '../../../../../application/user_provider.dart';
 import '../../../../../configuration/frontend_configs.dart';
 import '../../../../../infrastructure/models/group.dart';
 import '../../../../../infrastructure/services/chat.dart';
@@ -72,9 +73,9 @@ class DriverArrivingBodyState extends State<DriverArrivingBody> {
 
   @override
   void initState() {
-    var location = Provider.of<LocationProvider>(context, listen: false);
-    lat = location.getCurrentLocation()!.latitude;
-    lng = location.getCurrentLocation()!.longitude;
+    var user = Provider.of<UserProvider>(context, listen: false);
+    lat = user.getUserDetails()!.lat!;
+    lng = user.getUserDetails()!.lng!;
     setState(() {});
     markers.addAll([
       Marker(

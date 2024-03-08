@@ -1,13 +1,16 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:launch_review/launch_review.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
+import 'package:riding_app/presentation/view/delete_account.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/log_in/log_in_view.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/update_profile/update_profile.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/vehicle_details/layout/body.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/vehicle_details/vehicle_details_view.dart';
 import 'package:riding_app/presentation/view/privacy_policy_screen.dart';
+import 'package:riding_app/presentation/view/terms_condition_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -228,6 +231,47 @@ class DrawerView extends StatelessWidget {
               child: ListTile(
                 minLeadingWidth: 2,
                 leading: SvgPicture.asset(
+                  "assets/svg/privacy.svg",
+                  color: FrontendConfigs.kIconColor,
+                  height: 20,
+                  width: 20,
+                ),
+                title: CustomText(
+                  text: 'Terms and Conditions',
+                  color: FrontendConfigs.kIconColor,
+                ),
+                onTap: () {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => TermsAndCondition()));
+                },
+              ),
+            ),
+            SizedBox(
+              height: 40,
+              child: ListTile(
+                minLeadingWidth: 2,
+                leading: SvgPicture.asset(
+                  "assets/svg/privacy.svg",
+                  color: FrontendConfigs.kIconColor,
+                  height: 20,
+                  width: 20,
+                ),
+                title: CustomText(
+                  text: 'Rate our App',
+                  color: FrontendConfigs.kIconColor,
+                ),
+                onTap: () {
+                  LaunchReview.launch();
+                },
+              ),
+            ),
+            SizedBox(
+              height: 40,
+              child: ListTile(
+                minLeadingWidth: 2,
+                leading: SvgPicture.asset(
                   "assets/svg/help_center.svg",
                   color: FrontendConfigs.kIconColor,
                   height: 20,
@@ -238,7 +282,29 @@ class DrawerView extends StatelessWidget {
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
-                  _launchUrl('mailto:support@iibmart.com');
+                  _launchUrl('mailto:okabriders@gmail.com');
+                },
+              ),
+            ),
+            SizedBox(
+              height: 40,
+              child: ListTile(
+                minLeadingWidth: 2,
+                leading: SvgPicture.asset(
+                  "assets/svg/help_center.svg",
+                  color: FrontendConfigs.kIconColor,
+                  height: 20,
+                  width: 20,
+                ),
+                title: CustomText(
+                  text: 'Delete Account',
+                  color: FrontendConfigs.kIconColor,
+                ),
+                onTap: () {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => DeleteAccountView()));
                 },
               ),
             ),
@@ -257,15 +323,14 @@ class DrawerView extends StatelessWidget {
                   color: Colors.red,
                 ),
                 onTap: () {
-                  SharedPreferences.getInstance().then((value){
+                  SharedPreferences.getInstance().then((value) {
                     value.clear();
                     Navigator.pushAndRemoveUntil(
                         context,
                         MaterialPageRoute(
                             builder: (context) => DriverLogInView()),
-                            (route) => false);
+                        (route) => false);
                   });
-
                 },
               ),
             )

@@ -44,7 +44,7 @@ class SelectCarView extends StatefulWidget {
 class _SelectCarViewState extends State<SelectCarView> {
   num distance = 0;
 
-  num time = 0;
+  String time = "Calculating...";
 
   num amount = 0;
 
@@ -58,7 +58,17 @@ class _SelectCarViewState extends State<SelectCarView> {
         fromLng: widget.fromLng,
         toLat: widget.toLat,
         toLng: widget.toLng);
-    setState(() {});
+    RideServices()
+        .calculateTime(
+            startLat: widget.fromLat.toDouble(),
+            startLng: widget.fromLng.toDouble(),
+            endLat: widget.toLat.toDouble(),
+            endLng: widget.toLng.toDouble())
+        .then((value) {
+      time = value;
+
+      setState(() {});
+    });
     super.initState();
   }
 
@@ -156,7 +166,7 @@ class _SelectCarViewState extends State<SelectCarView> {
                                 const SizedBox(
                                   width: 7,
                                 ),
-                                CustomText(text: '$time min')
+                                CustomText(text: '$time')
                               ],
                             ),
                             if (selectedVehicle != null)
@@ -208,6 +218,7 @@ class _SelectCarViewState extends State<SelectCarView> {
                               vehicleType: selectedVehicle!.docId.toString(),
                               userId: user.getUserDetails()!.docId.toString(),
                               userName: user.getUserDetails()!.name.toString(),
+                              vehicleIcon: selectedVehicle!.icon.toString(),
                               userImage:
                                   user.getUserDetails()!.image.toString(),
                               userPhoneNumber:
@@ -221,6 +232,8 @@ class _SelectCarViewState extends State<SelectCarView> {
                                       builder: (context) => SearchingDriverView(
                                             rideID: value,
                                             vehicleID: selectedVehicle!.docId
+                                                .toString(),
+                                            vehicleImage: selectedVehicle!.icon
                                                 .toString(),
                                           )));
                             });

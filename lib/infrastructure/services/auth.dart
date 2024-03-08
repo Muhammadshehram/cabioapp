@@ -45,7 +45,7 @@ class AuthServices with ChangeNotifier {
           email: email, password: password);
 
       return user.user;
-    }on FirebaseAuthException catch (e) {
+    } on FirebaseAuthException catch (e) {
       setState(Status.Unauthenticated);
       if (e.code == "INVALID_LOGIN_CREDENTIALS") {
         Provider.of<ErrorString>(context, listen: false)
@@ -146,22 +146,10 @@ class AuthServices with ChangeNotifier {
     Provider.of<AppState>(context, listen: false)
         .stateStatus(StateStatus.IsBusy);
 
-    var userProvider = Provider.of<UserProvider>(context, listen: false);
-    print(userProvider.getUserDetails()!.docId.toString());
     try {
-      final user = FirebaseAuth.instance.currentUser;
-      final cred = EmailAuthProvider.credential(
-          email: userProvider.getUserDetails()!.email.toString(),
-          password: password);
-      await user!.reauthenticateWithCredential(cred).then((value) async {
-        await user.delete().then((_) async {
-          await FirebaseAuth.instance.signInAnonymously();
-          await FirebaseFirestore.instance
-              .collection('userCollection')
-              .doc(userProvider.getUserDetails()!.docId.toString())
-              .delete();
-        });
-      });
+      UserCredential user = await _auth.signInWithEmailAndPassword(
+          email: email, password: password);
+      await user.user!.delete();
       Provider.of<AppState>(context, listen: false)
           .stateStatus(StateStatus.IsFree);
     } on FirebaseAuthException catch (e) {

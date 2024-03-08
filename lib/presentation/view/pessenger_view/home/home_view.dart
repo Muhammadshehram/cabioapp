@@ -140,8 +140,8 @@ class HomeViewState extends State<HomeView> {
                 .updateLocation(
                     model: UserModel(
                         docId: user.getUserDetails()!.docId.toString(),
-                        lng: value.latitude,
-                        lat: value.longitude))
+                        lng: value.longitude,
+                        lat: value.latitude))
                 .then((value) async {
               await UserServices()
                   .fetchUpdatedData(user.getUserDetails()!.docId.toString())
@@ -175,6 +175,7 @@ class HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     print(markers.length);
+
     return lat == 0
         ? Center(
             child: ProcessingWidget(),

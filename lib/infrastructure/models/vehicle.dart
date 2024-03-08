@@ -12,6 +12,7 @@ class VehicleModel {
   String? docId;
   int? index;
   String? vehicleName;
+  String? icon;
   int? perKmPrice;
   String? image;
 
@@ -20,6 +21,7 @@ class VehicleModel {
     this.index,
     this.vehicleName,
     this.perKmPrice,
+    this.icon,
     this.image,
   });
 
@@ -29,6 +31,7 @@ class VehicleModel {
     vehicleName: json["vehicleName"],
     perKmPrice: json["perKmPrice"],
     image: json["image"],
+    icon: json["icon"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -37,5 +40,6 @@ class VehicleModel {
     "vehicleName": vehicleName,
     "perKmPrice": perKmPrice,
     "image": image,
+    "icon": icon,
   };
 }

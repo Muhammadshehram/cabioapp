@@ -6,6 +6,7 @@ import 'package:riding_app/infrastructure/models/group.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
 import 'package:riding_app/infrastructure/services/chat.dart';
 import 'package:riding_app/presentation/elements/flush_bar.dart';
+import 'package:riding_app/presentation/elements/processing_widget.dart';
 
 import '../../../../../configuration/frontend_configs.dart';
 import '../../../../../infrastructure/models/group_message_model.dart';
@@ -51,23 +52,29 @@ class _ChatViewBodyState extends State<ChatViewBody> {
                 height: 40,
               ),
               Expanded(
-                child: ListView.separated(
-                  physics: const BouncingScrollPhysics(),
-                  separatorBuilder: (context, index) {
-                    return const SizedBox(height: 10.0);
-                  },
-                  itemCount: groupMessageList.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    return MessageRowWidget(
-                      current: widget.isRider
-                          ? groupMessageList[index].senderId ==
-                              user.getRiderDetails()!.docId.toString()
-                          : groupMessageList[index].senderId ==
-                              user.getUserDetails()!.docId.toString(),
-                      message: groupMessageList[index],
-                    );
-                  },
-                ),
+                child: groupMessageList.isNotEmpty
+                    ? groupMessageList[0].senderId == null
+                        ? Center(
+                            child: ProcessingWidget(),
+                          )
+                        : ListView.separated(
+                            physics: const BouncingScrollPhysics(),
+                            separatorBuilder: (context, index) {
+                              return const SizedBox(height: 10.0);
+                            },
+                            itemCount: groupMessageList.length,
+                            itemBuilder: (BuildContext context, int index) {
+                              return MessageRowWidget(
+                                current: widget.isRider
+                                    ? groupMessageList[index].senderId ==
+                                        user.getRiderDetails()!.docId.toString()
+                                    : groupMessageList[index].senderId ==
+                                        user.getUserDetails()!.docId.toString(),
+                                message: groupMessageList[index],
+                              );
+                            },
+                          )
+                    : SizedBox(),
               ),
               _bottomBarWidget()
             ],

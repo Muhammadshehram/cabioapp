@@ -47,13 +47,12 @@ class _HistoryCardState extends State<HistoryCard> {
                           width: 60,
                           fit: BoxFit.cover,
                           progressIndicatorBuilder:
-                              (context, url, downloadProgress) =>
-                              Image.asset(
-                                'assets/images/ph.jpg',
-                                height: 60,
-                                width: 60,
-                                fit: BoxFit.cover,
-                              ),
+                              (context, url, downloadProgress) => Image.asset(
+                            'assets/images/ph.jpg',
+                            height: 60,
+                            width: 60,
+                            fit: BoxFit.cover,
+                          ),
                           errorWidget: (context, url, error) => Image.asset(
                             'assets/images/ph.jpg',
                             height: 60,
@@ -69,7 +68,9 @@ class _HistoryCardState extends State<HistoryCard> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CustomText(
-                            text: widget.model.riderName.toString(),
+                            text: widget.model.riderName.toString() == ""
+                                ? 'N/A'
+                                : widget.model.riderName.toString(),
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
@@ -91,7 +92,7 @@ class _HistoryCardState extends State<HistoryCard> {
                   height: 28,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                        primary: const Color(0xFF2DBB54),
+                        primary:  widget.model.isCompleted == true? Color(0xFF2DBB54):Colors.red,
                         fixedSize: const Size(90, 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),

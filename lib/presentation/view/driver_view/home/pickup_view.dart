@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:riding_app/application/user_provider.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
 import 'package:riding_app/infrastructure/models/rider.dart';
 import 'package:riding_app/infrastructure/services/ride.dart';
@@ -142,6 +143,7 @@ class _PickupViewState extends State<PickupView> {
   bool isFirstLoad = true;
 
   Widget _getBody(BuildContext context) {
+    var user = Provider.of<UserProvider>(context);
     return StreamProvider.value(
         value: RideServices().streamRideByID(widget.model.docId.toString()),
         initialData: RideModel(),
@@ -185,6 +187,10 @@ class _PickupViewState extends State<PickupView> {
                               Text("Ride has been cancelled by passenger."),
                               ElevatedButton(
                                   onPressed: () {
+                                    RiderServices().updateBusyStatus(model: RiderModel(
+                                      docId: user.getRiderDetails()!.docId.toString(),
+                                      isBusy: false
+                                    ));
                                     Navigator.pushAndRemoveUntil(
                                         context,
                                         MaterialPageRoute(

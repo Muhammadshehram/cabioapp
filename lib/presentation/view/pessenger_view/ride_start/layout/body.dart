@@ -185,7 +185,7 @@ class RideStartBodyState extends State<RideStartBody> {
                             ),
                             SlidingUpPanel(
                               minHeight: 240,
-                              maxHeight: 500,
+                              maxHeight: 550,
                               borderRadius: const BorderRadius.only(
                                   topLeft: Radius.circular(12),
                                   topRight: Radius.circular(12)),

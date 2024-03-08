@@ -10,7 +10,7 @@ class TermsAndConditionServices {
   Stream<List<PrivacyPolicyModel>> streamTermsAndConditions(
       BuildContext context) {
     return FirebaseFirestore.instance
-        .collection(' termsAndConditionCollection')
+        .collection('termsAndConditionCollection')
         .snapshots()
         .map((event) => event.docs.map((e) {
               log(e.data().toString());

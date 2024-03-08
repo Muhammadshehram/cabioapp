@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:riding_app/infrastructure/models/ride.dart';
 import 'package:riding_app/infrastructure/models/rider.dart';
+import 'package:riding_app/infrastructure/services/ride.dart';
 import 'package:riding_app/infrastructure/services/rider.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/log_in/log_in_view.dart';
 import 'package:riding_app/presentation/view/driver_view/home/home_view.dart';
@@ -22,6 +25,8 @@ class SplashBody extends StatefulWidget {
 }
 
 class _SplashBodyState extends State<SplashBody> {
+  String status = "";
+
   @override
   void initState() {
     Timer(const Duration(seconds: 3), () async {
@@ -36,24 +41,59 @@ class _SplashBodyState extends State<SplashBody> {
                 .then((value) {
               userProvider.saveUserDetails(model);
               prefs.setString("USER_DATA", userModelToJson(value));
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const BottomNavBarView()));
+              RideServices()
+                  .getMyRides(userProvider.getUserDetails()!.docId.toString())
+                  .then((value) {
+                    log(value.length.toString());
+                if (value.isNotEmpty) {
+                  if (value[0].isPending == true) {
+                    status = "SEARCHING";
+                  } else if (value[0].isPending == false &&
+                      value[0].isProcessed == true &&
+                      value[0].isArrived == false &&
+                      value[0].isCompleted == false &&
+                      value[0].isCancelled == false) {
+                    status = "ARRIVING";
+                  } else if (value[0].isPending == false &&
+                      value[0].isProcessed == true &&
+                      value[0].isArrived == true &&
+                      value[0].isCompleted == false &&
+                      value[0].isCancelled == false) {
+                    status = "START";
+                  }
+                  setState(() {
+
+                  });
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => BottomNavBarView(
+                                status: status,
+                                model: value[0],
+                              )));
+                } else {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => BottomNavBarView(
+                                status: "EMPTY",
+                                model: RideModel(),
+                              )));
+                }
+              });
             });
-          } else  if (prefs.getString('TYPE') == "RIDER"){
+          } else if (prefs.getString('TYPE') == "RIDER") {
             var userProvider =
-            Provider.of<UserProvider>(context, listen: false);
-            RiderModel model = riderModelFromJson(prefs.getString('USER_DATA')!);
+                Provider.of<UserProvider>(context, listen: false);
+            RiderModel model =
+                riderModelFromJson(prefs.getString('USER_DATA')!);
             await RiderServices()
                 .fetchUpdateRiderData(model.docId.toString())
                 .then((value) {
               userProvider.saveRiderData(model);
               prefs.setString("USER_DATA", riderModelToJson(value));
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) =>  DriverHomeView()));
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => DriverHomeView()));
             });
 
             //   var userProvider =
