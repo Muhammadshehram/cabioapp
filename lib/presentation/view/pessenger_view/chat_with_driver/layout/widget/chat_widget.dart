@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:riding_app/infrastructure/models/group_message_model.dart';
@@ -77,12 +78,20 @@ class MessageRowWidget extends StatelessWidget {
                                 height: 5,
                               ),
                               Text(
-                               message.time == null ? "": DateFormat()
-                                    .add_yMEd()
-                                    .format(message.time!.toDate()),
+                                message.time == null
+                                    ? ""
+                                    : DateFormat()
+                                        .add_yMEd()
+                                        .format(message.time!.toDate()),
                                 style: const TextStyle(
                                     color: Colors.white, fontSize: 11),
                               ),
+                              if (current)
+                                Icon(
+                                  CupertinoIcons.check_mark,
+                                  color: Colors.green,
+                                  size: 14,
+                                ),
                             ],
                           ),
                         )),

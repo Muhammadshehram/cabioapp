@@ -32,12 +32,25 @@ class _ChatViewState extends State<ChatView> {
             Navigator.pop(context);
           },
         ),
-        title: Text(
-       widget.isRider?widget.model.userName.toString():   widget.model.riderName.toString(),
-          style: TextStyle(
-              color: FrontendConfigs.kPrimaryColor,
-              fontSize: 16,
-              fontWeight: FontWeight.w400),
+        title: Column(
+          children: [
+            Text(
+              widget.isRider
+                  ? widget.model.userName.toString()
+                  : widget.model.riderName.toString(),
+              style: TextStyle(
+                  color: FrontendConfigs.kPrimaryColor,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400),
+            ),
+            Text(
+              "Online",
+              style: TextStyle(
+                  color: FrontendConfigs.kPrimaryColor,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w400),
+            )
+          ],
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
