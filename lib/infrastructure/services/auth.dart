@@ -65,6 +65,7 @@ class AuthServices with ChangeNotifier {
     try {
       UserCredential user = await _auth.createUserWithEmailAndPassword(
           email: email, password: password);
+      user.user!.sendEmailVerification();
       return user.user;
     } on FirebaseAuthException catch (e) {
       Provider.of<ErrorString>(context, listen: false)

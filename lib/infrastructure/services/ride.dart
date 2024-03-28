@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:riding_app/application/notification_handler.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
 import 'package:riding_app/infrastructure/models/rider.dart';
 import 'package:http/http.dart' as http;
@@ -161,23 +162,31 @@ class RideServices {
 
   ///Finish Ride
   Future finishRide({required String rideID, required RideModel model}) async {
-    return await FirebaseFirestore.instance
+    await FirebaseFirestore.instance
         .collection('rideCollection')
         .doc(rideID)
         .update({
       'isCompleted': true,
       'isActive': false,
     });
+    NotificationHandler().oneToOneNotificationHelper(
+        docID: model.userId.toString(),
+        body: 'Your ride has been completed.',
+        title: "Ride Update!");
   }
 
   ///Start Ride
   Future startRide({required String rideID, required RideModel model}) async {
-    return await FirebaseFirestore.instance
+    await FirebaseFirestore.instance
         .collection('rideCollection')
         .doc(rideID)
         .update({
       'isArrived': true,
     });
+    NotificationHandler().oneToOneNotificationHelper(
+        docID: model.userId.toString(),
+        body: 'Your ride has been started.',
+        title: "Ride Update!");
   }
 
   Future<String> calculateTime(

@@ -36,12 +36,12 @@ class SettingWidget extends StatelessWidget {
                   icon,
                   height: height,
                   width: weight,
-                  color:FrontendConfigs.kPrimaryColor,
+                  color:FrontendConfigs.kIconColor,
                 ),
                 const SizedBox(width:18,),
                 Text(name,
                     style: TextStyle(
-                        color:FrontendConfigs.kPrimaryColor,
+                        color:FrontendConfigs.kIconColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w400))
               ],
@@ -50,7 +50,7 @@ class SettingWidget extends StatelessWidget {
                 ? Text(
                     title,
                     style: TextStyle(
-                        color: FrontendConfigs.kAuthColor,
+                        color: FrontendConfigs.kIconColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w400),
                   )

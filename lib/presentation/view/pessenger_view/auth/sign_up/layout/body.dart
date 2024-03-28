@@ -242,7 +242,8 @@ class _SignUpBodyState extends State<SignUpBody> {
           .stateStatus(StateStatus.IsFree);
       if (signUp.status == SignUpStatus.Registered) {
         showNavigationDialog(context,
-            message: "Thanks for registration on our system.",
+            message:
+                "Thanks for registration on our system. You will receive a link in your email inbox. Kindly activate your email first in order to continue.",
             buttonText: "Go to Login", navigation: () {
           Navigator.push(
               context,

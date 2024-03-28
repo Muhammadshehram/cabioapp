@@ -15,6 +15,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../configuration/frontend_configs.dart';
 import '../../../../elements/custom_text.dart';
+import '../../../delete_account_details.dart';
 import 'row_widget.dart';
 
 class ProfileBody extends StatefulWidget {
@@ -176,7 +177,7 @@ class _ProfileBodyState extends State<ProfileBody> {
             name: 'Delete Account',
             onTap: () {
               Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => DeleteAccountView()));
+                  MaterialPageRoute(builder: (context) => DeleteAccountViewDetails()));
             },
           ),
           InkWell(
@@ -185,7 +186,6 @@ class _ProfileBodyState extends State<ProfileBody> {
                   message: "Do you really want to logout from app?",
                   buttonText: "Yes", navigation: () {
                 SharedPreferences.getInstance().then((value) {
-                  value.clear();
                   Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(

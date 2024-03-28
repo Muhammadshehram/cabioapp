@@ -31,24 +31,32 @@ class LoginBusinessLogic {
         .signIn(context, email: email, password: password)
         .then((User? user) async {
       if (user != null) {
-        return await _userServices
-            .fetchUpdatedData(user.uid)
-            .then((event) async {
-              if(event.docId != null){
-                userProvider.saveUserDetails(event);
+        if (user.emailVerified == true) {
+          return await _userServices
+              .fetchUpdatedData(user.uid)
+              .then((event) async {
+            if (event.docId != null) {
+              userProvider.saveUserDetails(event);
 
-                prefs.setString("USER_DATA", userModelToJson(event));
-                prefs.setString("TYPE", "USER");
-                auth.setState(Status.Authenticated);
-                return event;
-              }else{
-                auth.setState(Status.Unauthenticated);
-                error.saveErrorString(
-                    'It seems provided email or password is invalid.');
-                return event;
-              }
-
-        });
+              prefs.setString("USER_DATA", userModelToJson(event));
+              prefs.setString("TYPE", "USER");
+              prefs.setBool("SHOW_USER_BIOMETRIC", true);
+              auth.setState(Status.Authenticated);
+              return event;
+            } else {
+              auth.setState(Status.Unauthenticated);
+              error.saveErrorString(
+                  'It seems provided email or password is invalid.');
+              return event;
+            }
+          });
+        } else {
+          AuthServices.instance().signOut();
+          Provider.of<ErrorString>(context, listen: false).saveErrorString(
+              'Kindly activate your email address to proceed login.');
+          auth.setState(Status.Unauthenticated);
+          return UserModel();
+        }
       } else {
         return UserModel();
       }
@@ -67,44 +75,49 @@ class LoginBusinessLogic {
         .signIn(context, email: email, password: password)
         .then((User? user) async {
       if (user != null) {
-        return await RiderServices()
-            .fetchUpdateRiderData(user.uid)
-            .then((event) async {
-              if(event.docId != null){
-                if(event.vehicleTypeID != null){
-                  if (event.isApproved != true) {
-                    auth.setState(Status.Unauthenticated);
-                    error.saveErrorString(
-                        'Sorry! Your account is still under approval.');
-                  } else if (event.isBlocked != false) {
-                    auth.setState(Status.Unauthenticated);
-                    error.saveErrorString(
-                        'Sorry! Your account has been blocked by admin.');
-                  } else {
-                    userProvider.saveRiderData(event);
-
-                    prefs.setString("USER_DATA", riderModelToJson(event));
-                    prefs.setString("TYPE", "RIDER");
-                    auth.setState(Status.Authenticated);
-                  }
-                }else{
+        if (user.emailVerified == true) {
+          return await RiderServices()
+              .fetchUpdateRiderData(user.uid)
+              .then((event) async {
+            if (event.docId != null) {
+              if (event.vehicleTypeID != null) {
+                if (event.isApproved != true) {
+                  auth.setState(Status.Unauthenticated);
+                  error.saveErrorString(
+                      'Sorry! Your account is still under approval.');
+                } else if (event.isBlocked != false) {
+                  auth.setState(Status.Unauthenticated);
+                  error.saveErrorString(
+                      'Sorry! Your account has been blocked by admin.');
+                } else {
                   userProvider.saveRiderData(event);
 
                   prefs.setString("USER_DATA", riderModelToJson(event));
                   prefs.setString("TYPE", "RIDER");
                   auth.setState(Status.Authenticated);
                 }
-                return event;
-              }else{
-                auth.setState(Status.Unauthenticated);
-                error.saveErrorString(
-                    'It seems provided email or password is invalid.');
-                return event;
+              } else {
+                userProvider.saveRiderData(event);
+
+                prefs.setString("USER_DATA", riderModelToJson(event));
+                prefs.setString("TYPE", "RIDER");
+                auth.setState(Status.Authenticated);
               }
-
-
-
-        });
+              return event;
+            } else {
+              auth.setState(Status.Unauthenticated);
+              error.saveErrorString(
+                  'It seems provided email or password is invalid.');
+              return event;
+            }
+          });
+        } else {
+          AuthServices.instance().signOut();
+          Provider.of<ErrorString>(context, listen: false).saveErrorString(
+              'Kindly activate your email address to proceed login.');
+          auth.setState(Status.Unauthenticated);
+          return RiderModel();
+        }
       } else {
         return RiderModel();
       }

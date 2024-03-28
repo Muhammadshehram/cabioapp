@@ -5,6 +5,7 @@ import 'package:launch_review/launch_review.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
 import 'package:riding_app/presentation/view/delete_account.dart';
+import 'package:riding_app/presentation/view/delete_account_details.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/log_in/log_in_view.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/update_profile/update_profile.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/vehicle_details/layout/body.dart';
@@ -304,7 +305,7 @@ class DrawerView extends StatelessWidget {
                   Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => DeleteAccountView()));
+                          builder: (context) => DeleteAccountViewDetails()));
                 },
               ),
             ),

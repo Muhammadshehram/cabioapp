@@ -204,7 +204,7 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
                           }).then((value) {
                             showNavigationDialog(context,
                                 message:
-                                    "Thanks for providing your details. It might take 24 hours to verify your details.",
+                                    "Thanks for providing your details. It might take 24 hours to verify your details. You will receive a link in your email inbox. Kindly activate your email first in order to continue.",
                                 buttonText: "Okay", navigation: () {
                               Navigator.push(
                                   context,

@@ -1,29 +1,85 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:loading_overlay/loading_overlay.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/forgot_password/forgot_password_view.dart';
 import 'package:riding_app/presentation/view/pessenger_view/auth/forgot_password/layout/body.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../../../application/error_string.dart';
 import '../../../../../../application/login_business_logic.dart';
+import '../../../../../../application/user_provider.dart';
 import '../../../../../../configuration/enums.dart';
 import '../../../../../../configuration/frontend_configs.dart';
+import '../../../../../../infrastructure/models/ride.dart';
+import '../../../../../../infrastructure/models/user.dart';
 import '../../../../../../infrastructure/services/auth.dart';
+import '../../../../../../infrastructure/services/ride.dart';
+import '../../../../../../infrastructure/services/user.dart';
 import '../../../../../elements/app_button.dart';
 import '../../../../../elements/auth_field.dart';
 import '../../../../../elements/custom_text.dart';
 import '../../../../../elements/error_dialog.dart';
 import '../../../../../elements/flush_bar.dart';
 import '../../../../../elements/processing_widget.dart';
+import '../../../../onboarding/onboarding_view.dart';
 import '../../../bottom_nav_bar/bottom_nav_bar_view.dart';
 import '../../forgot_password/forgot_password_view.dart';
 import 'log_in_widget.dart';
 
-class LogInBody extends StatelessWidget {
+class LogInBody extends StatefulWidget {
   LogInBody({Key? key}) : super(key: key);
+
+  @override
+  State<LogInBody> createState() => _LogInBodyState();
+}
+
+class _LogInBodyState extends State<LogInBody> {
   final TextEditingController _emailController = TextEditingController();
+
   final TextEditingController _passwordController = TextEditingController();
 
   LoginBusinessLogic data = LoginBusinessLogic();
+  String status = "";
+  bool isBiometricsAvailable = false;
+  bool showBiometricButton = false;
+
+  LocalAuthentication auth = LocalAuthentication();
+
+  Future authenticate() async {
+    try {
+      return await auth.authenticate(
+        localizedReason: 'Verify your identity.',
+        options: const AuthenticationOptions(
+          useErrorDialogs: true,
+          stickyAuth: true,
+        ),
+      );
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  checkBioMetric() async {
+    isBiometricsAvailable = await auth.canCheckBiometrics;
+    setState(() {});
+  }
+
+  @override
+  void initState() {
+    checkBioMetric();
+    SharedPreferences.getInstance().then((value) {
+      if (value.getBool('SHOW_USER_BIOMETRIC') == true) {
+        showBiometricButton = true;
+        setState(() {});
+      }
+    });
+    // TODO: implement initState
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,8 +127,12 @@ class LogInBody extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     InkWell(
-                      onTap: (){
-                        Navigator.push(context, MaterialPageRoute(builder: (context)=>PassengerForgotPasswordView()));
+                      onTap: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    PassengerForgotPasswordView()));
                       },
                       child: CustomText(
                         text: 'Forgot Password?',
@@ -108,8 +168,114 @@ class LogInBody extends StatelessWidget {
                 const SizedBox(
                   height: 30,
                 ),
-
-
+                if (isBiometricsAvailable && showBiometricButton)
+                  SizedBox(
+                    height: 10,
+                  ),
+                if (isBiometricsAvailable && showBiometricButton)
+                  InkWell(
+                      onTap: () async {
+                        try {
+                          bool isAuthenticated = await authenticate();
+                          if (isAuthenticated) {
+                            await SharedPreferences.getInstance()
+                                .then((prefs) async {
+                              if (prefs.getString('TYPE') != null) {
+                                if (prefs.getString('TYPE') == "USER") {
+                                  var userProvider = Provider.of<UserProvider>(
+                                      context,
+                                      listen: false);
+                                  UserModel model = userModelFromJson(
+                                      prefs.getString('USER_DATA')!);
+                                  await UserServices()
+                                      .fetchUpdatedData(model.docId.toString())
+                                      .then((value) {
+                                    userProvider.saveUserDetails(model);
+                                    prefs.setString(
+                                        "USER_DATA", userModelToJson(value));
+                                    RideServices()
+                                        .getMyRides(userProvider
+                                            .getUserDetails()!
+                                            .docId
+                                            .toString())
+                                        .then((value) {
+                                      log(value.length.toString());
+                                      if (value.isNotEmpty) {
+                                        if (value[0].isPending == true) {
+                                          status = "SEARCHING";
+                                        } else if (value[0].isPending ==
+                                                false &&
+                                            value[0].isProcessed == true &&
+                                            value[0].isArrived == false &&
+                                            value[0].isCompleted == false &&
+                                            value[0].isCancelled == false) {
+                                          status = "ARRIVING";
+                                        } else if (value[0].isPending ==
+                                                false &&
+                                            value[0].isProcessed == true &&
+                                            value[0].isArrived == true &&
+                                            value[0].isCompleted == false &&
+                                            value[0].isCancelled == false) {
+                                          status = "START";
+                                        }
+                                        setState(() {});
+                                        Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    BottomNavBarView(
+                                                      status: status,
+                                                      model: value[0],
+                                                    )));
+                                      } else {
+                                        Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    BottomNavBarView(
+                                                      status: "EMPTY",
+                                                      model: RideModel(),
+                                                    )));
+                                      }
+                                    });
+                                  });
+                                } else if (prefs.getString('TYPE') == "RIDER") {
+                                  getFlushBar(context,
+                                      title:
+                                          "Sorry! You cannot login as a user with driver account.");
+                                }
+                              } else {
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            const OnBoardingView()));
+                              }
+                            });
+                          }
+                        } catch (e) {
+                          getFlushBar(context, title: e.toString());
+                        }
+                      },
+                      child: Container(
+                          height: 44,
+                          width: MediaQuery.of(context).size.width * 0.7,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(6),
+                              color: Color(0xff1C1C1C)),
+                          child: Platform.isAndroid
+                              ? Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 3.0),
+                                  child: Image.asset(
+                                    'assets/images/fingerprint.png',
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : Image.asset(
+                                  'assets/images/face-id.png',
+                                  color: Colors.white,
+                                ))),
               ],
             ),
           ),
@@ -129,9 +295,64 @@ class LogInBody extends StatelessWidget {
         .loginUserLogic(context, email: email, password: password)
         .then((val) async {
       if (auth.status == Status.Authenticated) {
-
-        Navigator.push(context,
-            MaterialPageRoute(builder: (context) => const BottomNavBarView()));
+        await SharedPreferences.getInstance().then((prefs) async {
+          if (prefs.getString('TYPE') != null) {
+            if (prefs.getString('TYPE') == "USER") {
+              var userProvider =
+                  Provider.of<UserProvider>(context, listen: false);
+              UserModel model =
+                  userModelFromJson(prefs.getString('USER_DATA')!);
+              await UserServices()
+                  .fetchUpdatedData(model.docId.toString())
+                  .then((value) {
+                userProvider.saveUserDetails(model);
+                prefs.setString("USER_DATA", userModelToJson(value));
+                RideServices()
+                    .getMyRides(userProvider.getUserDetails()!.docId.toString())
+                    .then((value) {
+                  log(value.length.toString());
+                  if (value.isNotEmpty) {
+                    if (value[0].isPending == true) {
+                      status = "SEARCHING";
+                    } else if (value[0].isPending == false &&
+                        value[0].isProcessed == true &&
+                        value[0].isArrived == false &&
+                        value[0].isCompleted == false &&
+                        value[0].isCancelled == false) {
+                      status = "ARRIVING";
+                    } else if (value[0].isPending == false &&
+                        value[0].isProcessed == true &&
+                        value[0].isArrived == true &&
+                        value[0].isCompleted == false &&
+                        value[0].isCancelled == false) {
+                      status = "START";
+                    }
+                    setState(() {});
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => BottomNavBarView(
+                                  status: status,
+                                  model: value[0],
+                                )));
+                  } else {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => BottomNavBarView(
+                                  status: "EMPTY",
+                                  model: RideModel(),
+                                )));
+                  }
+                });
+              });
+            } else if (prefs.getString('TYPE') == "RIDER") {
+              getFlushBar(context,
+                  title:
+                      "Sorry! You cannot login as a user with driver account.");
+            }
+          }
+        });
       } else {
         showErrorDialog(context,
             message: Provider.of<ErrorString>(context, listen: false)
