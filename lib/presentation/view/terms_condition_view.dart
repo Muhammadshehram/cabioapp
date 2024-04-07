@@ -20,7 +20,7 @@ class TermsAndConditionState extends State<TermsAndCondition> {
     return Scaffold(
       body: Column(
         children: [
-          customAppBar(context),
+          customAppBar(context,text: "Terms & Conditions",showText: true),
           const SizedBox(
             height: 10,
           ),

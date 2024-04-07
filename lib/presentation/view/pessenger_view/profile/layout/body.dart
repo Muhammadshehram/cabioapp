@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
 import 'package:riding_app/presentation/elements/navigation_dialog.dart';
 import 'package:riding_app/presentation/view/delete_account.dart';
+import 'package:riding_app/presentation/view/help_desk_view.dart';
 import 'package:riding_app/presentation/view/pessenger_view/auth/log_in/log_in_view.dart';
 import 'package:riding_app/presentation/view/pessenger_view/auth/update_profile/update_profile.dart';
 import 'package:riding_app/presentation/view/privacy_policy_screen.dart';
@@ -149,6 +150,15 @@ class _ProfileBodyState extends State<ProfileBody> {
           SettingWidget(
             icon: "assets/svg/privacy.svg",
             title: "John_wick",
+            name: 'Help Desk',
+            onTap: () {
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => ContactUsView()));
+            },
+          ),
+          SettingWidget(
+            icon: "assets/svg/privacy.svg",
+            title: "John_wick",
             name: 'Terms & Conditions',
             onTap: () {
               Navigator.push(context,
@@ -176,8 +186,10 @@ class _ProfileBodyState extends State<ProfileBody> {
             title: "",
             name: 'Delete Account',
             onTap: () {
-              Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => DeleteAccountViewDetails()));
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => DeleteAccountViewDetails()));
             },
           ),
           InkWell(

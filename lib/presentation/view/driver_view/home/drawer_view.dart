@@ -17,6 +17,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../configuration/frontend_configs.dart';
 import '../../../elements/custom_text.dart';
+import '../../help_desk_view.dart';
 import '../history/history_view.dart';
 
 class DrawerView extends StatelessWidget {
@@ -202,6 +203,26 @@ class DrawerView extends StatelessWidget {
                 ),
                 onTap: () {
                   Navigator.pop(context);
+                },
+              ),
+            ),
+            SizedBox(
+              height: 40,
+              child: ListTile(
+                minLeadingWidth: 2,
+                leading: SvgPicture.asset(
+                  "assets/svg/privacy.svg",
+                  color: FrontendConfigs.kIconColor,
+                  height: 20,
+                  width: 20,
+                ),
+                title: CustomText(
+                  text: 'Help Desk',
+                  color: FrontendConfigs.kIconColor,
+                ),
+                onTap: () {
+                  Navigator.push(context,
+                      MaterialPageRoute(builder: (context) => ContactUsView()));
                 },
               ),
             ),

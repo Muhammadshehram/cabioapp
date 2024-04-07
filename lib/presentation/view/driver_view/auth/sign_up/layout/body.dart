@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loading_overlay/loading_overlay.dart';
@@ -19,6 +20,7 @@ import '../../../../../elements/error_dialog.dart';
 import '../../../../../elements/flush_bar.dart';
 import '../../../../../elements/navigation_dialog.dart';
 import '../../../../../elements/processing_widget.dart';
+import '../../../../privacy_policy_screen.dart';
 import '../../../../terms_condition_view.dart';
 import '../../car_registration/car_registration_view.dart';
 import '../../car_registration/layout/widgets/upload_file_widget.dart';
@@ -202,17 +204,40 @@ class _SignUpBodyState extends State<SignUpBody> {
                             ? Icons.check_box
                             : Icons.check_box_outline_blank)),
                     Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => TermsAndCondition()));
-                        },
-                        child: Text(
-                            "By creating account you need to accept or terms and conditions."),
+                      child: new RichText(
+                        text: new TextSpan(
+                          text: 'By creating account you need to accept our ',
+                          style: DefaultTextStyle.of(context).style,
+                          children: <TextSpan>[
+                            new TextSpan(
+                                text: 'Terms & Conditions',
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                TermsAndCondition()));
+                                  },
+                                style:
+                                new TextStyle(fontWeight: FontWeight.bold)),
+                            new TextSpan(text: ' & '),
+                            new TextSpan(
+                                text: 'Privacy Policy.',
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                PrivacyPolicyView()));
+                                  },
+                                style:
+                                new TextStyle(fontWeight: FontWeight.bold)),
+                          ],
+                        ),
                       ),
-                    )
+                    ),
                   ],
                 ),
                 const SizedBox(

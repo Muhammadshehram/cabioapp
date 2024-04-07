@@ -194,197 +194,200 @@ class HomeViewState extends State<HomeView> {
                   ],
                 ),
               )
-            : Scaffold(
-                body: Stack(children: [
-                  GoogleMap(
-                    zoomControlsEnabled: false,
-                    mapType: MapType.normal,
-                    mapToolbarEnabled: false,
-                    myLocationEnabled: true,
-                    markers: markers,
-                    polylines: _polylines,
-                    initialCameraPosition: CameraPosition(
-                      target: LatLng(lat, lng),
-                      tilt: 30.440717697143555,
-                      zoom: 16.4746,
+
+            : SafeArea(
+              child: Scaffold(
+                  body: Stack(children: [
+                    GoogleMap(
+                      zoomControlsEnabled: false,
+                      mapType: MapType.normal,
+                      mapToolbarEnabled: false,
+                      myLocationEnabled: true,
+                      markers: markers,
+                      polylines: _polylines,
+                      initialCameraPosition: CameraPosition(
+                        target: LatLng(lat, lng),
+                        tilt: 30.440717697143555,
+                        zoom: 16.4746,
+                      ),
+                      onMapCreated: (GoogleMapController controller) {
+                        _controller.complete(controller);
+                      },
                     ),
-                    onMapCreated: (GoogleMapController controller) {
-                      _controller.complete(controller);
-                    },
-                  ),
-                  SlidingUpPanel(
-                    minHeight: 250,
-                    maxHeight: 250,
-                    borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(12),
-                        topRight: Radius.circular(12)),
-                    panel: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 18),
-                      child: Column(
-                        children: [
-                          const SizedBox(
-                            height: 12,
-                          ),
-                          Container(
-                            alignment: Alignment.center,
-                            height: 3,
-                            width: 36,
-                            decoration: BoxDecoration(
-                              color: const Color(0xffE0E0E0),
-                              borderRadius: BorderRadius.circular(12),
+                    SlidingUpPanel(
+                      minHeight: 250,
+                      maxHeight: 250,
+                      borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(12),
+                          topRight: Radius.circular(12)),
+                      panel: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 18),
+                        child: Column(
+                          children: [
+                            const SizedBox(
+                              height: 12,
                             ),
-                          ),
-                          const SizedBox(
-                            height: 18,
-                          ),
-                          HomeField(
-                              svg: 'assets/svg/pickup_icon.svg',
-                              hint: 'Enter your pickup location',
-                              controller: _pickUpController,
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => PlacePicker(
-                                      apiKey: Platform.isAndroid
-                                          ? "AIzaSyAuJYLmzmglhCpBYTn0BjbJhjWYg0fPEEA"
-                                          : "YOUR IOS API KEY",
-                                      onPlacePicked: (result) {
-                                        _pickUpController =
-                                            TextEditingController(
-                                                text: result.formattedAddress
-                                                    .toString());
-                                        fromResult = result;
-                                        setState(() {});
-
-                                        Navigator.of(context).pop();
-                                      },
-                                      initialPosition: LatLng(lat, lng),
-                                      useCurrentLocation: true,
-                                      resizeToAvoidBottomInset:
-                                          false, // only works in page mode, less flickery, remove if wrong offsets
-                                    ),
-                                  ),
-                                );
-                              },
-                              inputType: TextInputType.text),
-                          const SizedBox(
-                            height: 18,
-                          ),
-                          HomeField(
-                              svg: 'assets/svg/location_icon.svg',
-                              hint: 'Where you want to go?',
-                              controller: _dropLocationController,
-                              onTap: () {
-                                if (fromResult == null) {
-                                  getFlushBar(context,
-                                      title:
-                                          "Kindly select your pickup location first.");
-                                  return;
-                                }
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => PlacePicker(
-                                      apiKey: Platform.isAndroid
-                                          ? "AIzaSyAuJYLmzmglhCpBYTn0BjbJhjWYg0fPEEA"
-                                          : "YOUR IOS API KEY",
-                                      onPlacePicked: (result) {
-                                        _dropLocationController =
-                                            TextEditingController(
-                                                text: result.formattedAddress
-                                                    .toString());
-                                        toResult = result;
-                                        setState(() {});
-                                        setPolylines(
-                                          sourceLat: fromResult!
-                                              .geometry!.location.lat
-                                              .toDouble(),
-                                          sourceLng: fromResult!
-                                              .geometry!.location.lng
-                                              .toDouble(),
-                                          destLat: result.geometry!.location.lat
-                                              .toDouble(),
-                                          destLng: result.geometry!.location.lng
-                                              .toDouble(),
-                                        );
-                                        setSourceAndDestinationIcons()
-                                            .then((value) {
-                                          markers.addAll([
-                                            Marker(
-                                                markerId: const MarkerId('1'),
-                                                position: LatLng(
-                                                  fromResult!
-                                                      .geometry!.location.lat
-                                                      .toDouble(),
-                                                  fromResult!
-                                                      .geometry!.location.lng
-                                                      .toDouble(),
-                                                ),
-                                                icon: sourceIcon!),
-                                            Marker(
-                                                markerId: const MarkerId('2'),
-                                                position: LatLng(
-                                                  result.geometry!.location.lat
-                                                      .toDouble(),
-                                                  result.geometry!.location.lng
-                                                      .toDouble(),
-                                                ),
-                                                icon: destinationIcon!),
-                                          ]);
-                                        });
-
-                                        Navigator.of(context).pop();
-                                      },
-                                      initialPosition: LatLng(lat, lng),
-                                      useCurrentLocation: true,
-                                      resizeToAvoidBottomInset:
-                                          false, // only works in page mode, less flickery, remove if wrong offsets
-                                    ),
-                                  ),
-                                );
-                              },
-                              inputType: TextInputType.text),
-                          const SizedBox(
-                            height: 18,
-                          ),
-                          AppButton(
-                              onPressed: () {
-                                if (_pickUpController.text.isEmpty) {
-                                  getFlushBar(context,
-                                      title:
-                                          "Kindly select your pickup location.");
-                                  return;
-                                }
-                                if (_dropLocationController.text.isEmpty) {
-                                  getFlushBar(context,
-                                      title:
-                                          "Kindly select your drop off location.");
-                                  return;
-                                }
-                                Navigator.push(
+                            Container(
+                              alignment: Alignment.center,
+                              height: 3,
+                              width: 36,
+                              decoration: BoxDecoration(
+                                color: const Color(0xffE0E0E0),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 18,
+                            ),
+                            HomeField(
+                                svg: 'assets/svg/pickup_icon.svg',
+                                hint: 'Enter your pickup location',
+                                controller: _pickUpController,
+                                onTap: () {
+                                  Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                        builder: (context) => SelectCarView(
-                                              from: _pickUpController.text,
-                                              to: _dropLocationController.text,
-                                              fromLat: fromResult!
-                                                  .geometry!.location.lat,
-                                              fromLng: fromResult!
-                                                  .geometry!.location.lng,
-                                              toLat: toResult!
-                                                  .geometry!.location.lat,
-                                              toLng: toResult!
-                                                  .geometry!.location.lng,
-                                            )));
-                              },
-                              btnLabel: "Select Vehicle")
-                        ],
+                                      builder: (context) => PlacePicker(
+                                        apiKey: Platform.isAndroid
+                                            ? "AIzaSyAuJYLmzmglhCpBYTn0BjbJhjWYg0fPEEA"
+                                            : "YOUR IOS API KEY",
+                                        onPlacePicked: (result) {
+                                          _pickUpController =
+                                              TextEditingController(
+                                                  text: result.formattedAddress
+                                                      .toString());
+                                          fromResult = result;
+                                          setState(() {});
+
+                                          Navigator.of(context).pop();
+                                        },
+                                        initialPosition: LatLng(lat, lng),
+                                        useCurrentLocation: true,
+                                        resizeToAvoidBottomInset:
+                                            false, // only works in page mode, less flickery, remove if wrong offsets
+                                      ),
+                                    ),
+                                  );
+                                },
+                                inputType: TextInputType.text),
+                            const SizedBox(
+                              height: 18,
+                            ),
+                            HomeField(
+                                svg: 'assets/svg/location_icon.svg',
+                                hint: 'Where you want to go?',
+                                controller: _dropLocationController,
+                                onTap: () {
+                                  if (fromResult == null) {
+                                    getFlushBar(context,
+                                        title:
+                                            "Kindly select your pickup location first.");
+                                    return;
+                                  }
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => PlacePicker(
+                                        apiKey: Platform.isAndroid
+                                            ? "AIzaSyAuJYLmzmglhCpBYTn0BjbJhjWYg0fPEEA"
+                                            : "YOUR IOS API KEY",
+                                        onPlacePicked: (result) {
+                                          _dropLocationController =
+                                              TextEditingController(
+                                                  text: result.formattedAddress
+                                                      .toString());
+                                          toResult = result;
+                                          setState(() {});
+                                          setPolylines(
+                                            sourceLat: fromResult!
+                                                .geometry!.location.lat
+                                                .toDouble(),
+                                            sourceLng: fromResult!
+                                                .geometry!.location.lng
+                                                .toDouble(),
+                                            destLat: result.geometry!.location.lat
+                                                .toDouble(),
+                                            destLng: result.geometry!.location.lng
+                                                .toDouble(),
+                                          );
+                                          setSourceAndDestinationIcons()
+                                              .then((value) {
+                                            markers.addAll([
+                                              Marker(
+                                                  markerId: const MarkerId('1'),
+                                                  position: LatLng(
+                                                    fromResult!
+                                                        .geometry!.location.lat
+                                                        .toDouble(),
+                                                    fromResult!
+                                                        .geometry!.location.lng
+                                                        .toDouble(),
+                                                  ),
+                                                  icon: sourceIcon!),
+                                              Marker(
+                                                  markerId: const MarkerId('2'),
+                                                  position: LatLng(
+                                                    result.geometry!.location.lat
+                                                        .toDouble(),
+                                                    result.geometry!.location.lng
+                                                        .toDouble(),
+                                                  ),
+                                                  icon: destinationIcon!),
+                                            ]);
+                                          });
+
+                                          Navigator.of(context).pop();
+                                        },
+                                        initialPosition: LatLng(lat, lng),
+                                        useCurrentLocation: true,
+                                        resizeToAvoidBottomInset:
+                                            false, // only works in page mode, less flickery, remove if wrong offsets
+                                      ),
+                                    ),
+                                  );
+                                },
+                                inputType: TextInputType.text),
+                            const SizedBox(
+                              height: 18,
+                            ),
+                            AppButton(
+                                onPressed: () {
+                                  if (_pickUpController.text.isEmpty) {
+                                    getFlushBar(context,
+                                        title:
+                                            "Kindly select your pickup location.");
+                                    return;
+                                  }
+                                  if (_dropLocationController.text.isEmpty) {
+                                    getFlushBar(context,
+                                        title:
+                                            "Kindly select your drop off location.");
+                                    return;
+                                  }
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => SelectCarView(
+                                                from: _pickUpController.text,
+                                                to: _dropLocationController.text,
+                                                fromLat: fromResult!
+                                                    .geometry!.location.lat,
+                                                fromLng: fromResult!
+                                                    .geometry!.location.lng,
+                                                toLat: toResult!
+                                                    .geometry!.location.lat,
+                                                toLng: toResult!
+                                                    .geometry!.location.lng,
+                                              )));
+                                },
+                                btnLabel: "Select Vehicle")
+                          ],
+                        ),
                       ),
-                    ),
-                  )
-                ]),
-              );
+                    )
+                  ]),
+                ),
+            );
   }
 
   setPolylines(

@@ -1,8 +1,10 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/infrastructure/services/city.dart';
 import 'package:riding_app/presentation/view/pessenger_view/auth/log_in/log_in_view.dart';
+import 'package:riding_app/presentation/view/privacy_policy_screen.dart';
 import 'package:riding_app/presentation/view/terms_condition_view.dart';
 import '../../../../../../application/app_state.dart';
 import '../../../../../../application/error_string.dart';
@@ -144,18 +146,55 @@ class _SignUpBodyState extends State<SignUpBody> {
                         icon: Icon(isChecked
                             ? Icons.check_box
                             : Icons.check_box_outline_blank)),
+
                     Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => TermsAndCondition()));
-                        },
-                        child: Text(
-                            "By creating account you need to accept or terms and conditions."),
+                      child: new RichText(
+                        text: new TextSpan(
+                          text: 'By creating account you need to accept our ',
+                          style: DefaultTextStyle.of(context).style,
+                          children: <TextSpan>[
+                            new TextSpan(
+                                text: 'Terms & Conditions',
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                TermsAndCondition()));
+                                  },
+                                style:
+                                    new TextStyle(fontWeight: FontWeight.bold)),
+                            new TextSpan(text: ' & '),
+                            new TextSpan(
+                                text: 'Privacy Policy.',
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                PrivacyPolicyView()));
+                                  },
+                                style:
+                                    new TextStyle(fontWeight: FontWeight.bold)),
+                          ],
+                        ),
                       ),
-                    )
+                    ),
+
+                    // Expanded(
+                    //   child: InkWell(
+                    //     onTap: () {
+                    //       Navigator.push(
+                    //           context,
+                    //           MaterialPageRoute(
+                    //               builder: (context) => TermsAndCondition()));
+                    //     },
+                    //     child: Text(
+                    //         "By creating account you need to accept or terms and conditions."),
+                    //   ),
+                    // )
                   ],
                 ),
                 const SizedBox(

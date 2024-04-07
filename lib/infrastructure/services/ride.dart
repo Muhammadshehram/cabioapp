@@ -2,9 +2,11 @@ import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:riding_app/application/notification_handler.dart';
+import 'package:riding_app/infrastructure/models/report.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
 import 'package:riding_app/infrastructure/models/rider.dart';
 import 'package:http/http.dart' as http;
+import 'package:riding_app/infrastructure/services/report.dart';
 
 import '../../configuration/backend_configs.dart';
 
@@ -118,11 +120,17 @@ class RideServices {
 
   ///Cancel Ride
   Future<void> cancelRide(
-      {required String userID, required String rideID}) async {
-    return await FirebaseFirestore.instance
+      {required String userID,
+      required String rideID,
+      required String reason,
+      required String riderID}) async {
+    await FirebaseFirestore.instance
         .collection('rideCollection')
         .doc(rideID)
         .update({"isCancelled": true, 'isPending': false, 'isActive': false});
+    await ReportServices().createReport(
+        model: ReportModel(
+            reason: reason, userId: userID, rideId: rideID, riderId: riderID));
   }
 
   ///Send Ride

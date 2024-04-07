@@ -148,7 +148,7 @@ class _UpdateProfileViewBodyState extends State<UpdateProfileViewBody> {
                 CustomTextField(
                     isSecure: false,
                     controller: _phoneNumberController,
-                    icon: "assets/svg/email_icon.svg",
+                    icon: "assets/svg/phone.svg",
                     text: 'Phone Number',
                     onTap: () {},
                     keyBoardType: TextInputType.number),

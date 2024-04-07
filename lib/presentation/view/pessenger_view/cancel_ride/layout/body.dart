@@ -156,6 +156,8 @@ class _CancelRideBodyState extends State<CancelRideBody> {
                     await RideServices()
                         .cancelRide(
                             rideID: widget.rideID.toString(),
+                            riderID: widget.riderID.toString(),
+                            reason: selectedReason,
                             userID: widget.isRider
                                 ? user.getRiderDetails()!.docId.toString()
                                 : user.getUserDetails()!.docId.toString())
