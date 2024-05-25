@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:riding_app/application/notification_handler.dart';
 import 'package:riding_app/application/user_provider.dart';
 import 'package:riding_app/infrastructure/models/group.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
@@ -152,6 +153,12 @@ class _ChatViewBodyState extends State<ChatViewBody> {
                             : user.getUserDetails()!.image.toString(),
                       ),
                       groupID: widget.model.docId.toString());
+                  await NotificationHandler().oneToOneNotificationHelper(
+                      docID: widget.isRider
+                          ? user.getRiderDetails()!.docId.toString()
+                          : user.getUserDetails()!.docId.toString(),
+                      body: "You have new message to see.",
+                      title: "Message Update!");
                   _controller.clear();
                 } catch (e) {
                   getFlushBar(context, title: e.toString());

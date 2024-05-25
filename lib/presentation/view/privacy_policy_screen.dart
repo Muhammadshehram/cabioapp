@@ -34,7 +34,7 @@ class PrivacyPolicyViewState extends State<PrivacyPolicyView> {
                         ? const Center(
                             child: ProcessingWidget(),
                           )
-                        : SfPdfViewer.network(model[0].file.toString())
+                        : SfPdfViewer.network(model[0].file.toString(),pageSpacing: 0,)
                     : const SizedBox(
                         child: Text("No Data"),
                       );

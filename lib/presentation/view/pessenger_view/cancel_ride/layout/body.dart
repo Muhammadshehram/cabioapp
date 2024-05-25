@@ -36,15 +36,27 @@ class _CancelRideBodyState extends State<CancelRideBody> {
   bool isLoading = false;
 
   List<String> reasons = [
-    "Misleading or Scam",
-    "Sexually Inappropriate",
-    "Offensive",
-    "Violence",
-    "Prohibited Content",
-    "Spam",
-    "False News",
-    "Political candidate or Issue",
-    "Other"
+    "Captain ia too far away",
+    "I don't need a ride anymore.",
+    "Captain asked me to cancel.",
+    "I found another ride.",
+    "Car wasn't suitable.",
+    "Captain had low rating.",
+    "I wasn't ready.",
+    "I booked by mistake",
+    "Captain not moving.",
+    "I want to change my booking details",
+    "I couldn't contact the captain.",
+    "Captain couldn't find my location.",
+    "Other",
+  ];
+  List<String> riderReasons = [
+    "Passenger is too far away.",
+    "Passenger is not responding.",
+    "Passenger asked me to cancel.",
+    "Passenger had low rating.",
+    "I wasn't ready.",
+    "Other",
   ];
 
   String selectedReason = "";
@@ -87,35 +99,66 @@ class _CancelRideBodyState extends State<CancelRideBody> {
             SizedBox(
               height: 10,
             ),
-            ...reasons
-                .map((e) => Column(
-                      children: [
-                        ListTile(
-                          selected: selectedReason == e,
-                          selectedTileColor:
-                              FrontendConfigs.kPrimaryColor.withOpacity(0.3),
-                          onTap: () {
-                            selectedReason = e;
-                            setState(() {});
-                          },
-                          trailing: const Icon(
-                            Icons.arrow_forward_ios,
-                            color: Colors.black,
-                            size: 15,
+            if (!widget.isRider)
+              ...reasons
+                  .map((e) => Column(
+                        children: [
+                          ListTile(
+                            selected: selectedReason == e,
+                            selectedTileColor:
+                                FrontendConfigs.kPrimaryColor.withOpacity(0.3),
+                            onTap: () {
+                              selectedReason = e;
+                              setState(() {});
+                            },
+                            trailing: const Icon(
+                              Icons.arrow_forward_ios,
+                              color: Colors.black,
+                              size: 15,
+                            ),
+                            title: Text(
+                              e.toString(),
+                              style: const TextStyle(
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w600),
+                            ),
                           ),
-                          title: Text(
-                            e.toString(),
-                            style: const TextStyle(
-                                color: Colors.black,
-                                fontWeight: FontWeight.w600),
+                          const Divider(
+                            height: 0,
+                          )
+                        ],
+                      ))
+                  .toList()
+            else
+              ...riderReasons
+                  .map((e) => Column(
+                        children: [
+                          ListTile(
+                            selected: selectedReason == e,
+                            selectedTileColor:
+                                FrontendConfigs.kPrimaryColor.withOpacity(0.3),
+                            onTap: () {
+                              selectedReason = e;
+                              setState(() {});
+                            },
+                            trailing: const Icon(
+                              Icons.arrow_forward_ios,
+                              color: Colors.black,
+                              size: 15,
+                            ),
+                            title: Text(
+                              e.toString(),
+                              style: const TextStyle(
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w600),
+                            ),
                           ),
-                        ),
-                        const Divider(
-                          height: 0,
-                        )
-                      ],
-                    ))
-                .toList(),
+                          const Divider(
+                            height: 0,
+                          )
+                        ],
+                      ))
+                  .toList(),
             SizedBox(
               height: 10,
             ),
