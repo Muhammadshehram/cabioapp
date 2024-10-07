@@ -45,6 +45,25 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:817643472922:android:065ae37303b2ecc36ee9a3",
+        "android_client_info": {
+          "package_name": "com.oqab.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVfbSHvpm8AhanYuVXpzX6GUDdA7Zppas"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:817643472922:android:d80a03e3d479f9cd6ee9a3",
         "android_client_info": {
           "package_name": "com.oqab.ridingApp"

@@ -198,6 +198,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                   message: "Do you really want to logout from app?",
                   buttonText: "Yes", navigation: () {
                 SharedPreferences.getInstance().then((value) {
+                  value.remove('TYPE');
                   Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(

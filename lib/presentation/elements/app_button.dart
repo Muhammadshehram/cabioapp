@@ -23,7 +23,7 @@ class AppButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-          primary: color,
+          backgroundColor: color,
           fixedSize: Size(width, height),
           shape: RoundedRectangleBorder(
 

@@ -24,7 +24,7 @@ class RoundButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-          primary: FrontendConfigs.kPrimaryColor,
+          backgroundColor: FrontendConfigs.kPrimaryColor,
           fixedSize: const Size(40, 62),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(100),

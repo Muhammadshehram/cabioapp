@@ -2,82 +2,83 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:riding_app/infrastructure/models/rider.dart';
 
 import '../models/user.dart';
 
 class UserServices {
   ///Create User
   Future<void> createUser(BuildContext context,
-      {required UserModel model, required String userID}) async {
+      {required RiderModel model, required String userID}) async {
     DocumentReference docRef =
-        FirebaseFirestore.instance.collection('userCollection').doc(userID);
+        FirebaseFirestore.instance.collection('riderCollection').doc(userID);
     await docRef.set(model.toJson(docRef.id));
   }
 
   ///Fetch User Data
-  Stream<UserModel> fetchUserData(String uid) {
+  Stream<RiderModel> fetchUserData(String uid) {
     return FirebaseFirestore.instance
-        .collection('userCollection')
+        .collection('riderCollection')
         .doc(uid)
         .snapshots()
-        .map((event) => UserModel.fromJson(event.data()!));
+        .map((event) => RiderModel.fromJson(event.data()!));
   }
 
   ///Fetch User Data
-  Future<UserModel> fetchUpdatedData(String uid) {
+  Future<RiderModel> fetchUpdatedData(String uid) {
     return FirebaseFirestore.instance
-        .collection('userCollection')
+        .collection('riderCollection')
         .doc(uid)
         .get()
         .then((event) => event.data() == null
-            ? UserModel()
-            : UserModel.fromJson(event.data()!));
+            ? RiderModel()
+            : RiderModel.fromJson(event.data()!));
   }
 
   ///Fetch User By ID
-  Future<List<UserModel>> fetchUserByID(String userID) {
+  Future<List<RiderModel>> fetchUserByID(String userID) {
     log(userID);
     return FirebaseFirestore.instance
-        .collection('userCollection')
+        .collection('riderCollection')
         .where("docID", isEqualTo: userID)
         .get()
         .then((event) =>
-            event.docs.map((e) => UserModel.fromJson(e.data())).toList());
+            event.docs.map((e) => RiderModel.fromJson(e.data())).toList());
   }
 
   ///Fetch All User
-  Stream<List<UserModel>> streamAlUsers() {
+  Stream<List<RiderModel>> streamAlUsers() {
     return FirebaseFirestore.instance
-        .collection('userCollection')
+        .collection('riderCollection')
         .snapshots()
         .map((event) =>
-            event.docs.map((e) => UserModel.fromJson(e.data())).toList());
+            event.docs.map((e) => RiderModel.fromJson(e.data())).toList());
   }
 
   ///Fetch Users
-  Stream<List<UserModel>> streamUsers(String userID) {
+  Stream<List<RiderModel>> streamUsers(String userID) {
     return FirebaseFirestore.instance
-        .collection('userCollection')
+        .collection('riderCollection')
         .where('docID', isNotEqualTo: userID)
         .snapshots()
         .map((event) =>
-            event.docs.map((e) => UserModel.fromJson(e.data())).toList());
+            event.docs.map((e) => RiderModel.fromJson(e.data())).toList());
   }
 
   ///Fetch Users
-  Stream<List<UserModel>> streamUsersForDeals(String dealID) {
+  Stream<List<RiderModel>> streamUsersForDeals(String dealID) {
     return FirebaseFirestore.instance
-        .collection('userCollection')
+        .collection('riderCollection')
         .where('dealIDs', arrayContains: dealID)
         .snapshots()
         .map((event) =>
-            event.docs.map((e) => UserModel.fromJson(e.data())).toList());
+            event.docs.map((e) => RiderModel.fromJson(e.data())).toList());
   }
 
   ///Update User Data
-  Future<void> updateUserData({required UserModel model}) async {
+  Future<void> updateUserData({required RiderModel model}) async {
     return await FirebaseFirestore.instance
-        .collection('userCollection')
+        .collection('riderCollection')
         .doc(model.docId.toString())
         .update({
       "name": model.name.toString(),
@@ -86,9 +87,9 @@ class UserServices {
     });
   }
   ///Update Location
-  Future updateLocation({required UserModel model}) async {
+  Future updateLocation({required RiderModel model}) async {
     return await FirebaseFirestore.instance
-        .collection('userCollection')
+        .collection('riderCollection')
         .doc(model.docId.toString())
         .update({
       "lat": model.lat,

@@ -92,7 +92,7 @@ class _HistoryCardState extends State<HistoryCard> {
                   height: 28,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                        primary:  widget.model.isCompleted == true? Color(0xFF2DBB54):Colors.red,
+                        backgroundColor:  widget.model.isCompleted == true? Color(0xFF2DBB54):Colors.red,
                         fixedSize: const Size(90, 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),

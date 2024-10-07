@@ -19,13 +19,13 @@ class LoginBusinessLogic {
   UserServices _userServices = UserServices();
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
-  Future<UserModel> loginUserLogic(BuildContext context,
+  Future<RiderModel> loginUserLogic(BuildContext context,
       {required String email, required String password}) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var login = Provider.of<AuthServices>(context, listen: false);
     var userProvider = Provider.of<UserProvider>(context, listen: false);
     var auth = Provider.of<AuthServices>(context, listen: false);
-    UserModel? model;
+    RiderModel? model;
     var error = Provider.of<ErrorString>(context, listen: false);
     return login
         .signIn(context, email: email, password: password)
@@ -38,7 +38,7 @@ class LoginBusinessLogic {
             if (event.docId != null) {
               userProvider.saveUserDetails(event);
 
-              prefs.setString("USER_DATA", userModelToJson(event));
+              prefs.setString("USER_DATA", riderModelToJson(event));
               prefs.setString("TYPE", "USER");
               prefs.setBool("SHOW_USER_BIOMETRIC", true);
               auth.setState(Status.Authenticated);
@@ -55,10 +55,10 @@ class LoginBusinessLogic {
           Provider.of<ErrorString>(context, listen: false).saveErrorString(
               'Kindly activate your email address to proceed login.');
           auth.setState(Status.Unauthenticated);
-          return UserModel();
+          return RiderModel();
         }
       } else {
-        return UserModel();
+        return RiderModel();
       }
     });
   }
@@ -70,7 +70,7 @@ class LoginBusinessLogic {
     var userProvider = Provider.of<UserProvider>(context, listen: false);
     var auth = Provider.of<AuthServices>(context, listen: false);
     var error = Provider.of<ErrorString>(context, listen: false);
-    UserModel? model;
+    RiderModel? model;
     return login
         .signIn(context, email: email, password: password)
         .then((User? user) async {

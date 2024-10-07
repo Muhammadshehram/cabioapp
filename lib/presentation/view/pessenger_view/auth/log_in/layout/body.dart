@@ -15,6 +15,7 @@ import '../../../../../../application/user_provider.dart';
 import '../../../../../../configuration/enums.dart';
 import '../../../../../../configuration/frontend_configs.dart';
 import '../../../../../../infrastructure/models/ride.dart';
+import '../../../../../../infrastructure/models/rider.dart';
 import '../../../../../../infrastructure/models/user.dart';
 import '../../../../../../infrastructure/services/auth.dart';
 import '../../../../../../infrastructure/services/ride.dart';
@@ -185,14 +186,14 @@ class _LogInBodyState extends State<LogInBody> {
                                   var userProvider = Provider.of<UserProvider>(
                                       context,
                                       listen: false);
-                                  UserModel model = userModelFromJson(
+                                  RiderModel model = riderModelFromJson(
                                       prefs.getString('USER_DATA')!);
                                   await UserServices()
                                       .fetchUpdatedData(model.docId.toString())
                                       .then((value) {
                                     userProvider.saveUserDetails(model);
                                     prefs.setString(
-                                        "USER_DATA", userModelToJson(value));
+                                        "USER_DATA", riderModelToJson(value));
                                     RideServices()
                                         .getMyRides(userProvider
                                             .getUserDetails()!
@@ -300,13 +301,13 @@ class _LogInBodyState extends State<LogInBody> {
             if (prefs.getString('TYPE') == "USER") {
               var userProvider =
                   Provider.of<UserProvider>(context, listen: false);
-              UserModel model =
-                  userModelFromJson(prefs.getString('USER_DATA')!);
+              RiderModel model =
+                  riderModelFromJson(prefs.getString('USER_DATA')!);
               await UserServices()
                   .fetchUpdatedData(model.docId.toString())
                   .then((value) {
                 userProvider.saveUserDetails(model);
-                prefs.setString("USER_DATA", userModelToJson(value));
+                prefs.setString("USER_DATA", riderModelToJson(value));
                 RideServices()
                     .getMyRides(userProvider.getUserDetails()!.docId.toString())
                     .then((value) {

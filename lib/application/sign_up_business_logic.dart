@@ -49,7 +49,7 @@ class SignUpBusinessLogic with ChangeNotifier {
   Future registerNewUser(
       {required String email,
       required String password,
-      required UserModel userModel,
+      required RiderModel userModel,
       required BuildContext context}) async {
     _status = SignUpStatus.Registering;
     notifyListeners();

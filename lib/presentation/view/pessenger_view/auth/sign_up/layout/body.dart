@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:riding_app/infrastructure/models/rider.dart';
 import 'package:riding_app/infrastructure/services/city.dart';
 import 'package:riding_app/presentation/view/pessenger_view/auth/log_in/log_in_view.dart';
 import 'package:riding_app/presentation/view/privacy_policy_screen.dart';
@@ -267,7 +268,7 @@ class _SignUpBodyState extends State<SignUpBody> {
         .registerNewUser(
       email: _emailController.text,
       password: _passwordController.text,
-      userModel: UserModel(
+      userModel: RiderModel(
           email: _emailController.text,
           name: _nameController.text,
           cityID: _selectedCity!.docId.toString(),

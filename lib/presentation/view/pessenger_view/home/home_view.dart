@@ -18,6 +18,7 @@ import 'package:riding_app/presentation/view/pessenger_view/select_car/select_ca
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import '../../../../application/location_helper.dart';
+import '../../../../infrastructure/models/rider.dart';
 import 'layout/bottom_sheets/pick_up_sheet.dart';
 import 'layout/widget/home_field.dart';
 
@@ -81,13 +82,13 @@ class HomeViewState extends State<HomeView> {
     UserServices()
         .fetchUpdatedData(user.getUserDetails()!.docId.toString())
         .then((value) {
-      if (location.getCurrentLocation() != null) {
+      if (location.getCurrentLocation() != null && value.lat != null) {
 
-        log((value.lat!.toStringAsFixed(2)).toString());
-        log((location.getCurrentLocation()!.latitude.toStringAsFixed(2))
-            .toString());
-        log((location.getCurrentLocation()!.longitude.toStringAsFixed(2))
-            .toString());
+        // log((value.lat!.toStringAsFixed(2)).toString());
+        // log((location.getCurrentLocation()!.latitude.toStringAsFixed(2))
+        //     .toString());
+        // log((location.getCurrentLocation()!.longitude.toStringAsFixed(2))
+        //     .toString());
         if (value.lat!.toStringAsFixed(2) ==
             location.getCurrentLocation()!.latitude.toStringAsFixed(2)) {
           lat = location.getCurrentLocation()!.latitude;
@@ -108,7 +109,7 @@ class HomeViewState extends State<HomeView> {
             location.saveCurrentLocation(value);
             UserServices()
                 .updateLocation(
-                    model: UserModel(
+                    model: RiderModel(
                         docId: user.getUserDetails()!.docId.toString(),
                         lat: value.latitude,
                         lng: value.longitude))
@@ -138,7 +139,7 @@ class HomeViewState extends State<HomeView> {
             location.saveCurrentLocation(value);
             UserServices()
                 .updateLocation(
-                    model: UserModel(
+                    model: RiderModel(
                         docId: user.getUserDetails()!.docId.toString(),
                         lng: value.longitude,
                         lat: value.latitude))

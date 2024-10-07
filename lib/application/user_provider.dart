@@ -4,10 +4,10 @@ import 'package:riding_app/infrastructure/models/rider.dart';
 import '../infrastructure/models/user.dart';
 
 class UserProvider extends ChangeNotifier {
-  UserModel? _userModel;
+  RiderModel? _userModel;
   RiderModel? _riderModel;
 
-  void saveUserDetails(UserModel? userModel) {
+  void saveUserDetails(RiderModel? userModel) {
     _userModel = userModel;
     notifyListeners();
   }
@@ -17,7 +17,7 @@ class UserProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  UserModel? getUserDetails() => _userModel;
+  RiderModel? getUserDetails() => _userModel;
 
   RiderModel? getRiderDetails() => _riderModel;
 }

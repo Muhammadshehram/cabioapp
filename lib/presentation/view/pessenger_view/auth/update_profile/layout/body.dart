@@ -12,6 +12,7 @@ import '../../../../../../application/error_string.dart';
 import '../../../../../../application/sign_up_business_logic.dart';
 import '../../../../../../application/upload_file_services.dart';
 import '../../../../../../configuration/frontend_configs.dart';
+import '../../../../../../infrastructure/models/rider.dart';
 import '../../../../../../infrastructure/models/user.dart';
 import '../../../../../../infrastructure/services/user.dart';
 import '../../../../../elements/app_button.dart';
@@ -180,7 +181,7 @@ class _UpdateProfileViewBodyState extends State<UpdateProfileViewBody> {
                             .then((value) async {
                           await UserServices()
                               .updateUserData(
-                                  model: UserModel(
+                                  model: RiderModel(
                             name: _nameController.text,
                             image: value == ""
                                 ? user.getUserDetails()!.image.toString()
