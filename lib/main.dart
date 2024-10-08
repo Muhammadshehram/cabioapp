@@ -98,16 +98,16 @@ class _MyAppState extends State<MyApp> {
           showDialog(
             context: context,
             builder: (context) => AlertDialog(
-              title: const Text('Autoriser les notifications'),
+              title: const Text('Allow notifications'),
               content: const Text(
-                  'Notre application souhaite vous envoyer des notifications'),
+                  'Our app wants to send you notifications'),
               actions: [
                 TextButton(
                   onPressed: () {
                     Navigator.pop(context);
                   },
                   child: const Text(
-                    'Ne le faites pas Permettre',
+                    'Don\'t Allow',
                     style: TextStyle(color: Colors.grey, fontSize: 18),
                   ),
                 ),
@@ -116,7 +116,7 @@ class _MyAppState extends State<MyApp> {
                       .requestPermissionToSendNotifications()
                       .then((_) => Navigator.pop(context)),
                   child: const Text(
-                    'Permettre',
+                    'Allow',
                     style: TextStyle(
                       color: Colors.teal,
                       fontSize: 18,

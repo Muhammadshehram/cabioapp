@@ -341,7 +341,7 @@ class DrawerView extends StatelessWidget {
                   width: 20,
                 ),
                 title: CustomText(
-                  text: 'Lout out',
+                  text: 'Log out',
                   color: Colors.red,
                 ),
                 onTap: () {

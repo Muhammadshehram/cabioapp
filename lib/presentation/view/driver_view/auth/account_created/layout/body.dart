@@ -40,7 +40,7 @@ class AccountCreatedBody extends StatelessWidget {
                     ),
                     children:   [
                       TextSpan(
-                          text: " prcess usually takes us about 3 - 5 days  but we will do\n ",
+                          text: " process usually takes us about 3 - 5 days  but we will do\n ",
                           style: TextStyle(
                             color:Colors.black,
                             fontWeight: FontWeight.w400,
