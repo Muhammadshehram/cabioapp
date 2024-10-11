@@ -1,4 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../configuration/frontend_configs.dart';
@@ -25,7 +27,7 @@ class HistoryView extends StatelessWidget {
             },
           ),
           title: Text(
-            "Trip Detail",
+            "Trip Detail".tr(),
             style: TextStyle(
                 color: FrontendConfigs.kPrimaryColor,
                 fontSize: 16,
@@ -33,7 +35,6 @@ class HistoryView extends StatelessWidget {
           ),
           backgroundColor: Colors.transparent,
           elevation: 0,
-
         ),
         body: const HistoryBody(),
       ),

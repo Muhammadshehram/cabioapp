@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -23,14 +24,14 @@ class WalletCardWidget extends StatelessWidget {
                 Column(
                   children: [
                     CustomText(
-                      text: "Andrew Johns",
+                      text: "Andrew Johns".tr(),
                       fontSize: 21,
                       fontWeight: FontWeight.w500,
                       color: Colors.white,
                     ),
                     const SizedBox(height:3,),
                     CustomText(
-                      text: '**** **** *** 3636',
+                      text: '**** **** *** 3636'.tr(),
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
                       color:Colors.white,
@@ -42,7 +43,7 @@ class WalletCardWidget extends StatelessWidget {
                     Image.asset('assets/images/card_icon.png',height:25,width:41,),
                     const SizedBox(height:3,),
                     CustomText(
-                      text: 'mastercard',
+                      text: 'mastercard'.tr(),
                       fontSize: 8,
                       fontWeight: FontWeight.w400,
                       color:Colors.white,
@@ -59,13 +60,13 @@ class WalletCardWidget extends StatelessWidget {
                   crossAxisAlignment:CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: 'Your Balance',
+                      text: 'Your Balance'.tr(),
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
                       color:Colors.white,
                     ),
                     CustomText(
-                      text: '\$250.00',
+                      text: '\$250.00'.tr(),
                       fontSize: 21,
                       fontWeight: FontWeight.w600,
                       color:Colors.white,
@@ -84,7 +85,7 @@ class WalletCardWidget extends StatelessWidget {
                       SvgPicture.asset('assets/svg/bag_icon.svg'),
                       const SizedBox(width:6,),
                       CustomText(
-                        text: 'Top up',
+                        text: 'Top up'.tr(),
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
                       )

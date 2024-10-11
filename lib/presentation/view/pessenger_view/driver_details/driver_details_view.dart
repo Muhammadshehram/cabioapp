@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/call_helper.dart';
@@ -37,7 +38,7 @@ class DriverDetailsView extends StatelessWidget {
                 },
               ),
               title: Text(
-                "Driver Detail",
+                "Driver Detail".tr(),
                 style: TextStyle(
                     color: FrontendConfigs.kPrimaryColor,
                     fontSize: 16,

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
@@ -189,7 +190,7 @@ class HomeViewState extends State<HomeView> {
                     Container(
                         width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
-                          "Kindly enable location permission in order to continue",
+                          "Kindly enable location permission in order to continue".tr(),
                           textAlign: TextAlign.center,
                         )),
                   ],
@@ -242,7 +243,7 @@ class HomeViewState extends State<HomeView> {
                             ),
                             HomeField(
                                 svg: 'assets/svg/pickup_icon.svg',
-                                hint: 'Enter your pickup location',
+                                hint: 'Enter your pickup location'.tr(),
                                 controller: _pickUpController,
                                 onTap: () {
                                   Navigator.push(
@@ -276,13 +277,13 @@ class HomeViewState extends State<HomeView> {
                             ),
                             HomeField(
                                 svg: 'assets/svg/location_icon.svg',
-                                hint: 'Where you want to go?',
+                                hint: 'Where you want to go?'.tr(),
                                 controller: _dropLocationController,
                                 onTap: () {
                                   if (fromResult == null) {
                                     getFlushBar(context,
                                         title:
-                                            "Kindly select your pickup location first.");
+                                            "Kindly select your pickup location first.".tr());
                                     return;
                                   }
                                   Navigator.push(
@@ -356,13 +357,13 @@ class HomeViewState extends State<HomeView> {
                                   if (_pickUpController.text.isEmpty) {
                                     getFlushBar(context,
                                         title:
-                                            "Kindly select your pickup location.");
+                                            "Kindly select your pickup location.".tr());
                                     return;
                                   }
                                   if (_dropLocationController.text.isEmpty) {
                                     getFlushBar(context,
                                         title:
-                                            "Kindly select your drop off location.");
+                                            "Kindly select your drop off location.".tr());
                                     return;
                                   }
                                   Navigator.push(
@@ -381,7 +382,7 @@ class HomeViewState extends State<HomeView> {
                                                     .geometry!.location.lng,
                                               )));
                                 },
-                                btnLabel: "Select Vehicle")
+                                btnLabel: "Select Vehicle".tr())
                           ],
                         ),
                       ),
@@ -398,9 +399,13 @@ class HomeViewState extends State<HomeView> {
       required double destLng}) async {
     print("Results");
     PolylineResult? result = await polylinePoints.getRouteBetweenCoordinates(
-      googleAPIKey,
-      PointLatLng(sourceLat, sourceLng),
-      PointLatLng(destLat, destLng),
+      googleApiKey: googleAPIKey,
+      // PointLatLng(sourceLat, sourceLng),
+      // PointLatLng(destLat, destLng),
+      request: PolylineRequest(
+          origin: PointLatLng(sourceLat, sourceLng),
+          destination: PointLatLng(destLat, destLng),
+          mode: TravelMode.driving),
     );
 
     print(result.status);

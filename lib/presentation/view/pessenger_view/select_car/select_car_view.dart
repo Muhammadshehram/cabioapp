@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geolocator/geolocator.dart';
@@ -44,7 +45,7 @@ class SelectCarView extends StatefulWidget {
 class _SelectCarViewState extends State<SelectCarView> {
   num distance = 0;
 
-  String time = "Calculating...";
+  String time = "Calculating...".tr();
 
   num amount = 0;
 
@@ -86,7 +87,7 @@ class _SelectCarViewState extends State<SelectCarView> {
             color: Colors.transparent,
             child: Scaffold(
               appBar: customAppBar(context,
-                  text: "Select your Car", showText: true),
+                  text: "Select your Car".tr(), showText: true),
               body: SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 18.0),
@@ -96,7 +97,7 @@ class _SelectCarViewState extends State<SelectCarView> {
                         height: 18,
                       ),
                       CustomText(
-                        text: 'Select a vehicle category you want to ride',
+                        text: 'Select a vehicle category you want to ride'.tr(),
                         fontSize: 16,
                         fontWeight: FontWeight.w400,
                       ),
@@ -137,6 +138,7 @@ class _SelectCarViewState extends State<SelectCarView> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Card(
+                      color: FrontendConfigs.kAuthColor,
                       shape: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(6),
                           borderSide: BorderSide.none),
@@ -154,7 +156,8 @@ class _SelectCarViewState extends State<SelectCarView> {
                                 const SizedBox(
                                   width: 7,
                                 ),
-                                CustomText(text: '$distance km')
+                                CustomText(text: '$distance '),
+                                CustomText(text: 'km'.tr())
                               ],
                             ),
                             Row(
@@ -166,7 +169,7 @@ class _SelectCarViewState extends State<SelectCarView> {
                                 const SizedBox(
                                   width: 7,
                                 ),
-                                CustomText(text: '$time')
+                                CustomText(text: '$time'.tr())
                               ],
                             ),
                             if (selectedVehicle != null)
@@ -179,7 +182,10 @@ class _SelectCarViewState extends State<SelectCarView> {
                                   ),
                                   CustomText(
                                       text:
-                                          'PKR: ${selectedVehicle!.perKmPrice! * distance}')
+                                          'PKR: '.tr()),
+                                  CustomText(
+                                      text:
+                                      '${selectedVehicle!.perKmPrice! * distance}')
                                 ],
                               )
                           ],
@@ -193,7 +199,7 @@ class _SelectCarViewState extends State<SelectCarView> {
                         onPressed: () async {
                           if (selectedVehicle == null) {
                             getFlushBar(context,
-                                title: "Kindly select vehicle type.");
+                                title: "Kindly select vehicle type.".tr());
                             return;
                           }
                           isLoading = true;
@@ -244,7 +250,7 @@ class _SelectCarViewState extends State<SelectCarView> {
                             setState(() {});
                           }
                         },
-                        btnLabel: 'Continue'),
+                        btnLabel: 'Continue'.tr()),
                     const SizedBox(
                       height: 10,
                     )

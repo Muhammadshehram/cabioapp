@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../../../../../configuration/frontend_configs.dart';
 import '../campleted/completed_view.dart';
@@ -26,12 +27,12 @@ class HistoryBody extends StatelessWidget {
                     fontSize: 16,
                     fontWeight: FontWeight.w400),
                 indicatorWeight: 1,
-                tabs: const [
+                tabs: [
                   Tab(
-                    text: "Completed",
+                    text: "Completed".tr(),
                   ),
                   Tab(
-                    text: "Canceled",
+                    text: "Canceled".tr(),
                   ),
                 ]),
             const SizedBox(

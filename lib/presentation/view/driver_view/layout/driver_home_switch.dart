@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -36,6 +37,7 @@ class _SwitchWidgetState extends State<SwitchWidget> {
         return Padding(
           padding: const EdgeInsets.only(right: 18.0, left: 18, top: 34),
           child: Card(
+            color: Colors.white,
               elevation: 2,
               shape: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30),
@@ -49,7 +51,7 @@ class _SwitchWidgetState extends State<SwitchWidget> {
                           onPressed: widget.onPressed,
                           icon: SvgPicture.asset('assets/svg/drawer_icon.svg')),
                       CustomText(
-                        text: widget.model.isOnline == true ? "Online" : "Offline",
+                        text: widget.model.isOnline == true ? "Online".tr() : "Offline".tr(),
                         fontWeight: FontWeight.w600,
                       ),
                       Row(

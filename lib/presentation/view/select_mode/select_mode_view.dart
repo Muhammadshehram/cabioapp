@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 
 
 import 'package:flutter/material.dart';
@@ -32,12 +33,12 @@ class SelectModeView extends StatelessWidget {
               PopupMenuItem(
                 height:40,
                   child: CustomText(
-                text: 'Kohat',
+                text: 'Kohat'.tr(),
               )),
               PopupMenuItem(
                 height:40,
                   child: CustomText(
-                text: 'Karak',
+                text: 'Karak'.tr(),
               ))
             ]);
   }

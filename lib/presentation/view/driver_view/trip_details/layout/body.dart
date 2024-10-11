@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
@@ -99,12 +100,12 @@ class TripDetailsBodyState extends State<TripDetailsBody> {
                   mainAxisAlignment:MainAxisAlignment.center,
                   children: [
                     CustomText(
-                      text: "\$56.00",
+                      text: "\$56.00".tr(),
                       fontSize: 32,
                       fontWeight: FontWeight.w600,
                     ),
                     CustomText(
-                      text: "Payment made successfully by cash",
+                      text: "Payment made successfully by cash".tr(),
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
                       color: FrontendConfigs.kIconColor,
@@ -131,12 +132,12 @@ class TripDetailsBodyState extends State<TripDetailsBody> {
                         mainAxisAlignment:MainAxisAlignment.center,
                         children: [
                           CustomText(
-                            text: "14 min",
+                            text: "14 min".tr(),
                             fontSize: 32,
                             fontWeight: FontWeight.w600,
                           ),
                           CustomText(
-                            text: "Time",
+                            text: "Time".tr(),
                             fontSize: 14,
                             fontWeight: FontWeight.w400,
                             color: FrontendConfigs.kIconColor,
@@ -148,12 +149,12 @@ class TripDetailsBodyState extends State<TripDetailsBody> {
                         mainAxisAlignment:MainAxisAlignment.center,
                         children: [
                           CustomText(
-                            text: "10 km",
+                            text: "10 km".tr(),
                             fontSize: 32,
                             fontWeight: FontWeight.w600,
                           ),
                           CustomText(
-                            text: "Distance",
+                            text: "Distance".tr(),
                             fontSize: 14,
                             fontWeight: FontWeight.w400,
                             color: FrontendConfigs.kIconColor,
@@ -175,24 +176,24 @@ class TripDetailsBodyState extends State<TripDetailsBody> {
                 padding: const EdgeInsets.all(18.0),
                 child: Column(
                   children: [
-                    const TripRowWidget(title: 'Date & Time', value: 'Jul 10 2022',),
+                     TripRowWidget(title: 'Date & Time'.tr(), value: 'Jul 10 2022'.tr(),),
                     const SizedBox(height:18,),
-                    const TripRowWidget(title: 'Payment Method', value: 'Credit Card',),
+                     TripRowWidget(title: 'Payment Method', value: 'Credit Card'.tr(),),
                     const SizedBox(height:18,),
-                    const TripRowWidget(title: 'Service Type', value: 'E - Class',),
+                     TripRowWidget(title: 'Service Type'.tr(), value: 'E - Class'.tr(),),
                     const SizedBox(height:18,),
                     Row(
                       mainAxisAlignment:MainAxisAlignment.spaceBetween,
                       children: [
-                      CustomText(text: 'Your Ratted',fontSize:16,fontWeight:FontWeight.w300,),
+                      CustomText(text: 'Your Ratted'.tr(),fontSize:16,fontWeight:FontWeight.w300,),
                       SvgPicture.asset('assets/svg/rating.svg')
                     ],),
                     const SizedBox(height:18,),
-                    const TripRowWidget(title: 'Trip Fare', value: '\$48.00',),
+                     TripRowWidget(title: 'Trip Fare'.tr(), value: '\$48.00'.tr(),),
                     const SizedBox(height:18,),
-                    const TripRowWidget(title: '+Tax', value: '\$2.00',),
+                     TripRowWidget(title: '+Tax'.tr(), value: '\$2.00'.tr(),),
                     const SizedBox(height:18,),
-                    const TripRowWidget(title: '+Tolls', value: '\$6.00',),
+                     TripRowWidget(title: '+Tolls'.tr(), value: '\$6.00',),
                     const SizedBox(height:18,),
              ] ),
               ))

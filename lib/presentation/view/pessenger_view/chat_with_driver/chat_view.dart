@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:riding_app/application/call_helper.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
@@ -44,7 +45,7 @@ class _ChatViewState extends State<ChatView> {
                   fontWeight: FontWeight.w400),
             ),
             Text(
-              "Online",
+              "Online".tr(),
               style: TextStyle(
                   color: FrontendConfigs.kPrimaryColor,
                   fontSize: 11,

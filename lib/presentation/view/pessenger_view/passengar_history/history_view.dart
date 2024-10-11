@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -16,7 +17,7 @@ class PassengerHistoryView extends StatelessWidget {
           centerTitle: true,
           leading: SizedBox(),
           title: Text(
-            "Trip History",
+            "Trip History".tr(),
             style: TextStyle(
                 color: FrontendConfigs.kPrimaryColor,
                 fontSize: 16,

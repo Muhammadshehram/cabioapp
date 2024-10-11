@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -20,7 +21,7 @@ class VerifiedBody extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CustomText(
-                text: "Verified Successfully",
+                text: "Verified Successfully".tr(),
                 fontSize: 21,
                 fontWeight: FontWeight.w600,
                 letterSpacing:1.2,
@@ -30,7 +31,7 @@ class VerifiedBody extends StatelessWidget {
           RichText(
             textAlign:TextAlign.center,
               text:  TextSpan(
-                  text: "Your account has been verified successfully. You\n",
+                  text: "Your account has been verified successfully. You\n".tr(),
                   style: TextStyle(
                       color:Colors.black,
                       fontWeight: FontWeight.w400,
@@ -39,7 +40,7 @@ class VerifiedBody extends StatelessWidget {
                   ),
                   children:   [
                     TextSpan(
-                        text: " can now use our app to book the cabs",
+                        text: " can now use our app to book the cabs".tr(),
                         style: TextStyle(
                             color:Colors.black,
                             fontWeight: FontWeight.w400,
@@ -47,7 +48,7 @@ class VerifiedBody extends StatelessWidget {
                             decoration:TextDecoration.none,
                         )),
                     TextSpan(
-                        text: " \nHave a great day!",
+                        text: " \nHave a great day!".tr(),
                         style: TextStyle(
                             color:Colors.black,
                             fontWeight: FontWeight.w400,

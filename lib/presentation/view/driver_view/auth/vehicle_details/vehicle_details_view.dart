@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../configuration/frontend_configs.dart';
@@ -22,7 +23,7 @@ class VehicleDetailsView extends StatelessWidget {
           },
         ),
         title: Text(
-          "Vehicle Details",
+          "Vehicle Details".tr(),
           style: TextStyle(
               color: FrontendConfigs.kPrimaryColor,
               fontSize: 16,

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:riding_app/infrastructure/models/ride.dart';
@@ -28,7 +29,7 @@ Future<void> rideArrivedDialog(context, RideModel model) async {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    "Arrived!",
+                    "Arrived!".tr(),
                     style: FrontendConfigs.kHeadingStyle,
                   ),
                 ],
@@ -36,9 +37,19 @@ Future<void> rideArrivedDialog(context, RideModel model) async {
               const SizedBox(
                 height: 8,
               ),
-              CustomText(
+              context.locale.languageCode=="en" ?
+              Column(
+                children: [
+                  CustomText(
+                      text:
+                          "You have arrived  at your destination, ".tr()),
+                  CustomText(
+                      text:
+                      "see you on the next trip :) ".tr()),
+                ],
+              ) : CustomText(
                   text:
-                      "You have arrived  at your destination,\n see you on the next trip :) "),
+                  "You have arrived  at your destination, see you on the next trip :) ".tr()),
               const SizedBox(
                 height: 18,
               ),
@@ -46,7 +57,7 @@ Future<void> rideArrivedDialog(context, RideModel model) async {
                   onPressed: () {
                     showRatingSheet(context, model);
                   },
-                  btnLabel: 'Ok')
+                  btnLabel: 'Ok'.tr())
             ],
           ));
     },

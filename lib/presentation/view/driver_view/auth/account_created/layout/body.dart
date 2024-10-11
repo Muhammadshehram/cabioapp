@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -20,7 +21,7 @@ class AccountCreatedBody extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CustomText(
-                  text: "Account Created",
+                  text: "Account Created".tr(),
                   fontSize: 21,
                   fontWeight: FontWeight.w600,
                   letterSpacing:1.2,
@@ -30,7 +31,7 @@ class AccountCreatedBody extends StatelessWidget {
             RichText(
                 textAlign:TextAlign.center,
                 text:  TextSpan(
-                    text: "Your form has been submitted successfully. Approving \n",
+                    text: "Your form has been submitted successfully. Approving \n".tr(),
 
                     style: TextStyle(
                         color:Colors.black,
@@ -40,7 +41,7 @@ class AccountCreatedBody extends StatelessWidget {
                     ),
                     children:   [
                       TextSpan(
-                          text: " process usually takes us about 3 - 5 days  but we will do\n ",
+                          text: " process usually takes us about 3 - 5 days  but we will do\n ".tr(),
                           style: TextStyle(
                             color:Colors.black,
                             fontWeight: FontWeight.w400,
@@ -48,7 +49,7 @@ class AccountCreatedBody extends StatelessWidget {
                             decoration:TextDecoration.none,
                           )),
                       TextSpan(
-                          text: " our best to get back to you sooner.",
+                          text: " our best to get back to you sooner.".tr(),
                           style: TextStyle(
                               color:Colors.black,
                               fontWeight: FontWeight.w400,

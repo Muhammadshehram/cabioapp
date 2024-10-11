@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -37,7 +38,7 @@ Future<void> showRatingSheet(context) {
                 height: 18,
               ),
               CustomText(
-                text: 'Arrived at the destination',
+                text: 'Arrived at the destination'.tr(),
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
               ),
@@ -61,7 +62,7 @@ Future<void> showRatingSheet(context) {
                 color: FrontendConfigs.kIconColor,
               ),
               CustomText(
-                text: 'How was your trip with the driver?',
+                text: 'How was your trip with the driver?'.tr(),
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
               ),
@@ -69,7 +70,7 @@ Future<void> showRatingSheet(context) {
                 height: 8,
               ),
               CustomText(
-                text: 'Rate accordingly',
+                text: 'Rate accordingly'.tr(),
                 color: FrontendConfigs.kIconColor,
               ),
               const SizedBox(
@@ -112,7 +113,7 @@ Future<void> showRatingSheet(context) {
                           color: const Color(0xff252525).withOpacity(0.15)),
                       child: Center(
                         child: CustomText(
-                          text: 'Cancel',
+                          text: 'Cancel'.tr(),
                         ),
                       ),
                     ),
@@ -130,7 +131,7 @@ Future<void> showRatingSheet(context) {
                       ),
                       child: Center(
                           child: CustomText(
-                        text: 'Submit',
+                        text: 'Submit'.tr(),
                         color: Colors.white,
                       )),
                     ),
@@ -176,7 +177,7 @@ Future<void> showTipSheet(context) {
                 height: 18,
               ),
               CustomText(
-                text: 'Add Tip',
+                text: 'Add Tip'.tr(),
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
               ),
@@ -203,7 +204,7 @@ Future<void> showTipSheet(context) {
                 height: 8,
               ),
               CustomText(
-                text: 'Do you want to add Tip?',
+                text: 'Do you want to add Tip?'.tr(),
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
               ),
@@ -213,10 +214,10 @@ Future<void> showTipSheet(context) {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  RiderTip(amount: '\$5', color: FrontendConfigs.kAuthColor),
-                  RiderTip(amount: '\$10', color: FrontendConfigs.kAuthColor),
-                  RiderTip(amount: '\$15', color: FrontendConfigs.kAuthColor),
-                  RiderTip(amount: '\$20', color: FrontendConfigs.kAuthColor),
+                  RiderTip(amount: '\$5'.tr(), color: FrontendConfigs.kAuthColor),
+                  RiderTip(amount: '\$10'.tr(), color: FrontendConfigs.kAuthColor),
+                  RiderTip(amount: '\$15'.tr(), color: FrontendConfigs.kAuthColor),
+                  RiderTip(amount: '\$20'.tr(), color: FrontendConfigs.kAuthColor),
                 ],
               ),
               const SizedBox(
@@ -237,7 +238,7 @@ Future<void> showTipSheet(context) {
                           color: const Color(0xff252525).withOpacity(0.15)),
                       child: Center(
                         child: CustomText(
-                          text: 'No Thanks',
+                          text: 'No Thanks'.tr(),
                         ),
                       ),
                     ),
@@ -255,7 +256,7 @@ Future<void> showTipSheet(context) {
                       ),
                       child: Center(
                           child: CustomText(
-                        text: 'Pay Tip',
+                        text: 'Pay Tip'.tr(),
                         color: Colors.white,
                       )),
                     ),

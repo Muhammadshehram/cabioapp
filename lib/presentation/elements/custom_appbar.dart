@@ -4,10 +4,12 @@ customAppBar(
   BuildContext context, {
   String? text,
   bool showText = false,
+  bool showBackButton = true,
 }) {
   return AppBar(
+    scrolledUnderElevation: 0.0,
     centerTitle: true,
-    leading:
+    leading: showBackButton ?
     IconButton(
           icon: const Icon(
             Icons.arrow_back,
@@ -17,7 +19,7 @@ customAppBar(
           onPressed: () {
             Navigator.pop(context);
           },
-        ),
+        ) : SizedBox(),
     title: showText
         ? Text(
             text!,

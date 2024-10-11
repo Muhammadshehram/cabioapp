@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../../../../../../configuration/frontend_configs.dart';
@@ -30,6 +31,7 @@ class _SelectCarWidgetState extends State<SelectCarWidget> {
     return InkWell(
       onTap: widget.onTap,
       child: Card(
+        color: FrontendConfigs.kAuthColor,
         shape: OutlineInputBorder(
             borderRadius: BorderRadius.circular(6),
             borderSide: BorderSide.none),
@@ -69,7 +71,7 @@ class _SelectCarWidgetState extends State<SelectCarWidget> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CustomText(
-                        text: widget.model.vehicleName.toString(),
+                        text: widget.model.vehicleName.toString().tr(),
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
@@ -101,9 +103,9 @@ class _SelectCarWidgetState extends State<SelectCarWidget> {
                     height: 10,
                   ),
                   SizedBox(
-                    height: 20,
+                    height: context.locale.languageCode != "en" ? 30 : 20,
                     child: CustomText(
-                      text: "PKR : " +
+                      text: "PKR : ".tr() +
                           (widget.model.perKmPrice! * widget.totalDistance)
                               .toString(),
                       fontSize: 16,

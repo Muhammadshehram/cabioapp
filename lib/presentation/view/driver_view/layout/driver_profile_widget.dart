@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../infrastructure/models/ride.dart';
@@ -60,10 +61,19 @@ class DriverProfileWidget extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            CustomText(
-              text: 'PKR ${model.amount.toString()}.00',
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
+            Column(
+              children: [
+                CustomText(
+                  text: 'PKR '.tr(),
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+                CustomText(
+                  text: '${model.amount.toString()}.00',
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ],
             ),
           ],
         )

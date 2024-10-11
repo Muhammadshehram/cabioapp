@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -152,7 +153,7 @@ class RideStartBodyState extends State<RideStartBody> {
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text("Ride has been cancelled by rider."),
+                                Text("Ride has been cancelled by rider.".tr()),
                                 ElevatedButton(
                                     onPressed: () {
                                       Navigator.pushAndRemoveUntil(
@@ -162,7 +163,7 @@ class RideStartBodyState extends State<RideStartBody> {
                                                   BottomNavBarView()),
                                           (route) => false);
                                     },
-                                    child: Text("Okay"))
+                                    child: Text("Okay".tr()))
                               ],
                             ),
                           )
@@ -221,16 +222,27 @@ class RideStartBodyState extends State<RideStartBody> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         CustomText(
-                                          text: "Trip to Destination",
+                                          text: "Trip to Destination".tr(),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600,
                                         ),
-                                        CustomText(
-                                            text:
-                                                "${calculateDistance(fromLat: rideModel.fromLat!, fromLng: rideModel.fromLng, toLat: rideModel.toLat, toLng: rideModel.toLng)} km",
-                                            color: FrontendConfigs.kIconColor,
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w600)
+                                        Row(
+                                          children: [
+                                            CustomText(
+                                                text:
+                                                    "${calculateDistance(fromLat: rideModel.fromLat!, fromLng: rideModel.fromLng, toLat: rideModel.toLat, toLng: rideModel.toLng)} ",
+                                                color:
+                                                    FrontendConfigs.kIconColor,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w600),
+                                            CustomText(
+                                                text: "km".tr(),
+                                                color:
+                                                    FrontendConfigs.kIconColor,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w600)
+                                          ],
+                                        ),
                                       ],
                                     ),
                                     const SizedBox(
@@ -265,7 +277,7 @@ class RideStartBodyState extends State<RideStartBody> {
                                     ),
                                     RideSelectionWidget(
                                       icon: 'assets/svg/pickup_icon.svg',
-                                      title: 'Pick up Location',
+                                      title: 'Pick up Location'.tr(),
                                       body: rideModel.from.toString(),
                                       showTrailing: false,
                                       onPressed: () {},
@@ -286,7 +298,7 @@ class RideStartBodyState extends State<RideStartBody> {
                                     ),
                                     RideSelectionWidget(
                                       icon: 'assets/svg/location_icon.svg',
-                                      title: 'Drop off Location',
+                                      title: 'Drop off Location'.tr(),
                                       body: rideModel.to.toString(),
                                       showTrailing: false,
                                       onPressed: () {},
@@ -362,9 +374,13 @@ class RideStartBodyState extends State<RideStartBody> {
       required double destLng}) async {
     print("Results");
     PolylineResult? result = await polylinePoints.getRouteBetweenCoordinates(
-      googleAPIKey,
-      PointLatLng(sourceLat, sourceLng),
-      PointLatLng(destLat, destLng),
+      googleApiKey: googleAPIKey,
+      // PointLatLng(sourceLat, sourceLng),
+      // PointLatLng(destLat, destLng),
+      request: PolylineRequest(
+          origin: PointLatLng(sourceLat, sourceLng),
+          destination: PointLatLng(destLat, destLng),
+          mode: TravelMode.driving),
     );
 
     print(result.status);

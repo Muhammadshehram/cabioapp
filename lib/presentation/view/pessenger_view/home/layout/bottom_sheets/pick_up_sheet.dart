@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 
@@ -46,12 +47,12 @@ Future<void> piUpLocationBottomSheet(context) {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CustomText(
-                    text: "Distance",
+                    text: "Distance".tr(),
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                   CustomText(
-                      text: "4.8 km",
+                      text: "4.8 km".tr(),
                       fontSize: 14,
                       fontWeight: FontWeight.w600)
                 ],
@@ -67,8 +68,8 @@ Future<void> piUpLocationBottomSheet(context) {
               ),
               HomeSelectionWidget(
                 icon: 'assets/svg/pickup_icon.svg',
-                title: 'Pick up Location',
-                body: '089 Stark Gateway', onPressed: () {  },),
+                title: 'Pick up Location'.tr(),
+                body: '089 Stark Gateway'.tr(), onPressed: () {  },),
               const Padding(
                 padding: EdgeInsets.only(left: 20),
                 child: DottedLine(
@@ -84,14 +85,14 @@ Future<void> piUpLocationBottomSheet(context) {
               ),
               HomeSelectionWidget(
                 icon: 'assets/svg/location_icon.svg',
-                title: 'Drop off Location',
-                body: '92676 Orion Meadows', onPressed: () {  },),
+                title: 'Drop off Location'.tr(),
+                body: '92676 Orion Meadows'.tr(), onPressed: () {  },),
               const SizedBox(
                 height: 34,
               ),
               AppButton(onPressed: () {
                 // Navigator.push(context, MaterialPageRoute(builder: (context)=>const SelectCarView()));
-              }, btnLabel: "Confirm Location"),
+              }, btnLabel: "Confirm Location".tr()),
               const SizedBox(
                 height: 10,
               ),

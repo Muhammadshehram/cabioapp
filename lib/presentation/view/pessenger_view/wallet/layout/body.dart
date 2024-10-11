@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:riding_app/configuration/frontend_configs.dart';
@@ -23,15 +24,15 @@ class WalletBody extends StatelessWidget {
                 height: 18,
               ),
               CustomText(
-                text: 'Transaction History',
+                text: 'Transaction History'.tr(),
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
               ),
               const SizedBox(height:18,),
-              const WalletDriverWidget(
+              WalletDriverWidget(
                 profileImage: 'assets/images/profile_one.png',
-                name: 'Harry potter',
-                details: 'Jun 20, 2022 | 10:00AM',
+                name: 'Harry potter'.tr(),
+                details: 'Jun 20, 2022 | 10:00AM'.tr(),
               ),
           const SizedBox(height:18,),
           InkWell(
@@ -73,7 +74,7 @@ class WalletBody extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CustomText(
-                          text: "Top Up Wallet",
+                          text: "Top Up Wallet".tr(),
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
@@ -81,7 +82,7 @@ class WalletBody extends StatelessWidget {
                           height: 3,
                         ),
                         CustomText(
-                          text: 'Jun 20, 2022 | 10:00AM',
+                          text: 'Jun 20, 2022 | 10:00AM'.tr(),
                           fontSize: 12,
                         ),
                       ],
@@ -93,14 +94,14 @@ class WalletBody extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        CustomText(text: "\$120.00",fontSize:16,fontWeight:FontWeight.w600,),
+                        CustomText(text: "\$120.00".tr(),fontSize:16,fontWeight:FontWeight.w600,),
                       ],
                     ),
                     const SizedBox(height:5,),
                     Row(
                       children: [
                         CustomText(
-                          text: 'Top up',
+                          text: 'Top up'.tr(),
                           fontSize: 10,
                           fontWeight: FontWeight.w600,
                         ),
@@ -114,10 +115,10 @@ class WalletBody extends StatelessWidget {
             ),
           ),
               const SizedBox(height:18,),
-              const WalletDriverWidget(
+              WalletDriverWidget(
                 profileImage: 'assets/images/profile_one.png',
-                name: 'Harry potter',
-                details: 'Jun 20, 2022 | 10:00AM',
+                name: 'Harry potter'.tr(),
+                details: 'Jun 20, 2022 | 10:00AM'.tr(),
               ),
               const SizedBox(height:18,),
               Row(
@@ -155,7 +156,7 @@ class WalletBody extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CustomText(
-                            text: "Top Up Wallet",
+                            text: "Top Up Wallet".tr(),
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
                           ),
@@ -163,7 +164,7 @@ class WalletBody extends StatelessWidget {
                             height: 3,
                           ),
                           CustomText(
-                            text: 'Jun 20, 2022 | 10:00AM',
+                            text: 'Jun 20, 2022 | 10:00AM'.tr(),
                             fontSize: 12,
                           ),
                         ],
@@ -175,14 +176,14 @@ class WalletBody extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          CustomText(text: "\$120.00",fontSize:16,fontWeight:FontWeight.w600,),
+                          CustomText(text: "\$120.00".tr(),fontSize:16,fontWeight:FontWeight.w600,),
                         ],
                       ),
                       const SizedBox(height:5,),
                       Row(
                         children: [
                           CustomText(
-                            text: 'Top up',
+                            text: 'Top up'.tr(),
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
                           ),
@@ -195,10 +196,10 @@ class WalletBody extends StatelessWidget {
                 ],
               ),
               const SizedBox(height:18,),
-              const WalletDriverWidget(
+              WalletDriverWidget(
                 profileImage: 'assets/images/profile_one.png',
-                name: 'Harry potter',
-                details: 'Jun 20, 2022 | 10:00AM',
+                name: 'Harry potter'.tr(),
+                details: 'Jun 20, 2022 | 10:00AM'.tr(),
               ),
               const SizedBox(height:18,),
               Row(
@@ -236,7 +237,7 @@ class WalletBody extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CustomText(
-                            text: "Top Up Wallet",
+                            text: "Top Up Wallet".tr(),
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
                           ),
@@ -244,7 +245,7 @@ class WalletBody extends StatelessWidget {
                             height: 3,
                           ),
                           CustomText(
-                            text: 'Jun 20, 2022 | 10:00AM',
+                            text: 'Jun 20, 2022 | 10:00AM'.tr(),
                             fontSize: 12,
                           ),
                         ],
@@ -256,14 +257,14 @@ class WalletBody extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          CustomText(text: "\$120.00",fontSize:16,fontWeight:FontWeight.w600,),
+                          CustomText(text: "\$120.00".tr(),fontSize:16,fontWeight:FontWeight.w600,),
                         ],
                       ),
                       const SizedBox(height:5,),
                       Row(
                         children: [
                           CustomText(
-                            text: 'Top up',
+                            text: 'Top up'.tr(),
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
                           ),

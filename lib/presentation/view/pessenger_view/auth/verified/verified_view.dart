@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../elements/app_button.dart';
@@ -15,7 +16,7 @@ class VerifiedView extends StatelessWidget {
         padding: const EdgeInsets.only(right:18.0,left:18,bottom:10),
         child: AppButton(onPressed: () {
           Navigator.push(context,MaterialPageRoute(builder: (context)=>const BottomNavBarView()));
-        }, btnLabel: 'Got it!',),
+        }, btnLabel: 'Got it!'.tr(),),
       ),
     );
   }

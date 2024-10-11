@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
@@ -46,14 +47,14 @@ class LoginBusinessLogic {
             } else {
               auth.setState(Status.Unauthenticated);
               error.saveErrorString(
-                  'It seems provided email or password is invalid.');
+                  'It seems provided email or password is invalid.'.tr());
               return event;
             }
           });
         } else {
           AuthServices.instance().signOut();
           Provider.of<ErrorString>(context, listen: false).saveErrorString(
-              'Kindly activate your email address to proceed login.');
+              'Kindly activate your email address to proceed login.'.tr());
           auth.setState(Status.Unauthenticated);
           return RiderModel();
         }
@@ -84,11 +85,11 @@ class LoginBusinessLogic {
                 if (event.isApproved != true) {
                   auth.setState(Status.Unauthenticated);
                   error.saveErrorString(
-                      'Sorry! Your account is still under approval.');
+                      'Sorry! Your account is still under approval.'.tr());
                 } else if (event.isBlocked != false) {
                   auth.setState(Status.Unauthenticated);
                   error.saveErrorString(
-                      'Sorry! Your account has been blocked by admin.');
+                      'Sorry! Your account has been blocked by admin.'.tr());
                 } else {
                   userProvider.saveRiderData(event);
 
@@ -107,14 +108,14 @@ class LoginBusinessLogic {
             } else {
               auth.setState(Status.Unauthenticated);
               error.saveErrorString(
-                  'It seems provided email or password is invalid.');
+                  'It seems provided email or password is invalid.'.tr());
               return event;
             }
           });
         } else {
           AuthServices.instance().signOut();
           Provider.of<ErrorString>(context, listen: false).saveErrorString(
-              'Kindly activate your email address to proceed login.');
+              'Kindly activate your email address to proceed login.'.tr());
           auth.setState(Status.Unauthenticated);
           return RiderModel();
         }

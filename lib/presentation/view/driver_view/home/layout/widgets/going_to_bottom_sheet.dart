@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
@@ -46,7 +47,7 @@ Future<void> showRatingSheet(context, RideModel model) {
                   height: 18,
                 ),
                 CustomText(
-                  text: 'Arrived at the destination',
+                  text: 'Arrived at the destination'.tr(),
                   fontWeight: FontWeight.w600,
                   fontSize: 16,
                 ),
@@ -67,7 +68,7 @@ Future<void> showRatingSheet(context, RideModel model) {
                   color: FrontendConfigs.kIconColor,
                 ),
                 CustomText(
-                  text: 'How was your trip with the driver?',
+                  text: 'How was your trip with the driver?'.tr(),
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
@@ -75,7 +76,7 @@ Future<void> showRatingSheet(context, RideModel model) {
                   height: 8,
                 ),
                 CustomText(
-                  text: 'Rate accordingly',
+                  text: 'Rate accordingly'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 const SizedBox(
@@ -128,7 +129,7 @@ Future<void> showRatingSheet(context, RideModel model) {
                                       .withOpacity(0.15)),
                               child: Center(
                                 child: CustomText(
-                                  text: 'Cancel',
+                                  text: 'Cancel'.tr(),
                                 ),
                               ),
                             ),
@@ -177,7 +178,7 @@ Future<void> showRatingSheet(context, RideModel model) {
                               ),
                               child: Center(
                                   child: CustomText(
-                                text: 'Submit',
+                                text: 'Submit'.tr(),
                                 color: Colors.white,
                               )),
                             ),

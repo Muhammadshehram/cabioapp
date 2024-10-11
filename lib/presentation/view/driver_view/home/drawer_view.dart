@@ -1,9 +1,11 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:launch_review/launch_review.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
+import 'package:riding_app/presentation/elements/change_language_dialog.dart';
 import 'package:riding_app/presentation/view/delete_account.dart';
 import 'package:riding_app/presentation/view/delete_account_details.dart';
 import 'package:riding_app/presentation/view/driver_view/auth/log_in/log_in_view.dart';
@@ -35,7 +37,7 @@ class DrawerView extends StatelessWidget {
           padding: EdgeInsets.zero,
           children: [
             SizedBox(
-              height: 250,
+              height: context.locale.languageCode == "ur" ? 275 : 250,
               child: DrawerHeader(
                   decoration: const BoxDecoration(
                     color: Colors.white,
@@ -86,8 +88,8 @@ class DrawerView extends StatelessWidget {
                         height: 5,
                       ),
                       CustomText(
-                        text:
-                            "CNIC: " + user.getRiderDetails()!.cnic.toString(),
+                        text: "CNIC: ".tr() +
+                            user.getRiderDetails()!.cnic.toString(),
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
@@ -95,7 +97,7 @@ class DrawerView extends StatelessWidget {
                         height: 5,
                       ),
                       CustomText(
-                        text: "City: " +
+                        text: "City: ".tr() +
                             user.getRiderDetails()!.cityName.toString(),
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
@@ -113,7 +115,7 @@ class DrawerView extends StatelessWidget {
                   width: 20,
                 ),
                 title: CustomText(
-                  text: 'Home',
+                  text: 'Home'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
@@ -131,7 +133,7 @@ class DrawerView extends StatelessWidget {
                   width: 18,
                 ),
                 title: CustomText(
-                  text: 'Update Profile',
+                  text: 'Update Profile'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
@@ -154,7 +156,7 @@ class DrawerView extends StatelessWidget {
                   width: 18,
                 ),
                 title: CustomText(
-                  text: 'Vehicle Details',
+                  text: 'Vehicle Details'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
@@ -176,7 +178,7 @@ class DrawerView extends StatelessWidget {
                   width: 20,
                 ),
                 title: CustomText(
-                  text: 'Trip History',
+                  text: 'Trip History'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
@@ -198,11 +200,12 @@ class DrawerView extends StatelessWidget {
                   width: 20,
                 ),
                 title: CustomText(
-                  text: 'Language',
+                  text: 'Language'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
-                  Navigator.pop(context);
+                  // Navigator.pop(context);
+                  showChangeLanguageDialog(context);
                 },
               ),
             ),
@@ -217,7 +220,7 @@ class DrawerView extends StatelessWidget {
                   width: 20,
                 ),
                 title: CustomText(
-                  text: 'Help Desk',
+                  text: 'Help Desk'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
@@ -237,7 +240,7 @@ class DrawerView extends StatelessWidget {
                   width: 20,
                 ),
                 title: CustomText(
-                  text: 'Privacy Policy',
+                  text: 'Privacy Policy'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
@@ -259,7 +262,7 @@ class DrawerView extends StatelessWidget {
                   width: 20,
                 ),
                 title: CustomText(
-                  text: 'Terms and Conditions',
+                  text: 'Terms and Conditions'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
@@ -281,7 +284,7 @@ class DrawerView extends StatelessWidget {
                   width: 20,
                 ),
                 title: CustomText(
-                  text: 'Rate our App',
+                  text: 'Rate our App'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
@@ -300,7 +303,7 @@ class DrawerView extends StatelessWidget {
                   width: 20,
                 ),
                 title: CustomText(
-                  text: 'Help Center',
+                  text: 'Help Center'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
@@ -319,7 +322,7 @@ class DrawerView extends StatelessWidget {
                   width: 20,
                 ),
                 title: CustomText(
-                  text: 'Delete Account',
+                  text: 'Delete Account'.tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
                 onTap: () {
@@ -341,7 +344,7 @@ class DrawerView extends StatelessWidget {
                   width: 20,
                 ),
                 title: CustomText(
-                  text: 'Log out',
+                  text: 'Log out'.tr(),
                   color: Colors.red,
                 ),
                 onTap: () {
@@ -350,7 +353,9 @@ class DrawerView extends StatelessWidget {
                     Navigator.pushAndRemoveUntil(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => DriverLogInView()),
+                            builder: (context) => DriverLogInView(
+                                  showBackButton: false,
+                                )),
                         (route) => false);
                   });
                 },

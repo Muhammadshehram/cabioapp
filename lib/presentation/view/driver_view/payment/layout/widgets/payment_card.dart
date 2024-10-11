@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../configuration/frontend_configs.dart';
@@ -25,24 +26,24 @@ class PaymentCardWidget extends StatelessWidget {
             Row(
               mainAxisAlignment:MainAxisAlignment.spaceBetween,
               children: [
-                CustomText(text: 'Toll Amount',fontSize:16,fontWeight:FontWeight.w300,color:FrontendConfigs.kIconColor,),
-                CustomText(text: '\$0.00',fontSize:16,fontWeight:FontWeight.w600,),
+                CustomText(text: 'Toll Amount'.tr(),fontSize:16,fontWeight:FontWeight.w300,color:FrontendConfigs.kIconColor,),
+                CustomText(text: '\$0.00'.tr(),fontSize:16,fontWeight:FontWeight.w600,),
               ],
             ),
             const SizedBox(height:24,),
             Row(
               mainAxisAlignment:MainAxisAlignment.spaceBetween,
               children: [
-                CustomText(text: 'Payment method',fontSize:16,fontWeight:FontWeight.w300,color:FrontendConfigs.kIconColor),
-                CustomText(text: 'E-Wallet',fontSize:16,fontWeight:FontWeight.w600,),
+                CustomText(text: 'Payment method'.tr(),fontSize:16,fontWeight:FontWeight.w300,color:FrontendConfigs.kIconColor),
+                CustomText(text: 'E-Wallet'.tr(),fontSize:16,fontWeight:FontWeight.w600,),
               ],
             ),
             const SizedBox(height:24,),
             Row(
               mainAxisAlignment:MainAxisAlignment.spaceBetween,
               children: [
-                CustomText(text: 'Ride Fare',fontSize:16,fontWeight:FontWeight.w300,color:FrontendConfigs.kIconColor),
-                CustomText(text: '\$27.00',fontSize:16,fontWeight:FontWeight.w600,),
+                CustomText(text: 'Ride Fare'.tr(),fontSize:16,fontWeight:FontWeight.w300,color:FrontendConfigs.kIconColor),
+                CustomText(text: '\$27.00'.tr(),fontSize:16,fontWeight:FontWeight.w600,),
               ],
             ),
             const SizedBox(height:12,),
@@ -51,8 +52,8 @@ class PaymentCardWidget extends StatelessWidget {
             Row(
               mainAxisAlignment:MainAxisAlignment.spaceBetween,
               children: [
-                CustomText(text: 'Total Amount',fontSize:16,fontWeight:FontWeight.w600,),
-                CustomText(text: '\$30.00',fontSize:16,fontWeight:FontWeight.w600,),
+                CustomText(text: 'Total Amount'.tr(),fontSize:16,fontWeight:FontWeight.w600,),
+                CustomText(text: '\$30.00'.tr(),fontSize:16,fontWeight:FontWeight.w600,),
               ],
             )
           ],),

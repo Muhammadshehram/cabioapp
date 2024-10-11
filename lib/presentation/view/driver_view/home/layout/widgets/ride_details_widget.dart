@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -88,7 +89,7 @@ class RideDetailWidget extends StatelessWidget {
                     height: 3,
                   ),
                   CustomText(
-                    text: "Rs" + model.amount.toString(),
+                    text: "Rs".tr() + model.amount.toString(),
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
                   ),

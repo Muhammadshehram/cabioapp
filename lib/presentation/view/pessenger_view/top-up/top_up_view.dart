@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../elements/custom_appbar.dart';
@@ -9,9 +10,9 @@ class TopUpView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:customAppBar(context,showText:true,text:'Top up Wallet',),
+      appBar:customAppBar(context,showText:true,text:'Top up Wallet'.tr(),),
       body: TopUpBody(),
-      // bottomNavigationBar:AppButton(onPressed: () {  }, btnLabel: 'Continue',),
+      // bottomNavigationBar:AppButton(onPressed: () {  }, btnLabel: 'Continue'.tr(),),
     );
   }
 }

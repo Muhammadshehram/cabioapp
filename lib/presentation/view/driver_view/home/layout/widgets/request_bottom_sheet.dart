@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
@@ -45,7 +46,7 @@ Future<void> requestBottomSheet(BuildContext context) {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CustomText(
-                    text: "New Request",
+                    text: "New Request".tr(),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -72,8 +73,8 @@ Future<void> requestBottomSheet(BuildContext context) {
               ),
               RideSelectionWidget(
                 icon: 'assets/svg/pickup_icon.svg',
-                title: 'Pick up Location',
-                body: '089 Stark Gateway',
+                title: 'Pick up Location'.tr(),
+                body: '089 Stark Gateway'.tr(),
                 onPressed: () {},
               ),
                Padding(
@@ -91,8 +92,8 @@ Future<void> requestBottomSheet(BuildContext context) {
               ),
               RideSelectionWidget(
                 icon: 'assets/svg/location_icon.svg',
-                title: 'Drop off Location',
-                body: '92676 Orion Meadows',
+                title: 'Drop off Location'.tr(),
+                body: '92676 Orion Meadows'.tr(),
                 onPressed: () {},
               ),
               const SizedBox(
@@ -119,7 +120,7 @@ Future<void> requestBottomSheet(BuildContext context) {
                           color: const Color(0xff252525).withOpacity(0.15)),
                       child: Center(
                         child: CustomText(
-                          text: 'Reject',
+                          text: 'Reject'.tr(),
                         ),
                       ),
                     ),
@@ -137,7 +138,7 @@ Future<void> requestBottomSheet(BuildContext context) {
                           color: FrontendConfigs.kPrimaryColor,),
                       child: Center(
                           child: CustomText(
-                            text: 'Accept',
+                            text: 'Accept'.tr(),
                             color: Colors.white,
                           )),
                     ),

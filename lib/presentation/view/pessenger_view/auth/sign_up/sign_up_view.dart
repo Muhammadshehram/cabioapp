@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../../../../../configuration/frontend_configs.dart';
 import '../../../../elements/custom_appbar.dart';
@@ -19,14 +20,14 @@ class SignUpView extends StatelessWidget {
               Navigator.pop(context);
             }, child:RichText(
                 text:  TextSpan(
-                    text: "Already have an account? ",
+                    text: "Already have an account? ".tr(),
                     style: TextStyle(
                         color:Colors.black,
                         fontWeight: FontWeight.w400,
                         fontSize: 16),
                     children: [
                       TextSpan(
-                        text: " Sign in.",
+                        text: " Sign in.".tr(),
                         style: TextStyle(
                             color:FrontendConfigs.kPrimaryColor,
                             fontWeight: FontWeight.w600,

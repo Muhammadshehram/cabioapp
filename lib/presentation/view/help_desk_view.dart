@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:riding_app/infrastructure/models/contact_us.dart';
@@ -28,7 +29,7 @@ class _ContactUsViewState extends State<ContactUsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: customAppBar(context, text: 'Help Desk', showText: true),
+      appBar: customAppBar(context, text: 'Help Desk'.tr(), showText: true),
       body: LoadingOverlay(
         isLoading: isLoading,
         progressIndicator: ProcessingWidget(),
@@ -42,7 +43,7 @@ class _ContactUsViewState extends State<ContactUsView> {
                   height: 15,
                 ),
                 CustomTextField(
-                  text: 'Name',
+                  text: 'Name'.tr(),
                   controller: nameController,
                   icon: '',
                   onTap: () {},
@@ -53,7 +54,7 @@ class _ContactUsViewState extends State<ContactUsView> {
                   height: 10,
                 ),
                 CustomTextField(
-                  text: 'Contact Number',
+                  text: 'Contact Number'.tr(),
                   controller: phoneController,
                   icon: '',
                   onTap: () {},
@@ -64,7 +65,7 @@ class _ContactUsViewState extends State<ContactUsView> {
                   height: 10,
                 ),
                 CustomTextField(
-                  text: 'Subject',
+                  text: 'Subject'.tr(),
                   controller: subjectController,
                   icon: '',
                   onTap: () {},
@@ -75,7 +76,7 @@ class _ContactUsViewState extends State<ContactUsView> {
                   height: 10,
                 ),
                 CustomTextField(
-                  text: 'Query',
+                  text: 'Query'.tr(),
                   controller: descriptionController,
                   icon: '',
                   isSecure: false,
@@ -86,23 +87,23 @@ class _ContactUsViewState extends State<ContactUsView> {
                   height: 25,
                 ),
                 AppButton(
-                  btnLabel: "Submit",
+                  btnLabel: "Submit".tr(),
                   onPressed: () async {
                     if (nameController.text.isEmpty) {
-                      getFlushBar(context, title: "Name cannot be empty.");
+                      getFlushBar(context, title: "Name cannot be empty.".tr());
                       return;
                     }
                     if (phoneController.text.isEmpty) {
                       getFlushBar(context,
-                          title: "Phone Number cannot be empty.");
+                          title: "Phone Number cannot be empty.".tr());
                       return;
                     }
                     if (subjectController.text.isEmpty) {
-                      getFlushBar(context, title: "Subject cannot be empty.");
+                      getFlushBar(context, title: "Subject cannot be empty.".tr());
                       return;
                     }
                     if (descriptionController.text.isEmpty) {
-                      getFlushBar(context, title: "Description cannot be empty.");
+                      getFlushBar(context, title: "Description cannot be empty.".tr());
                       return;
                     }
                     try {
@@ -118,8 +119,8 @@ class _ContactUsViewState extends State<ContactUsView> {
                           .then((value) {
                         showNavigationDialog(context,
                             message:
-                                "Your query has been submitted successfully.",
-                            buttonText: "Okay", navigation: () {
+                                "Your query has been submitted successfully.".tr(),
+                            buttonText: "Okay".tr(), navigation: () {
                           Navigator.pop(context);
                           Navigator.pop(context);
                           // Navigator.pop(context);

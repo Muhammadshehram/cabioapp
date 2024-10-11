@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 import '../../../configuration/frontend_configs.dart';
@@ -17,20 +18,20 @@ class _OnBoardingViewState extends State<OnBoardingView> {
   final List<SliderPage> _pageList = [
     SliderPage(
       svg: 'assets/images/on_one.png',
-      body: 'We provide easy cab booking solutuin with ',
-      title: 'Easy booking',
-      subBody: ' reasonable price. ',
+      body: 'We provide easy cab booking solutuin with '.tr(),
+      title: 'Easy booking'.tr(),
+      subBody: ' reasonable price. '.tr(),
     ),
     SliderPage(
       svg: 'assets/images/on_two.png',
-      body: 'All of the drivers and their vehicles documents ',
-      title: 'Verified Drivers',
-      subBody: ' are verified by our system ',
+      body: 'All of the drivers and their vehicles documents '.tr(),
+      title: 'Verified Drivers'.tr(),
+      subBody: ' are verified by our system '.tr(),
     ),
     SliderPage(
       svg: 'assets/images/on_three.png',
-      body: 'Lets make your day great wth GILAR right now',
-      title: 'Lets Get Started',
+      body: 'Lets make your day great wth GILAR right now'.tr(),
+      title: 'Lets Get Started'.tr(),
       subBody: '',
     )
   ];
@@ -71,7 +72,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                           (route) => false);
                 },
                 child: CustomText(
-                  text: "Skip",
+                  text: "Skip".tr(),
                   color: FrontendConfigs.kPrimaryColor,
                   fontSize: 16,
                 )),
@@ -133,7 +134,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                     }
                     setState(() {});
                   },
-                  btnLabel: pageIndex <= 1 ? 'Next' : 'Get Started',
+                  btnLabel: pageIndex <= 1 ? 'Next'.tr() : 'Get Started'.tr(),
                 ),
                 const SizedBox(
                   height: 18,

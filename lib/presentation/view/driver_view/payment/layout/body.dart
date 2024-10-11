@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../configuration/frontend_configs.dart';
@@ -21,7 +22,7 @@ class PaymentBody extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  CustomText(text: "Total Amount"),
+                  CustomText(text: "Total Amount".tr()),
                   InkWell(
                     onTap:(){
                       addTolDialog(context);
@@ -36,14 +37,14 @@ class PaymentBody extends StatelessWidget {
                         const SizedBox(
                           width: 5,
                         ),
-                        CustomText(text: "Add Toll"),
+                        CustomText(text: "Add Toll".tr()),
                       ],
                     ),
                   ),
                 ],
               ),
               CustomText(
-                text: "\$30.00",
+                text: "\$30.00".tr(),
                 fontSize: 21,
                 fontWeight: FontWeight.w600,
               ),

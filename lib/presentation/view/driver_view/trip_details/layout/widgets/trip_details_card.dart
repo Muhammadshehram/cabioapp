@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:riding_app/configuration/frontend_configs.dart';
@@ -20,8 +21,8 @@ class RideSelectionCard extends StatelessWidget {
           children: [
             RideSelectionWidget(
               icon: 'assets/svg/pickup_icon.svg',
-              title: 'Pick up Location',
-              body: '089 Stark Gateway',
+              title: 'Pick up Location'.tr(),
+              body: '089 Stark Gateway'.tr(),
               onPressed: () {},
             ),
              Padding(
@@ -39,8 +40,8 @@ class RideSelectionCard extends StatelessWidget {
             ),
             RideSelectionWidget(
               icon: 'assets/svg/location_icon.svg',
-              title: 'Drop off Location',
-              body: '92676 Orion Meadows',
+              title: 'Drop off Location'.tr(),
+              body: '92676 Orion Meadows'.tr(),
               onPressed: () {},
             ),
           ],

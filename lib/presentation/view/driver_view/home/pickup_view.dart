@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -70,9 +71,13 @@ class _PickupViewState extends State<PickupView> {
       required double destLng}) async {
     print("Results");
     PolylineResult? result = await polylinePoints.getRouteBetweenCoordinates(
-      googleAPIKey,
-      PointLatLng(sourceLat, sourceLng),
-      PointLatLng(destLat, destLng),
+      googleApiKey: googleAPIKey,
+      // PointLatLng(sourceLat, sourceLng),
+      // PointLatLng(destLat, destLng),
+      request: PolylineRequest(
+          origin: PointLatLng(sourceLat, sourceLng),
+          destination: PointLatLng(destLat, destLng),
+          mode: TravelMode.driving),
     );
 
     print(result.status);
@@ -184,13 +189,16 @@ class _PickupViewState extends State<PickupView> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text("Ride has been cancelled by passenger."),
+                              Text("Ride has been cancelled by passenger.".tr()),
                               ElevatedButton(
                                   onPressed: () {
-                                    RiderServices().updateBusyStatus(model: RiderModel(
-                                      docId: user.getRiderDetails()!.docId.toString(),
-                                      isBusy: false
-                                    ));
+                                    RiderServices().updateBusyStatus(
+                                        model: RiderModel(
+                                            docId: user
+                                                .getRiderDetails()!
+                                                .docId
+                                                .toString(),
+                                            isBusy: false));
                                     Navigator.pushAndRemoveUntil(
                                         context,
                                         MaterialPageRoute(
@@ -198,7 +206,7 @@ class _PickupViewState extends State<PickupView> {
                                                 DriverHomeView()),
                                         (route) => false);
                                   },
-                                  child: Text("Okay"))
+                                  child: Text("Okay".tr()))
                             ],
                           ),
                         )
@@ -218,11 +226,12 @@ class _PickupViewState extends State<PickupView> {
                                               rideID:
                                                   rideModel.docId.toString(),
                                               isRider: true,
-                                          riderID: rideModel.riderId.toString(),
+                                              riderID:
+                                                  rideModel.riderId.toString(),
                                             )));
                               },
                               child: Text(
-                                "Cancel",
+                                "Cancel".tr(),
                                 style: TextStyle(
                                     color: Colors.black,
                                     fontWeight: FontWeight.bold),
@@ -263,13 +272,13 @@ class _PickupViewState extends State<PickupView> {
                                         rideModel.fromLng!.toDouble());
                                   }
                                 },
-                                label: Text("Navigate"),
+                                label: Text("Navigate".tr()),
                                 icon: Icon(CupertinoIcons.location_fill),
                               ),
                             ),
                             SlidingUpPanel(
                               minHeight: 370,
-                              maxHeight: 370,
+                              maxHeight: 420,
                               borderRadius: const BorderRadius.only(
                                   topLeft: Radius.circular(12),
                                   topRight: Radius.circular(12)),
@@ -305,12 +314,12 @@ class _PickupViewState extends State<PickupView> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         CustomText(
-                                          text: "Okab Riders",
+                                          text: "Okab Riders".tr(),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600,
                                         ),
                                         CustomText(
-                                            text: "3 min",
+                                            text: "3 min".tr(),
                                             color: FrontendConfigs.kIconColor,
                                             fontSize: 14,
                                             fontWeight: FontWeight.w600)
@@ -394,8 +403,8 @@ class _PickupViewState extends State<PickupView> {
                                                             isBusy: false));
                                                 showNavigationDialog(context,
                                                     message:
-                                                        "Ride has been completed successfully.",
-                                                    buttonText: "Okay",
+                                                        "Ride has been completed successfully.".tr(),
+                                                    buttonText: "Okay".tr(),
                                                     navigation: () {
                                                   Navigator.pushAndRemoveUntil(
                                                       context,
@@ -418,8 +427,8 @@ class _PickupViewState extends State<PickupView> {
                                           }
                                         },
                                         btnLabel: rideModel.isArrived == true
-                                            ? "Finish this Ride"
-                                            : "Start Ride"),
+                                            ? "Finish this Ride".tr()
+                                            : "Start Ride".tr()),
                                   ],
                                 ),
                               ),

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import 'package:pinput/pinput.dart';
@@ -43,14 +44,14 @@ class OTPBody extends StatelessWidget {
               const SizedBox(height:16,),
               RichText(
                   text:  TextSpan(
-                      text: "Be your own ",
+                      text: "Be your own ".tr(),
                       style: TextStyle(
                           color: Color(0xff2F2E41),
                           fontWeight: FontWeight.w400,
                           letterSpacing:1.2,
                           fontSize: 15),children: [
                     TextSpan(
-                      text: "Ride.",
+                      text: "Ride.".tr(),
                       style: TextStyle(
                           color: FrontendConfigs.kPrimaryColor,
                           fontWeight: FontWeight.w600,
@@ -60,7 +61,7 @@ class OTPBody extends StatelessWidget {
               Row(
                 mainAxisAlignment:MainAxisAlignment.start,
                 children: [
-                  CustomText(text: 'Please type the verification code sent to \n+92 3********42  '),
+                  CustomText(text: 'Please type the verification code sent to \n+92 3********42  '.tr()),
                 ],
               ),
               const SizedBox(height:16,),
@@ -68,9 +69,9 @@ class OTPBody extends StatelessWidget {
                 child: Pinput(
                   controller: pinController,
                   focusNode: focusNode,
-                  androidSmsAutofillMethod:
-                  AndroidSmsAutofillMethod.smsUserConsentApi,
-                  listenForMultipleSmsOnAndroid: true,
+                  // androidSmsAutofillMethod:
+                  // AndroidSmsAutofillMethod.smsUserConsentApi,
+                  // listenForMultipleSmsOnAndroid: true,
                   defaultPinTheme: defaultPinTheme,
                   validator: (value) {
                     return value == '2222' ? null : '';
@@ -112,7 +113,7 @@ class OTPBody extends StatelessWidget {
               const SizedBox(height:34,),
               RichText(
                   text:  TextSpan(
-                      text: "Click Here",
+                      text: "Click Here".tr(),
                       style: TextStyle(
                         color: FrontendConfigs.kPrimaryColor,
                         fontWeight: FontWeight.w600,
@@ -121,7 +122,7 @@ class OTPBody extends StatelessWidget {
                       ),
                       children:   [
                         TextSpan(
-                            text: " to resend code in 50s",
+                            text: " to resend code in 50s".tr(),
                             style: TextStyle(
                               color: FrontendConfigs.kPrimaryColor,
                               fontWeight: FontWeight.w400,
@@ -132,7 +133,7 @@ class OTPBody extends StatelessWidget {
               const SizedBox(height:44,),
               AppButton(onPressed: (){
                 Navigator.push(context, MaterialPageRoute(builder: (context)=>const VerifiedView()));
-              }, btnLabel:'Submit')
+              }, btnLabel:'Submit'.tr())
             ],
           ),
         ),

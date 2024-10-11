@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -20,7 +21,7 @@ class TermsAndConditionState extends State<TermsAndCondition> {
     return Scaffold(
       body: Column(
         children: [
-          customAppBar(context,text: "Terms & Conditions",showText: true),
+          customAppBar(context,text: "Terms & Conditions".tr(),showText: true),
           const SizedBox(
             height: 10,
           ),

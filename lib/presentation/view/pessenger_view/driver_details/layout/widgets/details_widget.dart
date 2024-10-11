@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/infrastructure/models/rider.dart';
@@ -62,11 +63,11 @@ class DriverDetailsWidget extends StatelessWidget {
                                   fontWeight: FontWeight.w600,
                                 )
                               else
-                                CustomText(text: 'Calculating..')
+                                CustomText(text: 'Calculating..'.tr())
                             else
-                              CustomText(text: 'N/A'),
+                              CustomText(text: 'N/A'.tr()),
                             CustomText(
-                              text: 'Rating',
+                              text: 'Rating'.tr(),
                               color: FrontendConfigs.kIconColor,
                             ),
                           ],
@@ -87,7 +88,7 @@ class DriverDetailsWidget extends StatelessWidget {
                               fontWeight: FontWeight.w600,
                             ),
                             CustomText(
-                              text: 'Trips',
+                              text: 'Trips'.tr(),
                               color: FrontendConfigs.kIconColor,
                             ),
                           ],
@@ -113,7 +114,7 @@ class DriverDetailsWidget extends StatelessWidget {
                               fontWeight: FontWeight.w600,
                             ),
                             CustomText(
-                              text: 'Days',
+                              text: 'Days'.tr(),
                               color: FrontendConfigs.kIconColor,
                             ),
                           ],

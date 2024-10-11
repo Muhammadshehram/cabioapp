@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
@@ -29,11 +30,11 @@ class ChatViewBody extends StatefulWidget {
 TextEditingController _controller = TextEditingController();
 final List<Message> messages = [
   Message(0,
-      "But I may not go if the weather is bad. So lets see the weather condition 😀"),
-  Message(1, "I suppose I am."),
+      "But I may not go if the weather is bad. So lets see the weather condition 😀".tr()),
+  Message(1, "I suppose I am.".tr()),
   Message(2,
-      "But I may not go if the weather is bad. So lets see the weather condition 😀"),
-  Message(3, "I suppose I am."),
+      "But I may not go if the weather is bad. So lets see the weather condition 😀".tr()),
+  Message(3, "I suppose I am.".tr()),
 ];
 
 class _ChatViewBodyState extends State<ChatViewBody> {
@@ -105,7 +106,7 @@ class _ChatViewBodyState extends State<ChatViewBody> {
               child: TextField(
                 textInputAction: TextInputAction.send,
                 controller: _controller,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                     contentPadding: EdgeInsets.symmetric(
                       vertical: 10.0,
                       horizontal: 20.0,
@@ -113,7 +114,7 @@ class _ChatViewBodyState extends State<ChatViewBody> {
                     border: OutlineInputBorder(
                       borderSide: BorderSide.none,
                     ),
-                    hintText: "Write your message here....",
+                    hintText: "Write your message here....".tr(),
                     hintStyle: TextStyle(
                       fontSize: 10,
                       fontFamily: 'Poppins',
@@ -133,7 +134,7 @@ class _ChatViewBodyState extends State<ChatViewBody> {
               color: Theme.of(context).primaryColor,
               onPressed: () async {
                 if (_controller.text.isEmpty) {
-                  getFlushBar(context, title: "Message cannot be empty.");
+                  getFlushBar(context, title: "Message cannot be empty.".tr());
                   return;
                 }
                 try {
@@ -157,8 +158,8 @@ class _ChatViewBodyState extends State<ChatViewBody> {
                       docID: widget.isRider
                           ? user.getRiderDetails()!.docId.toString()
                           : user.getUserDetails()!.docId.toString(),
-                      body: "You have new message to see.",
-                      title: "Message Update!");
+                      body: "You have new message to see.".tr(),
+                      title: "Message Update!".tr());
                   _controller.clear();
                 } catch (e) {
                   getFlushBar(context, title: e.toString());

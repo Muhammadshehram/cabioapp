@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -99,7 +100,7 @@ class _BottomNavBarViewState extends State<BottomNavBarView> {
                       : FrontendConfigs.kIconColor,
                 ),
               ),
-              label: "Home"),
+              label: "Home".tr()),
           BottomNavigationBarItem(
               icon: Padding(
                 padding: const EdgeInsets.only(bottom: 3),
@@ -112,7 +113,7 @@ class _BottomNavBarViewState extends State<BottomNavBarView> {
                       : FrontendConfigs.kIconColor,
                 ),
               ),
-              label: "History"),
+              label: "History".tr()),
           BottomNavigationBarItem(
               icon: Padding(
                 padding: const EdgeInsets.only(bottom: 3),
@@ -125,7 +126,7 @@ class _BottomNavBarViewState extends State<BottomNavBarView> {
                   width: 18,
                 ),
               ),
-              label: "Profile"),
+              label: "Profile".tr()),
         ],
       ),
     );

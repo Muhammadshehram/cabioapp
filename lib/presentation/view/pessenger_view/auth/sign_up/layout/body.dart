@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
@@ -74,10 +75,28 @@ class _SignUpBodyState extends State<SignUpBody> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Create your \nAccount",
-                  style: FrontendConfigs.kHeadingStyle,
-                ),
+                // Text(
+                //   "Create your \nAccount".tr(),
+                //   style: FrontendConfigs.kHeadingStyle,
+                // ),
+                context.locale.languageCode != "en"
+                    ? Text(
+                        "Create your Account".tr(),
+                        style: FrontendConfigs.kHeadingStyle,
+                      )
+                    : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Create your ".tr(),
+                            style: FrontendConfigs.kHeadingStyle,
+                          ),
+                          Text(
+                            "Account".tr(),
+                            style: FrontendConfigs.kHeadingStyle,
+                          )
+                        ],
+                      ),
                 const SizedBox(
                   height: 30,
                 ),
@@ -85,7 +104,7 @@ class _SignUpBodyState extends State<SignUpBody> {
                     isSecure: false,
                     controller: _nameController,
                     icon: "assets/svg/person_icon.svg",
-                    text: 'Full Name',
+                    text: 'Full Name'.tr(),
                     onTap: () {},
                     keyBoardType: TextInputType.emailAddress),
                 const SizedBox(
@@ -95,7 +114,7 @@ class _SignUpBodyState extends State<SignUpBody> {
                     isSecure: false,
                     controller: _emailController,
                     icon: "assets/svg/email_icon.svg",
-                    text: 'Email',
+                    text: 'Email'.tr(),
                     onTap: () {},
                     keyBoardType: TextInputType.emailAddress),
                 const SizedBox(
@@ -105,7 +124,7 @@ class _SignUpBodyState extends State<SignUpBody> {
                     isSecure: false,
                     controller: _phoneNumberController,
                     icon: "assets/svg/phone.svg",
-                    text: 'Phone Number',
+                    text: 'Phone Number'.tr(),
                     onTap: () {},
                     keyBoardType: TextInputType.number),
                 const SizedBox(
@@ -118,7 +137,7 @@ class _SignUpBodyState extends State<SignUpBody> {
                 CustomTextField(
                   controller: _passwordController,
                   icon: "assets/svg/lock_icon.svg",
-                  text: 'Password',
+                  text: 'Password'.tr(),
                   onTap: () {},
                   keyBoardType: TextInputType.text,
                   isPassword: true,
@@ -128,7 +147,7 @@ class _SignUpBodyState extends State<SignUpBody> {
                 ),
                 CustomTextField(
                   icon: "assets/svg/lock_icon.svg",
-                  text: 'Confirm Password',
+                  text: 'Confirm Password'.tr(),
                   onTap: () {},
                   controller: _confirmPasswordController,
                   keyBoardType: TextInputType.text,
@@ -151,11 +170,12 @@ class _SignUpBodyState extends State<SignUpBody> {
                     Expanded(
                       child: new RichText(
                         text: new TextSpan(
-                          text: 'By creating account you need to accept our ',
+                          text: 'By creating account you need to accept our '
+                              .tr(),
                           style: DefaultTextStyle.of(context).style,
                           children: <TextSpan>[
                             new TextSpan(
-                                text: 'Terms & Conditions',
+                                text: 'Terms & Conditions'.tr(),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () {
                                     Navigator.push(
@@ -166,9 +186,9 @@ class _SignUpBodyState extends State<SignUpBody> {
                                   },
                                 style:
                                     new TextStyle(fontWeight: FontWeight.bold)),
-                            new TextSpan(text: ' & '),
+                            new TextSpan(text: ' & '.tr()),
                             new TextSpan(
-                                text: 'Privacy Policy.',
+                                text: 'Privacy Policy.'.tr(),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () {
                                     Navigator.push(
@@ -193,7 +213,7 @@ class _SignUpBodyState extends State<SignUpBody> {
                     //               builder: (context) => TermsAndCondition()));
                     //     },
                     //     child: Text(
-                    //         "By creating account you need to accept or terms and conditions."),
+                    //         "By creating account you need to accept or terms and conditions.".tr()),
                     //   ),
                     // )
                   ],
@@ -204,51 +224,56 @@ class _SignUpBodyState extends State<SignUpBody> {
                 AppButton(
                     onPressed: () {
                       if (_nameController.text.isEmpty) {
-                        getFlushBar(context, title: 'Name cannot be empty.');
+                        getFlushBar(context,
+                            title: 'Name cannot be empty.'.tr());
                         return;
                       }
                       if (_emailController.text.isEmpty) {
-                        getFlushBar(context, title: 'Email cannot be empty.');
+                        getFlushBar(context,
+                            title: 'Email cannot be empty.'.tr());
                         return;
                       }
                       if (_phoneNumberController.text.isEmpty) {
                         getFlushBar(context,
-                            title: 'Phone Number cannot be empty.');
+                            title: 'Phone Number cannot be empty.'.tr());
                         return;
                       }
                       if (_phoneNumberController.text.length != 11) {
                         getFlushBar(context,
-                            title: 'Kindly enter valid phone number.');
+                            title: 'Kindly enter valid phone number.'.tr());
                         return;
                       }
 
                       if (_selectedCity == null) {
-                        getFlushBar(context, title: "Kindly select your city.");
+                        getFlushBar(context,
+                            title: "Kindly select your city.".tr());
                         return;
                       }
                       if (_passwordController.text.isEmpty) {
                         getFlushBar(context,
-                            title: 'Password cannot be empty.');
+                            title: 'Password cannot be empty.'.tr());
                         return;
                       }
                       if (_confirmPasswordController.text.isEmpty) {
                         getFlushBar(context,
-                            title: 'Confirm Password cannot be empty.');
+                            title: 'Confirm Password cannot be empty.'.tr());
                         return;
                       }
                       if (_confirmPasswordController.text !=
                           _passwordController.text) {
-                        getFlushBar(context, title: 'Password does not match.');
+                        getFlushBar(context,
+                            title: 'Password does not match.'.tr());
                         return;
                       }
                       if (isChecked == false) {
                         getFlushBar(context,
-                            title: "Kindly accept our terms and conditions.");
+                            title:
+                                "Kindly accept our terms and conditions.".tr());
                         return;
                       }
                       _signUpUser(context: context, signUp: signUp);
                     },
-                    btnLabel: "Create Account"),
+                    btnLabel: "Create Account".tr()),
               ],
             ),
           ),
@@ -283,12 +308,13 @@ class _SignUpBodyState extends State<SignUpBody> {
       if (signUp.status == SignUpStatus.Registered) {
         showNavigationDialog(context,
             message:
-                "Thanks for registration on our system. You will receive a link in your email inbox. Kindly activate your email first in order to continue.",
-            buttonText: "Go to Login", navigation: () {
+                "Thanks for registration on our system. You will receive a link in your email inbox. Kindly activate your email first in order to continue."
+                    .tr(),
+            buttonText: "Go to Login".tr(), navigation: () {
           Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (context) => const PassengerLogInView()));
+                  builder: (context) => PassengerLogInView()));
         }, secondButtonText: "secondButtonText", showSecondButton: false);
       } else if (signUp.status == SignUpStatus.Failed) {
         showErrorDialog(context,
@@ -298,7 +324,7 @@ class _SignUpBodyState extends State<SignUpBody> {
     }).onError((error, stackTrace) {
       isLoading = false;
       setState(() {});
-      showErrorDialog(context, message: "An undefined error occurred.");
+      showErrorDialog(context, message: "An undefined error occurred.".tr());
     });
   }
 
@@ -310,6 +336,7 @@ class _SignUpBodyState extends State<SignUpBody> {
           borderRadius: BorderRadius.circular(5),
         ),
         child: DropdownButton(
+          dropdownColor: Colors.white,
           padding: EdgeInsets.zero,
           isExpanded: true,
           underline: const SizedBox(),
@@ -327,7 +354,7 @@ class _SignUpBodyState extends State<SignUpBody> {
                 padding: const EdgeInsets.symmetric(horizontal: 10.0),
                 child: Center(
                   child: Text(
-                    "Select City",
+                    "Select City".tr(),
                     style: TextStyle(
                         fontSize: 16,
                         color: FrontendConfigs.kIconColor,
@@ -353,7 +380,7 @@ class _SignUpBodyState extends State<SignUpBody> {
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text(
-                    valueItem.name.toString(),
+                    valueItem.name.toString().tr(),
                     style: TextStyle(
                       color: FrontendConfigs.kIconColor,
                       fontSize: 14,

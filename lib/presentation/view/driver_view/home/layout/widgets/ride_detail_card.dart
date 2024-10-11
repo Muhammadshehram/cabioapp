@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
@@ -46,14 +47,14 @@ class _RideDetailsCardState extends State<RideDetailsCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomText(
-                text: "Customer Details",
+                text: "Customer Details".tr(),
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
               Row(
                 children: [
                   CustomText(
-                    text: "Name: ",
+                    text: "Name: ".tr(),
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
@@ -67,7 +68,7 @@ class _RideDetailsCardState extends State<RideDetailsCard> {
               Row(
                 children: [
                   CustomText(
-                    text: "Phone Number: ",
+                    text: "Phone Number: ".tr(),
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
@@ -80,7 +81,7 @@ class _RideDetailsCardState extends State<RideDetailsCard> {
               ),
               Divider(),
               CustomText(
-                text: "Address Details",
+                text: "Address Details".tr(),
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
@@ -91,7 +92,7 @@ class _RideDetailsCardState extends State<RideDetailsCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CustomText(
-                    text: "PickUp Location: ",
+                    text: "PickUp Location: ".tr(),
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
@@ -109,7 +110,7 @@ class _RideDetailsCardState extends State<RideDetailsCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CustomText(
-                    text: "Drop Off Location: ",
+                    text: "Drop Off Location: ".tr(),
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
@@ -125,19 +126,19 @@ class _RideDetailsCardState extends State<RideDetailsCard> {
                 height: 8,
               ),
               CustomText(
-                text: "Ride Details",
+                text: "Ride Details".tr(),
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
               Row(
                 children: [
                   CustomText(
-                    text: "Distance: ",
+                    text: "Distance: ".tr(),
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
                   CustomText(
-                    text: widget.model.distance.toString() + " Km",
+                    text: widget.model.distance.toString() + " Km".tr(),
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                   ),
@@ -146,12 +147,12 @@ class _RideDetailsCardState extends State<RideDetailsCard> {
               Row(
                 children: [
                   CustomText(
-                    text: "Charges: ",
+                    text: "Charges: ".tr(),
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
                   CustomText(
-                    text: "PKR: " + widget.model.amount.toString() + "/-",
+                    text: "PKR: ".tr() + widget.model.amount.toString() + "/-",
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                   ),
@@ -179,7 +180,7 @@ class _RideDetailsCardState extends State<RideDetailsCard> {
                             color: const Color(0xff252525).withOpacity(0.15)),
                         child: Center(
                           child: CustomText(
-                            text: 'Reject',
+                            text: 'Reject'.tr(),
                           ),
                         ),
                       ),
@@ -199,7 +200,7 @@ class _RideDetailsCardState extends State<RideDetailsCard> {
                         ),
                         child: Center(
                             child: CustomText(
-                          text: 'Accept',
+                          text: 'Accept'.tr(),
                           color: Colors.white,
                         )),
                       ),

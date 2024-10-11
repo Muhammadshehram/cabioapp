@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -120,7 +121,7 @@ class DriverArrivingBodyState extends State<DriverArrivingBody> {
                       model: GroupModel(
                         dealId: rideModel.docId.toString(),
                         lastMessage: "",
-                        name: "Group Chat",
+                        name: "Group Chat".tr(),
                         users: [
                           rideModel.userId.toString(),
                           rideModel.riderId.toString()
@@ -168,7 +169,7 @@ class DriverArrivingBodyState extends State<DriverArrivingBody> {
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Text("Ride has been cancelled by rider."),
+                                    Text("Ride has been cancelled by rider.".tr()),
                                     ElevatedButton(
                                         onPressed: () {
                                           Navigator.pushAndRemoveUntil(
@@ -178,7 +179,7 @@ class DriverArrivingBodyState extends State<DriverArrivingBody> {
                                                       BottomNavBarView()),
                                               (route) => false);
                                         },
-                                        child: Text("Okay"))
+                                        child: Text("Okay".tr()))
                                   ],
                                 ),
                               )
@@ -237,12 +238,12 @@ class DriverArrivingBodyState extends State<DriverArrivingBody> {
                                               MainAxisAlignment.spaceBetween,
                                           children: [
                                             CustomText(
-                                              text: "Driver is arriving...",
+                                              text: "Driver is arriving...".tr(),
                                               fontSize: 14,
                                               fontWeight: FontWeight.w600,
                                             ),
                                             CustomText(
-                                                text: "3 min",
+                                                text: "3 min".tr(),
                                                 color:
                                                     FrontendConfigs.kIconColor,
                                                 fontSize: 14,

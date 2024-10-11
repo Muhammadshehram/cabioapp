@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:country_calling_code_picker/country.dart';
 import 'package:country_calling_code_picker/country_code_picker.dart';
 import 'package:country_calling_code_picker/functions.dart';
@@ -42,7 +43,7 @@ class _VerifyNumberBodyState extends State<VerifyNumberBody> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Phone \nVerification",
+                "Phone \nVerification".tr(),
                 style: FrontendConfigs.kHeadingStyle,
               ),
               const SizedBox(
@@ -63,7 +64,7 @@ class _VerifyNumberBodyState extends State<VerifyNumberBody> {
                   keyboardType: TextInputType.number,
                   controller: _countryController,
                   decoration: InputDecoration(
-                    hintText: "Phone Number",
+                    hintText: "Phone Number".tr(),
                     hintStyle: TextStyle(
                         color: FrontendConfigs.kIconColor,
                         fontSize: 14,
@@ -122,7 +123,7 @@ class _VerifyNumberBodyState extends State<VerifyNumberBody> {
                     Navigator.push(context,
                         MaterialPageRoute(builder: (context) => const OTPView()));
                   },
-                  btnLabel: "Verify Number")
+                  btnLabel: "Verify Number".tr())
             ],
           ),
         ),

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:riding_app/configuration/frontend_configs.dart';
 
@@ -68,7 +69,7 @@ class ProfileCardWidget extends StatelessWidget {
                     color:FrontendConfigs.kPrimaryColor),
                 child: Center(
                     child: CustomText(
-                  text: '4',
+                  text: '4'.tr(),
                   color: Colors.white,
                       fontSize:10,
                 )),

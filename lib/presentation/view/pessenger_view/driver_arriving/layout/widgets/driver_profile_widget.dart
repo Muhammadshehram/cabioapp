@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../../configuration/frontend_configs.dart';
@@ -24,13 +25,13 @@ class ProfileWidget extends StatelessWidget {
               crossAxisAlignment:CrossAxisAlignment.start,
               children: [
                 CustomText(
-                  text: "Daniel Austin",
+                  text: "Daniel Austin".tr(),
                   color: const Color(0xff3F3D56),
                   fontWeight:FontWeight.w600,
                 ),
                 const SizedBox(height:3,),
                 CustomText(
-                  text: "Mercedes Benz E-Class",
+                  text: "Mercedes Benz E-Class".tr(),
                   color: FrontendConfigs.kIconColor,
                 ),
               ],
@@ -44,11 +45,11 @@ class ProfileWidget extends StatelessWidget {
               children: [
                 SvgPicture.asset("assets/svg/star_icon.svg"),
                 const SizedBox(width:3,),
-                CustomText(text: '4.9')
+                CustomText(text: '4.9'.tr())
               ],
             ),
             const SizedBox(height:3,),
-            CustomText(text: 'HAX-234')
+            CustomText(text: 'HAX-234'.tr())
           ],)
         ],)
       ],

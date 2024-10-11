@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loading_overlay/loading_overlay.dart';
@@ -53,6 +54,7 @@ class _UpdateProfileViewBodyState extends State<UpdateProfileViewBody> {
   @override
   Widget build(BuildContext context) {
     var user = Provider.of<UserProvider>(context);
+    var code = context.locale.languageCode;
     return LoadingOverlay(
       isLoading: isLoading,
       progressIndicator: const ProcessingWidget(),
@@ -64,10 +66,24 @@ class _UpdateProfileViewBodyState extends State<UpdateProfileViewBody> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Update your \nProfile",
-                  style: FrontendConfigs.kHeadingStyle,
-                ),
+                code != "en"
+                    ? Text(
+                        "Update your Profile".tr(),
+                        style: FrontendConfigs.kHeadingStyle,
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Update your",
+                            style: FrontendConfigs.kHeadingStyle,
+                          ),
+                          Text(
+                            "Profile",
+                            style: FrontendConfigs.kHeadingStyle,
+                          ),
+                        ],
+                      ),
                 const SizedBox(
                   height: 30,
                 ),
@@ -140,7 +156,7 @@ class _UpdateProfileViewBodyState extends State<UpdateProfileViewBody> {
                     isSecure: false,
                     controller: _nameController,
                     icon: "assets/svg/person_icon.svg",
-                    text: 'Full Name',
+                    text: 'Full Name'.tr(),
                     onTap: () {},
                     keyBoardType: TextInputType.emailAddress),
                 const SizedBox(
@@ -150,7 +166,7 @@ class _UpdateProfileViewBodyState extends State<UpdateProfileViewBody> {
                     isSecure: false,
                     controller: _phoneNumberController,
                     icon: "assets/svg/phone.svg",
-                    text: 'Phone Number',
+                    text: 'Phone Number'.tr(),
                     onTap: () {},
                     keyBoardType: TextInputType.number),
                 const SizedBox(
@@ -159,17 +175,18 @@ class _UpdateProfileViewBodyState extends State<UpdateProfileViewBody> {
                 AppButton(
                     onPressed: () async {
                       if (_nameController.text.isEmpty) {
-                        getFlushBar(context, title: 'Name cannot be empty.');
+                        getFlushBar(context,
+                            title: 'Name cannot be empty.'.tr());
                         return;
                       }
                       if (_phoneNumberController.text.isEmpty) {
                         getFlushBar(context,
-                            title: 'Phone Number cannot be empty.');
+                            title: 'Phone Number cannot be empty.'.tr());
                         return;
                       }
                       if (_phoneNumberController.text.length != 11) {
                         getFlushBar(context,
-                            title: 'Kindly enter valid phone number.');
+                            title: 'Kindly enter valid phone number.'.tr());
                         return;
                       }
 
@@ -197,8 +214,9 @@ class _UpdateProfileViewBodyState extends State<UpdateProfileViewBody> {
                               user.saveUserDetails(value);
                               showNavigationDialog(context,
                                   message:
-                                      "Profile has been updated successfully.",
-                                  buttonText: "Okay", navigation: () {
+                                      "Profile has been updated successfully."
+                                          .tr(),
+                                  buttonText: "Okay".tr(), navigation: () {
                                 Navigator.pop(context);
                                 Navigator.pop(context);
                               },
@@ -214,7 +232,7 @@ class _UpdateProfileViewBodyState extends State<UpdateProfileViewBody> {
                         setState(() {});
                       }
                     },
-                    btnLabel: "Update Profile"),
+                    btnLabel: "Update Profile".tr()),
               ],
             ),
           ),

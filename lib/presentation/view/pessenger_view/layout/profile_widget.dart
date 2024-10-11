@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -122,9 +123,9 @@ class ProfileWidget extends StatelessWidget {
                                               else
 
                                                 CustomText(
-                                                    text: 'Calculating..')
+                                                    text: 'Calculating..'.tr())
                                             else
-                                              CustomText(text: 'N/A')
+                                              CustomText(text: 'N/A'.tr())
                                           ],
                                         ),
                                         const SizedBox(

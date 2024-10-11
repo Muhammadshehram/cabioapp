@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:riding_app/configuration/frontend_configs.dart';
 
@@ -27,17 +28,14 @@ class SelectModeBody extends StatelessWidget {
               decoration: const BoxDecoration(),
             )),
         Positioned.fill(
-          child:Container(
-            decoration:BoxDecoration(
-              gradient:LinearGradient(colors: [
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [
                 FrontendConfigs.kPrimaryColor.withOpacity(0.05),
                 FrontendConfigs.kPrimaryColor.withOpacity(0.5),
-              ],
-                begin:Alignment.topCenter,
-                end:Alignment.bottomCenter
-              ),
+              ], begin: Alignment.topCenter, end: Alignment.bottomCenter),
             ),
-          ) ,
+          ),
         ),
         Padding(
           padding: const EdgeInsets.all(18.0),
@@ -54,8 +52,8 @@ class SelectModeBody extends StatelessWidget {
                 height: 8,
               ),
               RichText(
-                  text: const TextSpan(
-                      text: "Welcome to",
+                  text: TextSpan(
+                      text: "Welcome to".tr(),
                       style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w400,
@@ -63,7 +61,7 @@ class SelectModeBody extends StatelessWidget {
                           fontSize: 16),
                       children: [
                     TextSpan(
-                      text: "App",
+                      text: "App".tr(),
                       style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
@@ -73,11 +71,20 @@ class SelectModeBody extends StatelessWidget {
               const SizedBox(
                 height: 18,
               ),
+              // CustomText(
+              //   text: "The best taxi booking app of the century to make \nyour day great".tr(),
+              //   color: Colors.white,
+              // ),
               CustomText(
-                text:
-                    "The best taxi booking app of the century to make \nyour day great",
+                text: "The best taxi booking app of the century to make ".tr(),
                 color: Colors.white,
               ),
+              context.locale.languageCode == "en"
+                  ? CustomText(
+                    text: "your day great".tr(),
+                    color: Colors.white,
+                  )
+                  : SizedBox(),
               const SizedBox(
                 height: 12,
               ),
@@ -86,11 +93,11 @@ class SelectModeBody extends StatelessWidget {
                   Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => const PassengerLogInView()));
+                          builder: (context) => PassengerLogInView()));
                 },
-                color:Colors.white.withOpacity(0.3),
-                borderColor:Colors.white,
-                btnLabel: "I’m a Passenger",
+                color: Colors.white.withOpacity(0.3),
+                borderColor: Colors.white,
+                btnLabel: "I’m a Passenger".tr(),
               ),
               const SizedBox(
                 height: 18,
@@ -100,11 +107,11 @@ class SelectModeBody extends StatelessWidget {
                   Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => const DriverLogInView()));
+                          builder: (context) => DriverLogInView()));
                 },
-                color:Colors.white.withOpacity(0.3),
-                borderColor:Colors.white,
-                btnLabel: "I’am a Driver",
+                color: Colors.white.withOpacity(0.3),
+                borderColor: Colors.white,
+                btnLabel: "I’am a Driver".tr(),
               )
             ],
           ),

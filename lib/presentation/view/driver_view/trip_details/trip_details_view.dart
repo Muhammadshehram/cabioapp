@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 
@@ -10,7 +11,7 @@ class TripDetailsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:customAppBar(context,showText:true,text:'Trip Detail'),
+      appBar:customAppBar(context,showText:true,text:'Trip Detail'.tr()),
       body:TripDetailsBody(),
     );
   }

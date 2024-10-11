@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
@@ -36,27 +37,27 @@ class _CancelRideBodyState extends State<CancelRideBody> {
   bool isLoading = false;
 
   List<String> reasons = [
-    "Captain ia too far away",
-    "I don't need a ride anymore.",
-    "Captain asked me to cancel.",
-    "I found another ride.",
-    "Car wasn't suitable.",
-    "Captain had low rating.",
-    "I wasn't ready.",
-    "I booked by mistake",
-    "Captain not moving.",
-    "I want to change my booking details",
-    "I couldn't contact the captain.",
-    "Captain couldn't find my location.",
-    "Other",
+    "Captain ia too far away".tr(),
+    "I don't need a ride anymore.".tr(),
+    "Captain asked me to cancel.".tr(),
+    "I found another ride.".tr(),
+    "Car wasn't suitable.".tr(),
+    "Captain had low rating.".tr(),
+    "I wasn't ready.".tr(),
+    "I booked by mistake".tr(),
+    "Captain not moving.".tr(),
+    "I want to change my booking details".tr(),
+    "I couldn't contact the captain.".tr(),
+    "Captain couldn't find my location.".tr(),
+    "Other".tr(),
   ];
   List<String> riderReasons = [
-    "Passenger is too far away.",
-    "Passenger is not responding.",
-    "Passenger asked me to cancel.",
-    "Passenger had low rating.",
-    "I wasn't ready.",
-    "Other",
+    "Passenger is too far away.".tr(),
+    "Passenger is not responding.".tr(),
+    "Passenger asked me to cancel.".tr(),
+    "Passenger had low rating.".tr(),
+    "I wasn't ready.".tr(),
+    "Other".tr(),
   ];
 
   String selectedReason = "";
@@ -76,10 +77,10 @@ class _CancelRideBodyState extends State<CancelRideBody> {
             SizedBox(
               height: 30,
             ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: 10.0),
               child: Text(
-                "Please select the reason of cancellation.",
+                "Please select the reason of cancellation.".tr(),
                 style: TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
@@ -89,10 +90,10 @@ class _CancelRideBodyState extends State<CancelRideBody> {
             SizedBox(
               height: 10,
             ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: 10.0),
               child: Text(
-                "Help us understand what's happening with this ride. How would you describe it?",
+                "Help us understand what's happening with this ride. How would you describe it?".tr(),
                 style: TextStyle(color: Colors.grey, fontSize: 14),
               ),
             ),
@@ -162,11 +163,11 @@ class _CancelRideBodyState extends State<CancelRideBody> {
             SizedBox(
               height: 10,
             ),
-            if (selectedReason == "Other")
+            if (selectedReason == "Other".tr())
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 18.0),
                 child: CustomTextField(
-                  text: 'Kindly provide reason...',
+                  text: 'Kindly provide reason...'.tr(),
                   keyBoardType: TextInputType.text,
                   isPassword: false,
                   isSecure: false,
@@ -181,15 +182,15 @@ class _CancelRideBodyState extends State<CancelRideBody> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18.0),
               child: AppButton(
-                btnLabel: 'Submit Report',
+                btnLabel: 'Submit Report'.tr(),
                 onPressed: () async {
                   if (selectedReason == "") {
-                    getFlushBar(context, title: "Kindly select reason.");
+                    getFlushBar(context, title: "Kindly select reason.".tr());
                     return;
                   }
-                  if (selectedReason == "Other") {
+                  if (selectedReason == "Other".tr()) {
                     if (controller.text.isEmpty) {
-                      getFlushBar(context, title: "Kindly write reason.");
+                      getFlushBar(context, title: "Kindly write reason.".tr());
                       return;
                     }
                   }
@@ -213,8 +214,8 @@ class _CancelRideBodyState extends State<CancelRideBody> {
                                   rideID: ""))
                           .then((value) {
                         showNavigationDialog(context,
-                            message: "Ride has been cancelled successfully.",
-                            buttonText: "Okay", navigation: () {
+                            message: "Ride has been cancelled successfully.".tr(),
+                            buttonText: "Okay".tr(), navigation: () {
                           if (widget.isRider) {
                             RiderServices().updateBusyStatus(
                                 model: RiderModel(

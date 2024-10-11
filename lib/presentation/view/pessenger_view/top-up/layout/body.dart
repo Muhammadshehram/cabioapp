@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../utils/utils.dart';
@@ -36,7 +37,7 @@ class _TopUpBodyState extends State<TopUpBody> {
                 height: 18,
               ),
               CustomText(
-                text: 'Enter the amount of top up',
+                text: 'Enter the amount of top up'.tr(),
                 fontSize: 14,
                 fontWeight: FontWeight.w300,
               ),
@@ -50,7 +51,7 @@ class _TopUpBodyState extends State<TopUpBody> {
                 keyboardType: TextInputType.number,
                 textAlign: TextAlign.center,
                 decoration: InputDecoration(
-                    hintText: '\$120',
+                    hintText: '\$120'.tr(),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(6),
                       borderSide:
@@ -123,7 +124,7 @@ class _TopUpBodyState extends State<TopUpBody> {
               //     );
               //   }),
               // )
-              AppButton(onPressed: () {}, btnLabel: "Continue")
+              AppButton(onPressed: () {}, btnLabel: "Continue".tr())
             ],
           ),
         ),

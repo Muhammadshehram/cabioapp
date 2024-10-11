@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
@@ -24,7 +25,7 @@ class DeleteAccountViewDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: Colors.white,
-        appBar: customAppBar(context, text: 'Delete Account', showText: true),
+        appBar: customAppBar(context, text: 'Delete Account'.tr(), showText: true),
         body: _getUI(context));
   }
 
@@ -36,15 +37,22 @@ class DeleteAccountViewDetails extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Deleting your Account",
+            "Deleting your Account".tr(),
             style: TextStyle(
                 color: Colors.black, fontWeight: FontWeight.bold, fontSize: 14),
           ),
           SizedBox(
             height: 30,
           ),
+          // Text(
+          //     "We'd hate to see you go, but if you are decided then here are few things you need to know.\n\nOnce your account is deleted, you can't reactive it, recover your data, or regain access. You'll need to set up a new account if you want to use Okab Rider again.".tr()),
           Text(
-              "We'd hate to see you go, but if you are decided then here are few things you need to know.\n\nOnce your account is deleted, you can't reactive it, recover your data, or regain access. You'll need to set up a new account if you want to use Okab Rider again."),
+              "We'd hate to see you go, but if you are decided then here are few things you need to know.".tr()),
+          SizedBox(
+            height: 30,
+          ),
+          Text(
+              "Once your account is deleted, you can't reactive it, recover your data, or regain access. You'll need to set up a new account if you want to use Okab Rider again.".tr()),
           SizedBox(
             height: 40,
           ),
@@ -55,7 +63,7 @@ class DeleteAccountViewDetails extends StatelessWidget {
                     MaterialPageRoute(
                         builder: (context) => DeleteAccountView()));
               },
-              btnLabel: 'Continue')
+              btnLabel: 'Continue'.tr())
         ],
       ),
     );
@@ -75,8 +83,8 @@ class DeleteAccountViewDetails extends StatelessWidget {
       prefs.clear();
       if (status.getStateStatus() == StateStatus.IsFree) {
         showNavigationDialog(context,
-            message: "Account has been deleted successfully.",
-            buttonText: "Okay", navigation: () {
+            message: "Account has been deleted successfully.".tr(),
+            buttonText: "Okay".tr(), navigation: () {
           Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(builder: (context) => SelectModeView()),

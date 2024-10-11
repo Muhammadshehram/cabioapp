@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 import 'dart:developer';
 import 'dart:ui' as ui;
@@ -190,7 +191,7 @@ class SearchingDrivingBodyState extends State<SearchingDrivingBody> {
                     height: 6,
                   ),
                   CustomText(
-                    text: "Searching Ride...",
+                    text: "Searching Ride...".tr(),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -198,7 +199,7 @@ class SearchingDrivingBodyState extends State<SearchingDrivingBody> {
                     height: 6,
                   ),
                   CustomText(
-                    text: "This may take a few seconds...",
+                    text: "This may take a few seconds...".tr(),
                     fontSize: 16,
                     fontWeight: FontWeight.w400,
                   ),
@@ -219,7 +220,7 @@ class SearchingDrivingBodyState extends State<SearchingDrivingBody> {
                                   riderID: "",
                                   rideID: widget.rideID.toString())));
                     },
-                    btnLabel: "Cancel Ride"),
+                    btnLabel: "Cancel Ride".tr()),
               ),
             ),
           ]);

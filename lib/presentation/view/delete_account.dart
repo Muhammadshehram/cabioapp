@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
@@ -23,7 +24,7 @@ class DeleteAccountView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: Colors.white,
-        appBar: customAppBar(context, text: 'Delete Account', showText: true),
+        appBar: customAppBar(context, text: 'Delete Account'.tr(), showText: true),
         body: _getUI(context));
   }
 
@@ -46,7 +47,7 @@ class DeleteAccountView extends StatelessWidget {
               CustomTextField(
                 controller: _controller,
                 icon: "assets/svg/lock_icon.svg",
-                text: 'Password',
+                text: 'Password'.tr(),
                 onTap: () {},
                 keyBoardType: TextInputType.text,
                 isPassword: true,
@@ -57,13 +58,13 @@ class DeleteAccountView extends StatelessWidget {
               AppButton(
                   onPressed: () {
                     if (_controller.text.isEmpty) {
-                      getFlushBar(context, title: "Password cannot be empty.");
+                      getFlushBar(context, title: "Password cannot be empty.".tr());
                       return;
                     }
 
                     _forgotPassword(context);
                   },
-                  btnLabel: 'Delete Account'),
+                  btnLabel: 'Delete Account'.tr()),
               SizedBox(
                 height: 30,
               ),
@@ -88,8 +89,8 @@ class DeleteAccountView extends StatelessWidget {
       prefs.clear();
       if (status.getStateStatus() == StateStatus.IsFree) {
         showNavigationDialog(context,
-            message: "Account has been deleted successfully.",
-            buttonText: "Okay", navigation: () {
+            message: "Account has been deleted successfully.".tr(),
+            buttonText: "Okay".tr(), navigation: () {
           Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(builder: (context) => SelectModeView()),

@@ -1,4 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../../configuration/frontend_configs.dart';
@@ -16,7 +18,7 @@ class ProfileView extends StatelessWidget {
         elevation: 0,
         leading: SizedBox(),
         title: CustomText(
-          text: 'My Profile',
+          text: 'My Profile'.tr(),
           fontSize: 16,
           color: FrontendConfigs.kPrimaryColor,
         ),

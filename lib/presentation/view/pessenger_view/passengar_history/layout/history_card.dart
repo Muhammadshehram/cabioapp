@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +26,7 @@ class _HistoryCardState extends State<HistoryCard> {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: FrontendConfigs.kAuthColor,
       shape: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6), borderSide: BorderSide.none),
       child: Padding(
@@ -69,7 +71,7 @@ class _HistoryCardState extends State<HistoryCard> {
                         children: [
                           CustomText(
                             text: widget.model.riderName.toString() == ""
-                                ? 'N/A'
+                                ? 'N/A'.tr()
                                 : widget.model.riderName.toString(),
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -104,8 +106,8 @@ class _HistoryCardState extends State<HistoryCard> {
                         children: [
                           Text(
                             widget.model.isCompleted == true
-                                ? "Completed"
-                                : "Cancelled",
+                                ? "Completed".tr()
+                                : "Cancelled".tr(),
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w400,
@@ -155,9 +157,17 @@ class _HistoryCardState extends State<HistoryCard> {
                               const SizedBox(
                                 width: 10,
                               ),
-                              CustomText(
-                                text: "${widget.model.distance.toString()} km",
-                                fontWeight: FontWeight.w600,
+                              Row(
+                                children: [
+                                  CustomText(
+                                    text: "${widget.model.distance.toString()}",
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  CustomText(
+                                    text: "km".tr(),
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ],
                               )
                             ],
                           ),
@@ -169,7 +179,12 @@ class _HistoryCardState extends State<HistoryCard> {
                               ),
                               CustomText(
                                 text:
-                                    "${widget.model.travelTime.toString()} mins",
+                                    "${widget.model.travelTime.toString()} ",
+                                fontWeight: FontWeight.w600,
+                              ),
+                              CustomText(
+                                text:
+                                "mins".tr(),
                                 fontWeight: FontWeight.w600,
                               )
                             ],
@@ -184,7 +199,11 @@ class _HistoryCardState extends State<HistoryCard> {
                                 width: 10,
                               ),
                               CustomText(
-                                text: "PKR ${widget.model.amount.toString()}",
+                                text: "PKR ".tr(),
+                                fontWeight: FontWeight.w600,
+                              ),
+                              CustomText(
+                                text: "${widget.model.amount.toString()}",
                                 fontWeight: FontWeight.w600,
                               )
                             ],
@@ -198,7 +217,7 @@ class _HistoryCardState extends State<HistoryCard> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           CustomText(
-                            text: 'Date & Time',
+                            text: 'Date & Time'.tr(),
                             color: FrontendConfigs.kIconColor,
                           ),
                           CustomText(
@@ -219,7 +238,7 @@ class _HistoryCardState extends State<HistoryCard> {
                       ),
                       RideSelectionWidget(
                         icon: 'assets/svg/pickup_icon.svg',
-                        title: 'Pick up Location',
+                        title: 'Pick up Location'.tr(),
                         showTrailing: false,
                         body: widget.model.from.toString(),
                         onPressed: () {},
@@ -239,7 +258,7 @@ class _HistoryCardState extends State<HistoryCard> {
                       ),
                       RideSelectionWidget(
                         icon: 'assets/svg/location_icon.svg',
-                        title: 'Drop off Location',
+                        title: 'Drop off Location'.tr(),
                         body: widget.model.to.toString(),
                         showTrailing: false,
                         onPressed: () {},

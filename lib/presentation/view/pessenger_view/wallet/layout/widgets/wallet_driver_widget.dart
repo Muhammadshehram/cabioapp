@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -55,14 +56,14 @@ class WalletDriverWidget extends StatelessWidget {
           children: [
             Row(
               children: [
-                CustomText(text: "          \$10.00",fontSize:16,fontWeight:FontWeight.w600,),
+                CustomText(text: "          \$10.00".tr(),fontSize:16,fontWeight:FontWeight.w600,),
               ],
             ),
             const SizedBox(height:5,),
             Row(
               children: [
                 CustomText(
-                  text: 'Taxi Expenses',
+                  text: 'Taxi Expenses'.tr(),
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),

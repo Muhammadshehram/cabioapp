@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -11,7 +12,7 @@ Future showErrorDialog(
       builder: (context) {
         return CupertinoAlertDialog(
           title: Text(
-            "Alert!",
+            "Alert!".tr(),
             style: TextStyle(color: Colors.red),
           ),
           content: Text(message),
@@ -20,7 +21,7 @@ Future showErrorDialog(
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: Text("Okay"))
+                child: Text("Okay".tr()))
           ],
         );
       });

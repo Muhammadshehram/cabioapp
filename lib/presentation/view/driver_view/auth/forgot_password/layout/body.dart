@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:loading_overlay/loading_overlay.dart';
 import 'package:provider/provider.dart';
@@ -35,7 +36,7 @@ class ForgotPasswordViewBody extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Reset Password",
+                  "Reset Password".tr(),
                   style: FrontendConfigs.kHeadingStyle,
                 ),
                 const SizedBox(
@@ -45,7 +46,7 @@ class ForgotPasswordViewBody extends StatelessWidget {
                     isSecure: false,
                     controller: _emailController,
                     icon: "assets/svg/email_icon.svg",
-                    text: 'Email',
+                    text: 'Email'.tr(),
                     onTap: () {},
                     keyBoardType: TextInputType.emailAddress),
                 const SizedBox(
@@ -54,13 +55,13 @@ class ForgotPasswordViewBody extends StatelessWidget {
                 AppButton(
                     onPressed: () {
                       if (_emailController.text.isEmpty) {
-                        getFlushBar(context, title: "Email cannot be empty.");
+                        getFlushBar(context, title: "Email cannot be empty.".tr());
                         return;
                       }
 
                       _forgotPassword(context);
                     },
-                    btnLabel: "Get Reset Link"),
+                    btnLabel: "Get Reset Link".tr()),
                 const SizedBox(
                   height: 30,
                 ),
@@ -80,8 +81,8 @@ class ForgotPasswordViewBody extends StatelessWidget {
       if (_services.status == Status.Authenticated) {
         showNavigationDialog(context,
             message:
-                "An email with password reset link has been sent to your provided email.",
-            buttonText: "Okay", navigation: () {
+                "An email with password reset link has been sent to your provided email.".tr(),
+            buttonText: "Okay".tr(), navigation: () {
           Navigator.pop(context);
           Navigator.pop(context);
         }, secondButtonText: "", showSecondButton: false);

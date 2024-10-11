@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'dart:developer';
 import 'dart:io';
 
@@ -53,7 +54,7 @@ class _LogInBodyState extends State<LogInBody> {
   Future authenticate() async {
     try {
       return await auth.authenticate(
-        localizedReason: 'Verify your identity.',
+        localizedReason: 'Verify your identity.'.tr(),
         options: const AuthenticationOptions(
           useErrorDialogs: true,
           stickyAuth: true,
@@ -96,9 +97,27 @@ class _LogInBodyState extends State<LogInBody> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Login to \nyour account",
+                // Text(
+                //   "Login to \nyour account".tr(),
+                //   style: FrontendConfigs.kHeadingStyle,
+                // ),
+                context.locale.languageCode != "en"
+                    ? Text(
+                  "Login to your account".tr(),
                   style: FrontendConfigs.kHeadingStyle,
+                )
+                    : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Login to ".tr(),
+                      style: FrontendConfigs.kHeadingStyle,
+                    ),
+                    Text(
+                      "your account".tr(),
+                      style: FrontendConfigs.kHeadingStyle,
+                    )
+                  ],
                 ),
                 const SizedBox(
                   height: 30,
@@ -107,7 +126,7 @@ class _LogInBodyState extends State<LogInBody> {
                     isSecure: false,
                     controller: _emailController,
                     icon: "assets/svg/email_icon.svg",
-                    text: 'Email',
+                    text: 'Email'.tr(),
                     onTap: () {},
                     keyBoardType: TextInputType.emailAddress),
                 const SizedBox(
@@ -116,7 +135,7 @@ class _LogInBodyState extends State<LogInBody> {
                 CustomTextField(
                   controller: _passwordController,
                   icon: "assets/svg/lock_icon.svg",
-                  text: 'Password',
+                  text: 'Password'.tr(),
                   onTap: () {},
                   keyBoardType: TextInputType.text,
                   isPassword: true,
@@ -136,7 +155,7 @@ class _LogInBodyState extends State<LogInBody> {
                                     PassengerForgotPasswordView()));
                       },
                       child: CustomText(
-                        text: 'Forgot Password?',
+                        text: 'Forgot Password?'.tr(),
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
@@ -149,13 +168,14 @@ class _LogInBodyState extends State<LogInBody> {
                 AppButton(
                     onPressed: () {
                       if (_emailController.text.isEmpty) {
-                        getFlushBar(context, title: "Email cannot be empty.");
+                        getFlushBar(context,
+                            title: "Email cannot be empty.".tr());
                         return;
                       }
 
                       if (_passwordController.text.isEmpty) {
                         getFlushBar(context,
-                            title: "Password cannot be empty.");
+                            title: "Password cannot be empty.".tr());
                         return;
                       }
 
@@ -165,7 +185,7 @@ class _LogInBodyState extends State<LogInBody> {
                           email: _emailController.text,
                           password: _passwordController.text);
                     },
-                    btnLabel: "Log in"),
+                    btnLabel: "Log in".tr()),
                 const SizedBox(
                   height: 30,
                 ),
@@ -243,7 +263,8 @@ class _LogInBodyState extends State<LogInBody> {
                                 } else if (prefs.getString('TYPE') == "RIDER") {
                                   getFlushBar(context,
                                       title:
-                                          "Sorry! You cannot login as a user with driver account.");
+                                          "Sorry! You cannot login as a user with driver account."
+                                              .tr());
                                 }
                               } else {
                                 Navigator.push(
@@ -350,14 +371,15 @@ class _LogInBodyState extends State<LogInBody> {
             } else if (prefs.getString('TYPE') == "RIDER") {
               getFlushBar(context,
                   title:
-                      "Sorry! You cannot login as a user with driver account.");
+                      "Sorry! You cannot login as a user with driver account."
+                          .tr());
             }
           }
         });
       } else {
         showErrorDialog(context,
             message: Provider.of<ErrorString>(context, listen: false)
-                .getErrorString());
+                .getErrorString().tr());
       }
     });
   }

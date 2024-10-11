@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 
 import 'dart:async';
 
@@ -53,7 +54,7 @@ Future<void> pickUpBottomSheetSheet(context) {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CustomText(
-                    text: "Picking up",
+                    text: "Picking up".tr(),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -80,8 +81,8 @@ Future<void> pickUpBottomSheetSheet(context) {
               ),
               RideSelectionWidget(
                 icon: 'assets/svg/pickup_icon.svg',
-                title: 'Pick up Location',
-                body: '089 Stark Gateway',
+                title: 'Pick up Location'.tr(),
+                body: '089 Stark Gateway'.tr(),
                 onPressed: () {},
               ),
               const Padding(
@@ -99,8 +100,8 @@ Future<void> pickUpBottomSheetSheet(context) {
               ),
               RideSelectionWidget(
                 icon: 'assets/svg/location_icon.svg',
-                title: 'Drop off Location',
-                body: '92676 Orion Meadows',
+                title: 'Drop off Location'.tr(),
+                body: '92676 Orion Meadows'.tr(),
                 onPressed: () {},
               ),
               const SizedBox(

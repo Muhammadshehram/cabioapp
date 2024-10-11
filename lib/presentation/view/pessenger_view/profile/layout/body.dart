@@ -1,9 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:launch_review/launch_review.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/user_provider.dart';
+import 'package:riding_app/presentation/elements/change_language_dialog.dart';
 import 'package:riding_app/presentation/elements/navigation_dialog.dart';
 import 'package:riding_app/presentation/view/delete_account.dart';
 import 'package:riding_app/presentation/view/help_desk_view.dart';
@@ -38,6 +40,7 @@ class _ProfileBodyState extends State<ProfileBody> {
   @override
   Widget build(BuildContext context) {
     var user = Provider.of<UserProvider>(context);
+    String languageCode = context.locale.languageCode;
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -99,30 +102,41 @@ class _ProfileBodyState extends State<ProfileBody> {
           ),
           SettingWidget(
             icon: "assets/svg/user.svg",
-            title: "John_wick",
-            name: 'Edit profile',
+            title: "John_wick".tr(),
+            name: 'Edit profile'.tr(),
             onTap: () {
               Navigator.push(context,
                   MaterialPageRoute(builder: (context) => UpdateProfileView()));
             },
           ),
           InkWell(
-            onTap: () {},
+            onTap: () {
+              showChangeLanguageDialog(context);
+            },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SettingWidget(
                   icon: "assets/svg/language.svg",
                   title: "",
-                  name: 'Language',
+                  name: 'Language'.tr(),
                   isShow: true,
-                  onTap: () {},
+                  onTap: () {
+                    showChangeLanguageDialog(context);
+                  },
                 ),
                 Padding(
                   padding: const EdgeInsets.only(right: 18.0),
                   child: Row(
-                    children: const [
-                      Text("English (US)",
+                    children: [
+                      Text(
+                          languageCode == "en"
+                              ? "English (US)".tr()
+                              : languageCode == "ur"
+                                  ? "Urdu".tr()
+                                  : languageCode == "ar"
+                                      ? "Pashto".tr()
+                                      : "",
                           style: TextStyle(
                               fontSize: 14, fontWeight: FontWeight.w400)),
                       SizedBox(
@@ -132,6 +146,10 @@ class _ProfileBodyState extends State<ProfileBody> {
                         Icons.arrow_forward_ios,
                         size: 16,
                       ),
+                      languageCode != "en" ?
+                      SizedBox(
+                        width: 18,
+                      ) : SizedBox()
                     ],
                   ),
                 )
@@ -140,8 +158,8 @@ class _ProfileBodyState extends State<ProfileBody> {
           ),
           SettingWidget(
             icon: "assets/svg/privacy.svg",
-            title: "John_wick",
-            name: 'Privacy Policy',
+            title: "John_wick".tr(),
+            name: 'Privacy Policy'.tr(),
             onTap: () {
               Navigator.push(context,
                   MaterialPageRoute(builder: (context) => PrivacyPolicyView()));
@@ -149,8 +167,8 @@ class _ProfileBodyState extends State<ProfileBody> {
           ),
           SettingWidget(
             icon: "assets/svg/privacy.svg",
-            title: "John_wick",
-            name: 'Help Desk',
+            title: "John_wick".tr(),
+            name: 'Help Desk'.tr(),
             onTap: () {
               Navigator.push(context,
                   MaterialPageRoute(builder: (context) => ContactUsView()));
@@ -158,8 +176,8 @@ class _ProfileBodyState extends State<ProfileBody> {
           ),
           SettingWidget(
             icon: "assets/svg/privacy.svg",
-            title: "John_wick",
-            name: 'Terms & Conditions',
+            title: "John_wick".tr(),
+            name: 'Terms & Conditions'.tr(),
             onTap: () {
               Navigator.push(context,
                   MaterialPageRoute(builder: (context) => TermsAndCondition()));
@@ -168,7 +186,7 @@ class _ProfileBodyState extends State<ProfileBody> {
           SettingWidget(
             icon: "assets/svg/help_center.svg",
             title: "",
-            name: 'Help Center',
+            name: 'Help Center'.tr(),
             onTap: () {
               _launchUrl('mailto:okabriders@gmail.com');
             },
@@ -176,7 +194,7 @@ class _ProfileBodyState extends State<ProfileBody> {
           SettingWidget(
             icon: "assets/svg/rating_star.svg",
             title: "",
-            name: 'Rate Our App',
+            name: 'Rate Our App'.tr(),
             onTap: () {
               LaunchReview.launch();
             },
@@ -184,7 +202,7 @@ class _ProfileBodyState extends State<ProfileBody> {
           SettingWidget(
             icon: "assets/svg/help_center.svg",
             title: "",
-            name: 'Delete Account',
+            name: 'Delete Account'.tr(),
             onTap: () {
               Navigator.push(
                   context,
@@ -195,17 +213,17 @@ class _ProfileBodyState extends State<ProfileBody> {
           InkWell(
             onTap: () {
               showNavigationDialog(context,
-                  message: "Do you really want to logout from app?",
-                  buttonText: "Yes", navigation: () {
+                  message: "Do you really want to logout from app?".tr(),
+                  buttonText: "Yes".tr(), navigation: () {
                 SharedPreferences.getInstance().then((value) {
                   value.remove('TYPE');
                   Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => PassengerLogInView()),
+                          builder: (context) => PassengerLogInView(showBackButton: false,)),
                       (route) => false);
                 });
-              }, secondButtonText: "No", showSecondButton: true);
+              }, secondButtonText: "No".tr(), showSecondButton: true);
             },
             child: Padding(
               padding:
@@ -221,7 +239,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                     width: 18,
                   ),
                   Text(
-                    "Log out",
+                    "Log out".tr(),
                     style: TextStyle(
                         color: redColor,
                         fontSize: 14,

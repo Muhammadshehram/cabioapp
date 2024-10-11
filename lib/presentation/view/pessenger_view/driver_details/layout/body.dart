@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -102,7 +103,7 @@ class DriverDetailsBody extends StatelessWidget {
                                             CrossAxisAlignment.start,
                                         children: [
                                           CustomText(
-                                            text: 'Member Since',
+                                            text: 'Member Since'.tr(),
                                             fontSize: 16,
                                             fontWeight: FontWeight.w300,
                                             color: FrontendConfigs.kIconColor,
@@ -111,7 +112,7 @@ class DriverDetailsBody extends StatelessWidget {
                                             height: 18,
                                           ),
                                           CustomText(
-                                            text: 'Car Model',
+                                            text: 'Car Model'.tr(),
                                             fontSize: 16,
                                             fontWeight: FontWeight.w300,
                                             color: FrontendConfigs.kIconColor,
@@ -120,7 +121,7 @@ class DriverDetailsBody extends StatelessWidget {
                                             height: 18,
                                           ),
                                           CustomText(
-                                            text: 'Plate Number',
+                                            text: 'Plate Number'.tr(),
                                             fontSize: 16,
                                             fontWeight: FontWeight.w300,
                                             color: FrontendConfigs.kIconColor,

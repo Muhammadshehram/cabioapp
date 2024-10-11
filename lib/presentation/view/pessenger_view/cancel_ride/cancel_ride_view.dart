@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../elements/app_button.dart';
@@ -19,7 +20,7 @@ class CancelRideView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: customAppBar(context, showText: true, text: 'Cancel Ride'),
+      appBar: customAppBar(context, showText: true, text: 'Cancel Ride'.tr()),
       body: CancelRideBody(rideID: rideID, riderID: riderID, isRider: isRider),
     );
   }

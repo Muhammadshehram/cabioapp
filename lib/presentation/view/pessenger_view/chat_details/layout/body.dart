@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../configuration/frontend_configs.dart';
@@ -27,7 +28,7 @@ class ChatBody extends StatelessWidget {
                     padding: const EdgeInsets.all(10.0),
                     child: SvgPicture.asset('assets/svg/search_icon.svg'),
                   ),
-                  hintText: 'Search driver',
+                  hintText: 'Search driver'.tr(),
                   hintStyle: TextStyle(
                       color: FrontendConfigs.kIconColor,
                       fontSize: 14,

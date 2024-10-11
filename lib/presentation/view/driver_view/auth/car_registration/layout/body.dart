@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loading_overlay/loading_overlay.dart';
@@ -75,10 +76,27 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Add Vehicle \nDetails and Documents",
-                  style: FrontendConfigs.kHeadingStyle,
-                ),
+                // Text(
+                //   "Add Vehicle \nDetails and Documents".tr(),
+                //   style: FrontendConfigs.kHeadingStyle,
+                // ),
+                context.locale.languageCode == "en"
+                    ? Column(
+                        children: [
+                          Text(
+                            "Add Vehicle ".tr(),
+                            style: FrontendConfigs.kHeadingStyle,
+                          ),
+                          Text(
+                            "Details and Documents".tr(),
+                            style: FrontendConfigs.kHeadingStyle,
+                          ),
+                        ],
+                      )
+                    : Text(
+                        "Add Vehicle Details and Documents".tr(),
+                        style: FrontendConfigs.kHeadingStyle,
+                      ),
                 const SizedBox(
                   height: 18,
                 ),
@@ -89,21 +107,21 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
                 RegistrationFieldWidget(
                     controller: _carModelController,
                     keyBoardType: TextInputType.text,
-                    text: 'Enter Vehicle Name'),
+                    text: 'Enter Vehicle Name'.tr()),
                 const SizedBox(
                   height: 18,
                 ),
                 RegistrationFieldWidget(
                     controller: _carNumberController,
                     keyBoardType: TextInputType.text,
-                    text: 'Enter Vehicle Number Plate'),
+                    text: 'Enter Vehicle Number Plate'.tr()),
                 const SizedBox(
                   height: 18,
                 ),
                 RegistrationFieldWidget(
                     controller: _carYearController,
                     keyBoardType: TextInputType.number,
-                    text: 'Make Year'),
+                    text: 'Make Year'.tr()),
                 const SizedBox(
                   height: 12,
                 ),
@@ -113,13 +131,13 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
                   },
                   child: UploadFileWidget(
                       btnLebal: _vehicleDocs == null
-                          ? 'Upload File'
+                          ? 'Upload File'.tr()
                           : _vehicleDocs!.path
                               .split('/')
                               .last
                               .toString()
                               .replaceAll('scaled_', ''),
-                      fileName: 'Upload vehicle Documents'),
+                      fileName: 'Upload vehicle Documents'.tr()),
                 ),
                 const SizedBox(
                   height: 18,
@@ -130,13 +148,13 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
                   },
                   child: UploadFileWidget(
                       btnLebal: _licenseImage == null
-                          ? 'Upload File'
+                          ? 'Upload File'.tr()
                           : _licenseImage!.path
                               .split('/')
                               .last
                               .toString()
                               .replaceAll('scaled_', ''),
-                      fileName: 'Upload Photo of License'),
+                      fileName: 'Upload Photo of License'.tr()),
                 ),
                 SizedBox(
                   height: 50,
@@ -145,27 +163,28 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
                     onPressed: () async {
                       if (_selectedVehicle == null) {
                         getFlushBar(context,
-                            title: "Kindly select vehicle type.");
+                            title: "Kindly select vehicle type.".tr());
                         return;
                       }
                       if (_carModelController.text.isEmpty) {
                         getFlushBar(context,
-                            title: "Vehicle name cannot be empty.");
+                            title: "Vehicle name cannot be empty.".tr());
                         return;
                       }
                       if (_carNumberController.text.isEmpty) {
                         getFlushBar(context,
-                            title: "Vehicle plate number cannot be empty.");
+                            title:
+                                "Vehicle plate number cannot be empty.".tr());
                         return;
                       }
                       if (_carYearController.text.isEmpty) {
                         getFlushBar(context,
-                            title: "Vehicle make year cannot be empty.");
+                            title: "Vehicle make year cannot be empty.".tr());
                         return;
                       }
                       if (_vehicleDocs == null) {
                         getFlushBar(context,
-                            title: "Kindly attach vehicle docs.");
+                            title: "Kindly attach vehicle docs.".tr());
                         return;
                       }
                       // if (_licenseImage == null) {
@@ -204,8 +223,9 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
                           }).then((value) {
                             showNavigationDialog(context,
                                 message:
-                                    "Thanks for providing your details. It might take 24 hours to verify your details. You will receive a link in your email inbox. Kindly activate your email first in order to continue.",
-                                buttonText: "Okay", navigation: () {
+                                    "Thanks for providing your details. It might take 24 hours to verify your details. You will receive a link in your email inbox. Kindly activate your email first in order to continue."
+                                        .tr(),
+                                buttonText: "Okay".tr(), navigation: () {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
@@ -223,7 +243,7 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
                         setState(() {});
                       }
                     },
-                    btnLabel: 'Continue'),
+                    btnLabel: 'Continue'.tr()),
                 SizedBox(
                   height: 50,
                 ),
@@ -267,6 +287,7 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
           borderRadius: BorderRadius.circular(5),
         ),
         child: DropdownButton(
+          dropdownColor: Colors.white,
           padding: EdgeInsets.zero,
           isExpanded: true,
           underline: const SizedBox(),
@@ -284,7 +305,7 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
                 padding: const EdgeInsets.symmetric(horizontal: 10.0),
                 child: Center(
                   child: Text(
-                    "Select Vehicle Type",
+                    "Select Vehicle Type".tr(),
                     style: TextStyle(
                         fontSize: 16,
                         color: FrontendConfigs.kIconColor,
@@ -310,7 +331,7 @@ class _CarRegistrationBodyState extends State<CarRegistrationBody> {
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text(
-                    valueItem.vehicleName.toString(),
+                    valueItem.vehicleName.toString().tr(),
                     style: TextStyle(
                       color: FrontendConfigs.kIconColor,
                       fontSize: 14,

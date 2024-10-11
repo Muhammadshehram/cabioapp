@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../configuration/frontend_configs.dart';
@@ -25,7 +26,7 @@ class ChatDetailsView extends StatelessWidget {
             ),
           ),
         ),
-        title:CustomText(text: 'Inbox',fontSize:16,color:FrontendConfigs.kPrimaryColor,),
+        title:CustomText(text: 'Inbox'.tr(),fontSize:16,color:FrontendConfigs.kPrimaryColor,),
         centerTitle:true,
       ),
       body: ChatBody(),

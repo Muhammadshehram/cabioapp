@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -32,7 +33,7 @@ class BottomBarWidget extends StatelessWidget {
               child: TextField(
                 textInputAction: TextInputAction.send,
                 controller: controller,
-                decoration:  const InputDecoration(
+                decoration:  InputDecoration(
                     contentPadding: EdgeInsets.symmetric(
                       vertical: 10.0,
                       horizontal: 20.0,
@@ -40,7 +41,7 @@ class BottomBarWidget extends StatelessWidget {
                     border: OutlineInputBorder(
                       borderSide: BorderSide.none,
                     ),
-                    hintText: "Write your message here....",
+                    hintText: "Write your message here....".tr(),
                     hintStyle: TextStyle(
                       fontSize: 10,
                       fontFamily: 'Poppins',

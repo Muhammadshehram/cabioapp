@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -13,7 +14,7 @@ Future showNavigationDialog(BuildContext context,
       builder: (context) {
         return CupertinoAlertDialog(
           title: Text(
-            "Message",
+            "Message".tr(),
             style: TextStyle(color: Colors.green[900]),
           ),
           content: Text(message),

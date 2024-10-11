@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -38,7 +39,7 @@ class VehicleDetailsViewBody extends StatelessWidget {
                               height: 10,
                             ),
                             Text(
-                              "Vehicle Name",
+                              "Vehicle Name".tr(),
                               style: TextStyle(
                                   fontWeight: FontWeight.bold, fontSize: 14),
                             ),
@@ -53,7 +54,7 @@ class VehicleDetailsViewBody extends StatelessWidget {
                               height: 18,
                             ),
                             Text(
-                              "Vehicle Model Number",
+                              "Vehicle Model Number".tr(),
                               style: TextStyle(
                                   fontWeight: FontWeight.bold, fontSize: 14),
                             ),
@@ -68,7 +69,7 @@ class VehicleDetailsViewBody extends StatelessWidget {
                               height: 18,
                             ),
                             Text(
-                              "Vehicle Number Plate",
+                              "Vehicle Number Plate".tr(),
                               style: TextStyle(
                                   fontWeight: FontWeight.bold, fontSize: 14),
                             ),
@@ -83,7 +84,7 @@ class VehicleDetailsViewBody extends StatelessWidget {
                               height: 12,
                             ),
                             Text(
-                              "Vehicle Documents",
+                              "Vehicle Documents".tr(),
                               style: TextStyle(
                                   fontWeight: FontWeight.bold, fontSize: 14),
                             ),
@@ -131,7 +132,7 @@ class VehicleDetailsViewBody extends StatelessWidget {
                               height: 12,
                             ),
                             Text(
-                              "License Image",
+                              "License Image".tr(),
                               style: TextStyle(
                                   fontWeight: FontWeight.bold, fontSize: 14),
                             ),

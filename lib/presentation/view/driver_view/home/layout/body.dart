@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 import 'package:dotted_line/dotted_line.dart';
@@ -232,7 +233,7 @@ class DriverHomeBodyState extends State<DriverHomeBody> {
                                               } else {
                                                 getFlushBar(context,
                                                     title:
-                                                        "Sorry! Ride has been booked by someone else.");
+                                                        "Sorry! Ride has been booked by someone else.".tr());
                                               }
                                             });
                                           } catch (e) {

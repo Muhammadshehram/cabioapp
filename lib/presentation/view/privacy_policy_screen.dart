@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
@@ -18,7 +19,7 @@ class PrivacyPolicyViewState extends State<PrivacyPolicyView> {
     return Scaffold(
       body: Column(
         children: [
-          customAppBar(context,text: "Privacy Policy",showText: true),
+          customAppBar(context,text: "Privacy Policy".tr(),showText: true),
           const SizedBox(
             height: 10,
           ),
@@ -35,8 +36,8 @@ class PrivacyPolicyViewState extends State<PrivacyPolicyView> {
                             child: ProcessingWidget(),
                           )
                         : SfPdfViewer.network(model[0].file.toString(),pageSpacing: 0,)
-                    : const SizedBox(
-                        child: Text("No Data"),
+                    : SizedBox(
+                        child: Text("No Data".tr()),
                       );
               },
             ),
