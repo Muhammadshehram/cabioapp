@@ -10,6 +10,10 @@ class CarRegistrationView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SizedBox(
+      height: 23,
+    );
+    Text("Enter the email and password within the limit hta ");
     return Scaffold(
       appBar: customAppBar(context),
       body: CarRegistrationBody(),

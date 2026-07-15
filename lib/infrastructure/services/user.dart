@@ -34,7 +34,6 @@ class UserServices {
             ? RiderModel()
             : RiderModel.fromJson(event.data()!));
   }
-
   ///Fetch User By ID
   Future<List<RiderModel>> fetchUserByID(String userID) {
     log(userID);
@@ -45,7 +44,6 @@ class UserServices {
         .then((event) =>
             event.docs.map((e) => RiderModel.fromJson(e.data())).toList());
   }
-
   ///Fetch All User
   Stream<List<RiderModel>> streamAlUsers() {
     return FirebaseFirestore.instance

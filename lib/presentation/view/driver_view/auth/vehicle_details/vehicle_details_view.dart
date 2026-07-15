@@ -6,7 +6,6 @@ import 'layout/body.dart';
 
 class VehicleDetailsView extends StatelessWidget {
   const VehicleDetailsView({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(

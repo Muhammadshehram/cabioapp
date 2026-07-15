@@ -44,6 +44,10 @@ class DeleteAccountView extends StatelessWidget {
               SizedBox(
                 height: 25,
               ),
+              SizedBox(
+                height: 23,
+              ),
+
               CustomTextField(
                 controller: _controller,
                 icon: "assets/svg/lock_icon.svg",

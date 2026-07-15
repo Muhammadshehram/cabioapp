@@ -3,7 +3,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 Future showNavigationDialog(BuildContext context,
-    {required String message,
+    {
+      required String message,
       required String buttonText,
       required VoidCallback navigation,
       required String secondButtonText,
@@ -17,15 +18,17 @@ Future showNavigationDialog(BuildContext context,
             "Message".tr(),
             style: TextStyle(color: Colors.green[900]),
           ),
-          content: Text(message),
+            content:
+          Text(message),
           actions: [
             if (showSecondButton == true)
               TextButton(
                   onPressed: () {
-                    Navigator.pop(context);
+                    Navigator.pop(context );
                   },
                   child: Text(secondButtonText)),
-            TextButton(onPressed: () => navigation(), child: Text(buttonText)),
+
+             TextButton(onPressed: () => navigation(), child: Text(buttonText)),
           ],
         );
       });

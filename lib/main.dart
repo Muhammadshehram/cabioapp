@@ -11,7 +11,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:riding_app/application/lat_lng.dart';
-
 import 'application/app_state.dart';
 import 'application/error_string.dart';
 import 'application/sign_up_business_logic.dart';
@@ -19,7 +18,6 @@ import 'application/user_provider.dart';
 import 'firebase_options.dart';
 import 'infrastructure/services/auth.dart';
 import 'presentation/view/splash_screen/splash_view.dart';
-
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
@@ -98,11 +96,9 @@ void main() async {
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
-
   @override
-  State<MyApp> createState() => _MyAppState();
+    State<MyApp> createState() => _MyAppState();
 }
-
 class _MyAppState extends State<MyApp> {
   // This widget is the root of your application.
   @override
@@ -156,21 +152,18 @@ class _MyAppState extends State<MyApp> {
       );
     });
     FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      createNotification(
+          createNotification(
         title: message.data['title'].toString(),
         body: message.data['body'].toString(),
       );
     });
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-
     // SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
     //   // statusBarColor: Colors.white,
     //   statusBarIconBrightness: Brightness.dark,
     // ));
-
     super.initState();
   }
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

@@ -60,7 +60,7 @@ class DeleteAccountViewDetails extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                     context,
-                    MaterialPageRoute(
+                     MaterialPageRoute(
                         builder: (context) => DeleteAccountView()));
               },
               btnLabel: 'Continue'.tr())

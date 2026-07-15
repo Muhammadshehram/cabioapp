@@ -15,7 +15,6 @@ class AppState with ChangeNotifier {
       notifyListeners();
     }
   }
-
   getStateStatus() => _status;
 
   ///Will Deal with App Theme

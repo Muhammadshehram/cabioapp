@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+  import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -66,6 +66,7 @@ class _SwitchWidgetState extends State<SwitchWidget> {
                                               PickupView(model: RideModel(docId: widget.model.rideID.toString()))));
                                 },
                                 icon: Icon(
+
                                   Icons.car_crash_sharp,
                                   color: FrontendConfigs.kPrimaryColor,
                                 )),
